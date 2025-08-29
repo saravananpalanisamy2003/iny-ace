@@ -1,0 +1,79 @@
+/*
+ * 1. SLIDER CONTAINER:
+ * This outer div sets up the 3D space and creates the fading effect on the sides.
+ */
+.slider-container {
+    width: 100%;
+    margin-top: 4rem;
+    height: 22rem; /* Adjust height as needed */
+    position: relative;
+
+    /* Establishes a 3D space for its children. A smaller value means a more extreme perspective. */
+    perspective: 800px; 
+
+    /* Creates the fade-to-transparent effect on the left and right edges */
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 15%,
+        black 85%,
+        transparent
+    );
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 15%,
+        black 85%,
+        transparent
+    );
+}
+
+/*
+ * 2. SLIDER TRACK:
+ * This is the element that holds all the images and moves.
+ */
+.slider-track {
+    display: flex;
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    
+    /* The magic: Apply a subtle 3D transform to the entire track to create the "curve" */
+    transform-style: preserve-3d;
+    transform: rotateY(15deg); /* This angles the entire track */
+
+    /* The animation that scrolls the track */
+    animation: scroll 40s linear infinite;
+}
+
+.slider-track:hover {
+    animation-play-state: paused;
+}
+
+/*
+ * 3. SLIDE:
+ * This is each individual image wrapper.
+ */
+.slide {
+    width: 16rem; /* Width of each image card */
+    height: 100%;
+    flex-shrink: 0;
+    padding: 0 0.5rem; /* Creates the gap between images */
+    box-sizing: border-box;
+}
+
+/*
+ * 4. KEYFRAMES:
+ * The animation logic. We move the track from its start to the halfway point.
+ * Since the track is duplicated, moving it 50% creates a perfect, seamless loop.
+ */
+@keyframes scroll {
+    0% {
+        transform: translateX(0) rotateY(15deg);
+    }
+    100% {
+        /* Move the track to the left by the width of the original set of images */
+        transform: translateX(calc(-16rem * 9)) rotateY(15deg); 
+    }
+}
