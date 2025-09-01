@@ -1,13 +1,28 @@
+
 import React, { useEffect, useRef } from 'react';
 import { ArrowRight, Target, Cpu, MapPin, Award, Users, Package, DollarSign, Lightbulb } from 'lucide-react';
 import { gsap } from 'gsap';
+import { usePopup, PopupForm } from '../pages/PopupSolution';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Header from '../Header';
 import Footer from '../Footer';
+import IMG4 from '../../assets/IMG11.jpeg';
+import IMG5 from '../../assets/IMG13.jpeg';
+import IMG6 from '../../assets/IMG2.jpg';
+import IMG7 from '../../assets/IMG3.jpeg';
+import IMG8 from '../../assets/IMG9.jpeg';
+import IMG9 from '../../assets/IMG8.jpeg';
+import IMG10 from '../../assets/IMG7.jpeg';
+import ai1 from '../../assets/ai1.jpg';
+import ai2 from '../../assets/ai2.jpg';
+import ai3 from '../../assets/ai3.jpg';
+import ai4 from '../../assets/ai4.jpg';
+import ai5 from '../../assets/ai5.jpg';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function SocialMediaTrichy() {
+  const { isPopupOpen, openPopup, closePopup } = usePopup();
   const pageRef = useRef(null);
   const counterRef = useRef(null);
 
@@ -50,13 +65,42 @@ export default function SocialMediaTrichy() {
     return () => ctx.revert();
   }, []);
 
-  const gameChangerFeatures = [
-    { icon: Target, title: "ROI-Driven Strategies", description: "Learn to craft campaigns that convert followers into paying clients, with real Trichy examples like boosting a local cafe's foot traffic by 40% via Instagram Reels.", image: "https://images.pexels.com/photos/6476783/pexels-photo-6476783.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" },
-    { icon: Cpu, title: "AI-Powered Efficiency", description: "As a busy entrepreneur, time is money. Master AI tools for automated content creation and ad optimization—saving you hours while amplifying reach.", image: "https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" },
-    { icon: MapPin, title: "Local GEO Mastery", description: "Target Trichy-specific audiences with geo-fencing on Facebook and Google My Business integration, ensuring your ads hit nearby prospects ready to buy.", image: "https://images.pexels.com/photos/4348401/pexels-photo-4348401.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" },
-    { icon: Lightbulb, title: "Entrepreneur-Focused Modules", description: "Tailored for business owners—no beginner basics. Dive into scaling tactics like influencer collaborations for Trichy markets and crisis management for brand protection.", image: "https://images.pexels.com/photos/3184339/pexels-photo-3184339.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" },
-    { icon: Users, title: "Flexible for Hustlers", description: "Weekend batches, live online sessions, or in-person at our Trichy center. Fit learning around your schedule without pausing your empire-building.", image: "https://images.pexels.com/photos/5905497/pexels-photo-5905497.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" }
-  ];
+  // Replace the existing 'gameChangerFeatures' array with this one
+  // Replace the existing 'gameChangerFeatures' array with this one
+
+
+const gameChangerFeatures = [
+  { 
+    icon: Target, 
+    title: "ROI-Driven Strategies", 
+    description: "Learn to craft campaigns that convert followers into paying clients, with real Trichy examples like boosting a local cafe's foot traffic by 40% via Instagram Reels.", 
+    image: ai1 // Free Pixabay AI illustration
+  },
+  { 
+    icon: Cpu, 
+    title: "AI-Powered Efficiency", 
+    description: "As a busy entrepreneur, time is money. Master AI tools for automated content creation and ad optimization—saving you hours while amplifying reach.", 
+    image: ai2 // Free AI-generated vector
+  },
+  { 
+    icon: MapPin, 
+    title: "Local GEO Mastery", 
+    description: "Target Trichy-specific audiences with geo-fencing on Facebook and Google My Business integration, ensuring your ads hit nearby prospects ready to buy.", 
+    image: ai3 // Freepik AI-generated flat design
+  },
+  { 
+    icon: Lightbulb, 
+    title: "Entrepreneur-Focused Modules", 
+    description: "Tailored for business owners—no beginner basics. Dive into scaling tactics like influencer collaborations for Trichy markets and crisis management for brand protection.", 
+    image: ai4 // Freepik AI illustration
+  },
+  { 
+    icon: Users, 
+    title: "Flexible for Hustlers", 
+    description: "Weekend batches, live online sessions, or in-person at our Trichy center. Fit learning around your schedule without pausing your empire-building.", 
+    image: ai5 // Another Freepik AI-generated scene
+  }
+];
 
   const highlights = [
     { icon: Package, title: "Hands-On Projects", description: "Build and launch a live campaign for your own business during the course—track results in real-time." },
@@ -70,7 +114,7 @@ export default function SocialMediaTrichy() {
       {/* Hero Section */}
       <section className="relative min-h-screen flex flex-col animated-section">
         <div className="absolute inset-0 bg-gradient-to-b from-[#14100C] via-[#14100C] to-[#25170A] z-0" />
-        <div className="absolute inset-0 opacity-20">
+        <div className="absolute inset-0 opacity-80">
           <img src="https://images.pexels.com/photos/7130475/pexels-photo-7130475.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" className="w-full h-full object-cover" alt="Warm texture" />
         </div>
         <div className="absolute inset-0 bg-black/50" />
@@ -89,24 +133,24 @@ export default function SocialMediaTrichy() {
               <p className="text-lg text-orange-100/80 max-w-2xl mx-auto lg:mx-0 mb-8">
                 Are you a Trichy business owner struggling to turn social media likes into loyal customers? Or an entrepreneur tired of wasting ad budgets on generic campaigns that don't deliver ROI? Imagine dominating your local markets with laser-focused strategies that skyrocket your leads by 3x in just 45 days. Our Social Media Course in Trichy is designed exclusively for go-getters like you, blending hands-on tactics with AI tools to build unbreakable online empires. No fluff, just results. Enroll now and transform your business!
               </p>
-              <button className="bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white px-10 py-4 rounded-full font-bold transition-all duration-300 shadow-2xl hover:shadow-orange-500/40 transform hover:scale-105 text-xl inline-flex items-center gap-3">
+              <button className="bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white px-10 py-4 rounded-full font-bold transition-all duration-300 shadow-2xl hover:shadow-orange-500/40 transform hover:scale-105 text-xl inline-flex items-center gap-3" onClick={openPopup}>
                 Grow with us <ArrowRight className="w-6 h-6" />
               </button>
             </div>
             <div className="relative animate-in">
               <div className="absolute -inset-2 bg-gradient-to-r from-amber-500 to-red-600 rounded-3xl blur-xl opacity-40" />
-              <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Entrepreneurs collaborating" className="relative w-full rounded-2xl shadow-2xl" />
+              <img src={IMG5} alt="Entrepreneurs collaborating" className="relative w-full h-full md:h-[400px] object-cover rounded-2xl shadow-2xl" />
             </div>
           </div>
         </div>
       </section>
 
       {/* Advantage Section */}
-      <section className="py-24 bg-[#1a140f] animated-section">
+      <section className="py-14 bg-[#1a140f] animated-section">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div className="relative animate-in">
             <div className="absolute -inset-3 bg-orange-900/50 rounded-3xl blur-2xl opacity-50" />
-            <img src="https://images.pexels.com/photos/1598463/pexels-photo-1598463.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Trichy street" className="relative rounded-2xl shadow-xl w-full" />
+            <img src={IMG4} alt="Trichy street" className="relative rounded-2xl shadow-xl w-full" />
           </div>
           <div className="animate-in">
             <h2 className="text-4xl font-bold mb-6">
@@ -120,34 +164,28 @@ export default function SocialMediaTrichy() {
       </section>
 
       {/* Features */}
-     <section className="py-24 bg-[#14100C] animated-section">
-    <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-20">
-      {gameChangerFeatures.map((feature, index) => (
-        // MODIFIED: Switched from grid to flex for large screens to enable reversing order
-        <div key={index} className={`grid grid-cols-1 lg:flex gap-16 items-center ${index % 2 !== 0 ? 'lg:flex-row-reverse' : ''}`}>
-          
-          {/* MODIFIED: Added width for flex layout on large screens */}
-          <div className="relative animate-in lg:w-1/2">
-            <div className="absolute -inset-3 bg-gradient-to-r from-amber-700 to-red-800 rounded-2xl blur-xl opacity-20" />
-            <img src={feature.image} alt={feature.title} className="relative rounded-2xl w-full shadow-lg" />
-          </div>
-
-          {/* MODIFIED: Added width for flex layout on large screens */}
-          <div className="space-y-4 animate-in lg:w-1/2">
-            <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl flex items-center justify-center mb-4">
-              <feature.icon className="w-8 h-8 text-white" />
+      <section className="py-14 bg-[#14100C] animated-section">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-20">
+          {gameChangerFeatures.map((feature, index) => (
+            <div key={index} className={`grid grid-cols-1 lg:flex gap-16 items-center ${index % 2 !== 0 ? 'lg:flex-row-reverse' : ''}`}>
+              <div className="relative animate-in lg:w-1/2">
+                <div className="absolute -inset-3 bg-gradient-to-r from-amber-700 to-red-800 rounded-2xl blur-xl opacity-20" />
+                <img src={feature.image} alt={feature.title} className="relative rounded-2xl w-full shadow-lg" />
+              </div>
+              <div className="space-y-4 animate-in lg:w-1/2">
+                <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl flex items-center justify-center mb-4">
+                  <feature.icon className="w-8 h-8 text-white" />
+                </div>
+                <h3 className="text-3xl font-bold text-white">{feature.title}</h3>
+                <p className="text-lg text-orange-100/80 leading-relaxed max-w-2xl">{feature.description}</p>
+              </div>
             </div>
-            <h3 className="text-3xl font-bold text-white">{feature.title}</h3>
-            <p className="text-lg text-orange-100/80 leading-relaxed max-w-2xl">{feature.description}</p>
-          </div>
-          
+          ))}
         </div>
-      ))}
-    </div>
-</section>
+      </section>
 
       {/* Highlights */}
-      <section className="py-24 bg-[#1a140f] relative overflow-hidden animated-section">
+      <section className="py-14 bg-[#1a140f] relative overflow-hidden animated-section">
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/az-subtle.png')] opacity-[0.03]" />
         <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
           <h2 className="text-4xl font-bold text-white mb-4 animate-in">
@@ -176,7 +214,7 @@ export default function SocialMediaTrichy() {
       </section>
 
       {/* Social Proof */}
-      <section className="py-20 bg-[#14100C] animated-section">
+      <section className="py-10 bg-[#14100C] animated-section">
         <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
           <h2 className="text-4xl font-bold text-white mb-4 animate-in">
             Join a Network of <span className="text-orange-500">Winners</span>
@@ -188,7 +226,7 @@ export default function SocialMediaTrichy() {
       </section>
 
       {/* Final CTA */}
-      <section className="relative py-24 animated-section">
+      <section className="relative py-14 animated-section">
         <div className="absolute inset-0">
           <img src="https://images.pexels.com/photos/1779487/pexels-photo-1779487.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Person working" className="w-full h-full object-cover opacity-10" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#14100C] via-[#14100C_c0] to-[#14100C]" />
@@ -196,7 +234,7 @@ export default function SocialMediaTrichy() {
         <div className="relative max-w-4xl mx-auto px-6 lg:px-8 text-center">
           <h2 className="text-4xl font-bold text-white mb-8 animate-in">Ready to be next?</h2>
           <div className="animate-in">
-            <button className="bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white px-12 py-4 rounded-full font-bold transition-all duration-300 shadow-2xl hover:shadow-orange-500/40 transform hover:scale-105 text-xl">
+            <button className="bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white px-12 py-4 rounded-full font-bold transition-all duration-300 shadow-2xl hover:shadow-orange-500/40 transform hover:scale-105 text-xl" onClick={openPopup}>
               Enquire Now
             </button>
           </div>
@@ -204,6 +242,7 @@ export default function SocialMediaTrichy() {
       </section>
 
       <Footer />
+      <PopupForm isOpen={isPopupOpen} onClose={closePopup} />
     </div>
   );
 }

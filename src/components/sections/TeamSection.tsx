@@ -91,7 +91,7 @@ const WaveMarqueeSection = () => {
   }, []);
 
   return (
-    <section className="w-full relative py-6 md:py-8 overflow-hidden bg-gradient-to-b from-[#290202] to-black">
+    <section className="w-full relative py-6 md:py-6 overflow-hidden bg-gradient-to-b from-[#290202] to-black">
       {/* Fading Edges */}
       <div className="absolute top-0 left-0 w-32 md:w-64 h-full bg-gradient-to-r from-[#14100C] to-transparent z-10 pointer-events-none"></div>
       <div className="absolute top-0 right-0 w-32 md:w-64 h-full bg-gradient-to-l from-[#14100C] to-transparent z-10 pointer-events-none"></div>
@@ -106,7 +106,7 @@ const WaveMarqueeSection = () => {
             style={{ filter: "drop-shadow(0 0 4px rgba(255, 165, 0, 0.5))" }}
           >
             <CheckCircle className="w-8 h-8 text-amber-400 flex-shrink-0" />
-            <span className="text-xl lg:text-2xl font-extrabold bg-gradient-to-r from-amber-300 via-orange-400 to-red-500 bg-clip-text text-transparent whitespace-nowrap">
+            <span className="text-xl lg:text-xl font-extrabold bg-gradient-to-r from-amber-300 via-orange-400 to-red-500 bg-clip-text text-transparent whitespace-nowrap">
               {feature}
             </span>
           </div>

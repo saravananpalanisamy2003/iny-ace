@@ -1,24 +1,34 @@
 import React from 'react';
-// Make sure to import the Instagram icon
+import { useNavigate } from 'react-router-dom'; // Import useNavigate
 import { Facebook, Instagram, Youtube, Linkedin, Phone, Mail, MapPin, Clock } from 'lucide-react';
 import inymart from '../assets/inymart.png'; // Ensure this path is correct
 
 const Footer = () => {
-  const scrollToSection = (sectionId: string) => {
+  const navigate = useNavigate(); // Hook for navigation
+
+  const scrollToSection = (sectionId: string, route?: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
+    } else if (route) {
+      // Navigate to the route and scroll to the section after a short delay
+      navigate(route);
+      setTimeout(() => {
+        const targetElement = document.getElementById(sectionId);
+        if (targetElement) {
+          targetElement.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 100); // Delay to allow route change and DOM update
     }
   };
 
   return (
     <footer className="bg-[#0d0606] text-white">
-      <div className="max-w-7xl mx-auto px-4 py-16">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
-
+      <div className="max-w-7xl mx-auto px-4 py-10">
+        <div className="grid md:grid-cols-3 lg:grid-cols-3 gap-12">
           {/* Column 1: Logo, Description & Socials */}
-          <div className="space-y-6">
-            <div className="flex items-center space-x-3 w-24">
+          <div className="space-y-3">
+            <div className="flex items-center space-x-3 w-32">
               <img src={inymart} alt="Inymart Academy Logo" />
             </div>
             <p className="text-gray-300 leading-relaxed">
@@ -53,40 +63,48 @@ const Footer = () => {
             <h3 className="text-xl font-semibold mb-6">Quick Links</h3>
             <ul className="space-y-3">
               <li>
-                <button 
-                  onClick={() => scrollToSection('about')}
+                <button
+                  onClick={() => scrollToSection('masters-digital-marketing', '/masters-digital-marketing')}
                   className="text-gray-300 hover:text-orange-400 transition-colors"
                 >
-                  About Us
+                  Master's in Digital Marketing
                 </button>
               </li>
               <li>
-                <button 
-                  onClick={() => scrollToSection('courses')}
+                <button
+                  onClick={() => scrollToSection('diploma-digital-marketing', '/diploma-digital-marketing')}
                   className="text-gray-300 hover:text-orange-400 transition-colors"
                 >
-                  Courses
+                  Diploma in Social Media Marketing
                 </button>
               </li>
               <li>
-                <button 
-                  onClick={() => scrollToSection('testimonials')}
+                <button
+                  onClick={() => scrollToSection('workshop', '/workshop')}
                   className="text-gray-300 hover:text-orange-400 transition-colors"
                 >
-                  Success Stories
+                  Workshop
                 </button>
               </li>
               <li>
-                <button 
-                  onClick={() => scrollToSection('team')}
+                <button
+                  onClick={() => scrollToSection('internship', '/internship')}
                   className="text-gray-300 hover:text-orange-400 transition-colors"
                 >
-                  Our Team
+                  Internship
                 </button>
               </li>
               <li>
-                <button 
-                  onClick={() => scrollToSection('contact')}
+                <button
+                  onClick={() => scrollToSection('community', '/testimonials')}
+                  className="text-gray-300 hover:text-orange-400 transition-colors"
+                >
+                  Community
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => scrollToSection('contact', '/contact')}
                   className="text-gray-300 hover:text-orange-400 transition-colors"
                 >
                   Contact
@@ -95,19 +113,7 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Column 3: Courses */}
-          <div>
-            <h3 className="text-xl font-semibold mb-6">Our Courses</h3>
-            <ul className="space-y-3">
-              <li><a href="#" className="text-gray-300 hover:text-orange-400 transition-colors">Complete Digital Marketing</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-orange-400 transition-colors">SEO Specialist Course</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-orange-400 transition-colors">Social Media Marketing</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-orange-400 transition-colors">PPC Advertising</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-orange-400 transition-colors">Content Marketing</a></li>
-            </ul>
-          </div>
-
-          {/* Column 4: Contact Info */}
+          {/* Column 3: Contact Info */}
           <div>
             <h3 className="text-xl font-semibold mb-6">Contact Info</h3>
             <div className="space-y-4">
@@ -119,8 +125,8 @@ const Footer = () => {
               </div>
               <div className="flex items-start space-x-3">
                 <Mail className="w-5 h-5 text-orange-400 flex-shrink-0 mt-1" />
-                <a href="mailto:inymart@gmail.com" className="text-gray-300 hover:text-orange-400 transition-colors">
-                  inymart@gmail.com
+                <a href="mailto:digitalmarketing@inymart.in" className="text-gray-300 hover:text-orange-400 transition-colors">
+                  digitalmarketing@inymart.in
                 </a>
               </div>
               <div className="flex items-start space-x-3">
@@ -131,11 +137,10 @@ const Footer = () => {
               </div>
               <div className="flex items-start space-x-3">
                 <Clock className="w-5 h-5 text-orange-400 flex-shrink-0 mt-1" />
-                <p className="text-gray-300">Mon - Fri: 10:00 AM - 6:30 PM</p>
+                <p className="text-gray-300">Mon - Sat: 10:00 AM - 6:30 PM</p>
               </div>
             </div>
           </div>
-
         </div>
 
         {/* Bottom Bar */}
@@ -145,7 +150,6 @@ const Footer = () => {
             <span className="text-orange-400"> Best Digital Marketing Course in Trichy, Tamil Nadu</span>
           </p>
         </div>
-
       </div>
     </footer>
   );

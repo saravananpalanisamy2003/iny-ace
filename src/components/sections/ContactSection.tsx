@@ -29,15 +29,15 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { hasError: boole
 const mentors = [
   {
     name: 'Manoj Jeevagan',
-    role: 'Senior SEO Specialist',
+    role: 'CEO & Pplacement Mentor',
     rating: 4.9,
-    experience: '10+ Years Experience',
+    experience: '12+ Years Experience',
     avatar: ceo,
     specialization: "Instagram & Facebook Marketing"
   },
   {
     name: 'Madhuvandhini C',
-    role: 'Student Coordinator',
+    role: 'HR & Student Coordinator',
     rating: 4.8,
     experience: '8+ Years Experience',
     avatar: madhu,
@@ -45,7 +45,7 @@ const mentors = [
   },
   {
     name: 'Shanthini A',
-    role: 'Digital Marketing Mentor',
+    role: 'Digital Marketing Mentor & Executive',
     rating: 4.95,
     experience: '5+ Years Experience',
     avatar: shan,
@@ -53,7 +53,7 @@ const mentors = [
   },
   {
     name: 'Deen Mohammad J',
-    role: 'Digital Marketing executive',
+    role: 'Head of Digital Marketing',
     rating: 4.85,
     experience: '5+ Years Experience',
     avatar: deen,
@@ -258,21 +258,19 @@ export default function MentorsSection() {
 
   return (
     <ErrorBoundary>
-      <section className="relative bg-gradient-to-b from-[#000000] via-[#290202] to-[#000000] py-[150px] px-6 text-white overflow-hidden" ref={sectionRef}>
+      <section className="relative bg-gradient-to-b from-[#000000] via-[#290202] to-[#000000] py-[70px] px-6 text-white overflow-hidden" ref={sectionRef}>
         
         <div className="relative max-w-7xl mx-auto text-center z-10">
           <h2
             className="text-4xl lg:text-5xl font-bold text-white mb-6"
             ref={headerRef}
           >
-            Meet the Mentors Who'll <span className="bg-gradient-to-r from-red-600 to-yellow-500 bg-clip-text text-transparent">
-              Shape Your Success
+            Meet Our <span className="bg-gradient-to-r from-red-600 to-yellow-500 bg-clip-text text-transparent">
+              Team
             </span>
           </h2>
           <p className="text-xl text-white mb-16 max-w-3xl mx-auto">
-            Our trainers bring years of digital marketing expertise and real-world experience,
-            dedicated to helping you master the skills needed to excel in the digital marketing
-            field.
+           Our trainers bring years of digital marketing expertise and real-world experience, dedicated to helping you master the skills needed to excel in the digital marketing field.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">

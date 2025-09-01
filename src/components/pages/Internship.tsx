@@ -3,7 +3,10 @@ import { ArrowRight, CheckCircle, IndianRupee, Briefcase, Users, Award, Code, Ma
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Header from '../Header';
+import { usePopup, PopupForm } from '../pages/PopupSolution';
 import Footer from '../Footer';
+import IMG10 from '../../assets/IMG14.jpeg'
+import IMG11 from '../../assets/IMG15.jpeg'
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -24,6 +27,7 @@ const AnimatedTitle = ({ children, className }) => (
 
 
 export default function Internship() {
+    const { isPopupOpen, openPopup, closePopup } = usePopup(); // Get openPopup here
     const mainRef = React.useRef(null);
     
     // --- YOUR INTERNSHIP CONTENT ---
@@ -106,7 +110,7 @@ export default function Internship() {
                     </div>
                     <div className="absolute inset-0 parallax-container">
                         
-                        <img src="https://images.pexels.com/photos/1578750/pexels-photo-1578750.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Digital road leading to a sunrise" className="parallax-image absolute inset-0 h-full w-full object-cover opacity-40"/>
+                        <img src={IMG10} alt="Digital road leading to a sunrise" className="parallax-image absolute inset-0 h-full w-full object-cover opacity-40"/>
                         <div className="absolute inset-0 bg-gradient-to-t from-[#1a110a] via-[#1a110a]/60 to-transparent"></div>
                     </div>
                     <div className="relative max-w-5xl mx-auto px-6 py-10">
@@ -120,15 +124,16 @@ export default function Internship() {
                             {pageContent.hero.description}
                         </p>
                         <div className="animate-item">
-                            <button className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-black transition-all duration-300 bg-gradient-to-r from-orange-400 to-yellow-400 rounded-lg hover:from-orange-500 hover:to-yellow-500 shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40 transform hover:scale-105">
+                            <button className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-black transition-all duration-300 bg-gradient-to-r from-orange-400 to-yellow-400 rounded-lg hover:from-orange-500 hover:to-yellow-500 shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40 transform hover:scale-105" onClick={openPopup}>
                                 Begin Your Journey <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
                             </button>
+                          
                         </div>
                     </div>
                 </section>
 
                 {/* --- WHY CHOOSE US (TIMELINE LAYOUT) --- */}
-                <section className="py-24 timeline-section">
+                <section className="py-14 timeline-section">
                     <div className="max-w-4xl mx-auto px-6">
                         <div className="text-center mb-16 animated-section">
                             <AnimatedTitle>Your Journey With Us</AnimatedTitle>
@@ -156,7 +161,7 @@ export default function Internship() {
                 </section>
 
                 {/* --- THE EXPERIENCE SECTION --- */}
-                <section className="py-24 bg-black/20 animated-section">
+                <section className="py-14 bg-black/20 animated-section">
                     <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                         <div className="animate-item">
                             <AnimatedTitle className="mb-8">The Internship Experience</AnimatedTitle>
@@ -175,13 +180,13 @@ export default function Internship() {
                         </div>
                         <div className="h-[550px] rounded-2xl overflow-hidden animate-item">
                             
-                            <img src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Young professional team working together" className="w-full h-full object-cover"/>
+                            <img src={IMG11} alt="Young professional team working together" className="w-full h-full object-cover"/>
                         </div>
                     </div>
                 </section>
 
                 {/* --- SUCCESS STORY --- */}
-                <section className="py-24 animated-section">
+                <section className="py-14 animated-section">
                     <div className="max-w-4xl mx-auto px-6 text-center">
                         <img src={pageContent.successStory.image} alt={pageContent.successStory.name} className="w-24 h-24 rounded-full mx-auto mb-6 border-4 border-orange-500/50 animate-item"/>
                         <div className="relative animate-item">
@@ -197,21 +202,21 @@ export default function Internship() {
                 </section>
                 
                 {/* --- REGISTRATION CTA --- */}
-                <section className="py-24 animated-section">
+                <section className="py-14 animated-section">
                     <div className="relative max-w-5xl mx-auto px-6 py-16 text-center overflow-hidden border border-orange-500/20 rounded-2xl bg-black/20 backdrop-blur-md">
                         <div className="relative">
                             <AnimatedTitle className="mb-6">{pageContent.howToApply.title}</AnimatedTitle>
                             <p className="text-lg text-orange-200 mb-10 leading-relaxed max-w-3xl mx-auto animate-item">{pageContent.howToApply.description}</p>
                             <div className="animate-item">
-                               <button className="group relative inline-flex items-center justify-center px-10 py-4 text-xl font-bold text-black transition-all duration-300 bg-gradient-to-r from-orange-400 to-yellow-400 rounded-lg hover:from-orange-500 hover:to-yellow-500 shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40 transform hover:scale-105">
+                               <button className="group relative inline-flex items-center justify-center px-10 py-4 text-xl font-bold text-black transition-all duration-300 bg-gradient-to-r from-orange-400 to-yellow-400 rounded-lg hover:from-orange-500 hover:to-yellow-500 shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40 transform hover:scale-105" onClick={openPopup}>
                                     <span className="flex items-center justify-center"><Mail className="w-6 h-6 mr-3" /> {pageContent.howToApply.cta}</span>
-                                </button>
+                                </button> 
                             </div>
                         </div>
                     </div>
                 </section>
             </main>
-
+ <PopupForm isOpen={isPopupOpen} onClose={closePopup} />
             <Footer />
         </div>
     );

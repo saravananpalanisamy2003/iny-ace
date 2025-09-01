@@ -1,113 +1,90 @@
 import React from "react";
 import { motion } from "framer-motion";
 import deens from '../../assets/about.png';
-
 import form from '../../assets/form-img-724x1024.jpg';
+import asmath from '../../assets/asmath.jpeg';
+import mercy from '../../assets/mercy.jpeg';
+import dinesh from '../../assets/dinesh.jpeg';
+import aron from '../../assets/aron.jpeg';
+import aravind from '../../assets/aravind.jpeg';
+import aiwen from '../../assets/aiwen.jpeg';
+import ashwin from '../../assets/ashwin.jpeg';
+import sakthi from '../../assets/sakthi.jpeg';
+import asmiya from '../../assets/asmiya.jpeg';
+import afzal from '../../assets/afzal.jpeg';
+import sharukh from '../../assets/sharuk.jpeg';
+import { usePopup, PopupForm } from '../pages/PopupSolution';
 
 const testimonials = [
   {
     id: 1,
-    name: "Priya",
-    role: "SEO Analyst",
-    avatar:
-      "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=100&h=100",
-    text: "When I joined Inymart Academy, I had zero knowledge about SEO. Thanks to Mentor Deen’s step-by-step guidance, I learned keyword research, on-page, and off-page optimization. Today, I work as an SEO Analyst at a reputed IT company in Chennai, managing multiple client websites.",
+    name: "Asmath",
+    role: "SEO Executive",
+    avatar: asmath, // Using existing image
+    text: "When I joined Inymart Academy, I didn’t even know what SEO was. The trainers guided me step-by-step, gave me real projects to work on, and within 4 months, I landed my first job as an SEO Specialist. Now, I handle clients from India and abroad with confidence.",
   },
   {
     id: 2,
     name: "Aravind",
-    role: "Social Media Manager",
-    avatar:
-      "https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=100&h=100",
-    text: "I was working in retail but wanted to enter digital marketing. Shanthini Mam’s creative approach to social media campaigns inspired me. Now, I’m a Social Media Manager for a leading fashion brand, where my Instagram strategies increased engagement by 200%.",
+    role: "Social Media Analyst",
+    avatar: aravind, // Matching existing image
+    text: "I was working in retail, but I always wanted to do something creative. Inymart’s Digital Marketing Course opened my eyes to social media marketing. Today, I’m managing Instagram and Facebook campaigns for a leading fashion brand, and I'm loving every bit of it.",
   },
   {
     id: 3,
-    name: "Keerthana",
-    role: "PPC (Google Ads) Specialist",
-    avatar:
-      "https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&cs=tinysrgb&w=100&h=100",
-    text: "Numbers always excited me, but I didn’t know how to use them in marketing. With Manoj Jeevagan Sir’s in-depth PPC training, I became confident in running Google Ads and Meta Ads campaigns. Today, I manage ad budgets worth lakhs every month for a Bangalore-based startup.",
+    name: "Dinesh Kumar",
+    role: "Social Media Analyst",
+    avatar: dinesh, // Using existing image
+    text: "I had an interest in numbers but didn’t know how to use it in a career. Inymart taught me how to run Meta Ads effectively. Now, I work in a Bangalore startup, managing lakhs worth of ad budgets every month.",
   },
   {
     id: 4,
-    name: "Karthik",
+    name: "Aaron",
     role: "Content Marketing Executive",
-    avatar:
-      "https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=100&h=100",
-    text: "I loved writing but didn’t know how to turn it into a career. Shanthini Mam’s content marketing classes helped me build the skills I needed. Now I work as a Content Marketing Executive, creating blogs, social posts, and brand stories for a media company.",
+    avatar: aron, // Using existing image
+    text: "I always loved writing but didn’t know how to turn it into a career. Inymart helped me understand content marketing and storytelling. Today, I’m a Content Marketing Executive at a media company, creating campaigns that people remember.",
   },
   {
     id: 5,
-    name: "Nivetha",
-    role: "E-commerce Marketing Specialist",
-    avatar:
-      "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=100&h=100",
-    text: "I wanted to work in the e-commerce field. With Deen Sir’s training in product listing optimization and ad targeting, I landed a role as an E-commerce Marketing Specialist in an online fashion store, helping them boost sales through targeted campaigns.",
+    name: "Aiwen",
+    role: "SEO Specialist",
+    avatar: aiwen, // Using existing image
+    text: "My dream was to work in e-commerce. The trainers at Inymart gave me hands-on training in product listing optimization, ad campaigns, and analytics. I’m now working with an online fashion store and helping them boost sales every month.",
   },
   {
     id: 6,
-    name: "Dinesh",
-    role: "Freelance Digital Marketer",
-    avatar:
-      "https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=100&h=100",
-    text: "I always wanted career freedom. Manoj Jeevagan Sir mentored me on client handling, lead generation, and proposal writing. Today, I’m a freelance digital marketer serving clients from India, Dubai, and Singapore.",
+    name: "Sakthi",
+    role: "Digital Marketing Analyst",
+    avatar: sakthi, // Using existing image
+    text: "I wanted to start my career in digital marketing but wasn’t sure where to begin. Inymart’s training gave me complete practical knowledge in SEO, social media, and paid ads. Now, I’m working as a Digital Marketing Executive, managing campaigns and helping my company grow its online presence every day.",
   },
   {
     id: 7,
-    name: "Harini",
-    role: "Email Marketing Strategist",
-    avatar:
-      "https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&w=100&h=100",
-    text: "Email marketing felt boring until Shanthini Mam showed me how automation can change business growth. Now, I work as an Email Marketing Strategist for a SaaS company, creating high-converting campaigns that bring in consistent leads.",
+    name: "Asmiya",
+    role: "SEO Specialist",
+    avatar: asmiya, // Using existing image
+    text: "My dream was to build a career in digital marketing. The trainers at Inymart gave me hands-on training in keyword research, on-page SEO, technical optimization, and analytics. I’m now working as an SEO Specialist for a company, helping them improve their search rankings and drive more organic traffic every month.",
   },
   {
     id: 8,
-    name: "Santhosh",
-    role: "YouTube Marketing Specialist",
-    avatar:
-      "https://images.pexels.com/photos/91227/pexels-photo-91227.jpeg?auto=compress&cs=tinysrgb&w=100&h=100",
-    text: "I had a small YouTube channel but didn’t know how to grow it. Deen Sir taught me YouTube SEO, thumbnails, and audience engagement strategies. Today, I manage YouTube campaigns for a tech brand and help them reach millions of views.",
+    name: "Mercy",
+    role: "Digital Marketing Executive",
+    avatar: mercy, // Matching existing image
+    text: "My dream was to build a career in digital marketing. The trainers at Inymart gave me hands-on training in SEO, social media management, paid ads, and analytics. I’m now working as a Digital Marketing Executive, running campaigns across multiple platforms and helping my company grow its online presence every month.",
   },
   {
     id: 9,
-    name: "Lavanya",
+    name: "Afzal",
     role: "Digital Marketing Analyst",
-    avatar:
-      "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=100&h=100",
-    text: "As a B.Com graduate, I had no technical skills. With the combined mentorship of Deen Sir (SEO), Shanthini Mam (Social Media), and Manoj Jeevagan Sir (Paid Ads), I became a Digital Marketing Analyst in a Coimbatore MNC, handling SEO, PPC, and analytics.",
+    avatar: afzal, // Using existing image
+    text: "I was a B.Com graduate with no tech background. Inymart gave me practical training in SEO, PPC, and analytics. Today, I’m a Digital Marketing Analyst at an MNC in Coimbatore, and I feel proud of my growth.",
   },
   {
     id: 10,
-    name: "Praveen",
-    role: "Brand Strategist",
-    avatar:
-      "https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=100&h=100",
-    text: "I wanted to build brands from scratch. The mentors at Inymart Academy — Deen, Shanthini, and Manoj Jeevagan — taught me everything from branding to ad promotions. Today, I work as a Brand Strategist for a luxury real estate company, creating campaigns that close high-value deals.",
-  },
-  {
-    id: 11,
-    name: "Santhosh",
-    role: "YouTube Marketing Specialist",
-    avatar:
-      "https://images.pexels.com/photos/91227/pexels-photo-91227.jpeg?auto=compress&cs=tinysrgb&w=100&h=100",
-    text: "I had a small YouTube channel but didn’t know how to grow it. Deen Sir taught me YouTube SEO, thumbnails, and audience engagement strategies. Today, I manage YouTube campaigns for a tech brand and help them reach millions of views.",
-  },
-  {
-    id: 12,
-    name: "Lavanya",
-    role: "Digital Marketing Analyst",
-    avatar:
-      "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=100&h=100",
-    text: "As a B.Com graduate, I had no technical skills. With the combined mentorship of Deen Sir (SEO), Shanthini Mam (Social Media), and Manoj Jeevagan Sir (Paid Ads), I became a Digital Marketing Analyst in a Coimbatore MNC, handling SEO, PPC, and analytics.",
-  },
-  {
-    id: 13,
-    name: "Praveen",
-    role: "Brand Strategist",
-    avatar:
-      "https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=100&h=100",
-    text: "I wanted to build brands from scratch. The mentors at Inymart Academy — Deen, Shanthini, and Manoj Jeevagan — taught me everything from branding to ad promotions. Today, I work as a Brand Strategist for a luxury real estate company, creating campaigns that close high-value deals.",
+    name: "Sharukhan",
+    role: "SEO Executive",
+    avatar: sharukh, // Using existing image
+    text: "I was a B.Com graduate with no technical background. Inymart gave me practical training in keyword research, on-page SEO, and analytics. Today, I’m working as an SEO Executive in a reputed company, helping them improve their website rankings and organic traffic, and I feel proud of my growth.",
   },
 ];
 
@@ -158,16 +135,17 @@ function MarqueeColumn({ testimonials, duration, delay }) {
 
 export default function TestimonialsSection() {
   const col1 = testimonials.filter((_, i) => i % 3 === 0);
+  const { isPopupOpen, openPopup, closePopup } = usePopup(); // Get openPopup here
   const col2 = testimonials.filter((_, i) => i % 3 === 1);
   const col3 = testimonials.filter((_, i) => i % 3 === 2);
 
   return (
-    <section className="relative py-20 px-4 sm:px-8 bg-black text-white overflow-hidden">
+    <section className="relative py-10 px-4 sm:px-8 bg-black text-white overflow-hidden">
       <div className="max-w-7xl mx-auto relative">
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-16">
           Real Stories, <span className="bg-gradient-to-r from-red-500 to-yellow-400 bg-clip-text text-transparent">
-               Real Win
-              </span>
+                  Real Win
+                </span>
         </h2>
 
         <div className="relative grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -179,24 +157,24 @@ export default function TestimonialsSection() {
           <MarqueeColumn testimonials={col3} duration={50} delay={4} />
         </div>
       </div>
-      <div className="text-center pt-[80px] bg-[black]">
+      <div className="text-center pt-[40px] bg-[black]">
           {/* Avatars Row */}
           <div className="flex justify-center -space-x-4 mb-6">
-            <img className="w-16 h-16 rounded-full border-2 border-black" src={deens} alt="user" />
-            <img className="w-16 h-16 rounded-full border-2 border-black" src={form} alt="user" />
-            <img className="w-16 h-16 rounded-full border-2 border-black" src={deens} alt="user" />
-            <img className="w-16 h-16 rounded-full border-2 border-black" src={form} alt="user" />
-            <img className="w-16 h-16 rounded-full border-2 border-black" src={deens} alt="user" />
-            <img className="w-16 h-16 rounded-full border-2 border-black" src={form} alt="user" />
-            <img className="w-16 h-16 rounded-full border-2 border-black" src={deens} alt="user" />
-            <img className="w-16 h-16 rounded-full border-2 border-black" src={form} alt="user" />
-            <img className="w-16 h-16 rounded-full border-2 border-black" src={deens} alt="user" />
+            <img className="w-16 h-16 rounded-full border-2 border-black object-cover" src={afzal} alt="user" />
+            <img className="w-16 h-16 rounded-full border-2 border-black object-cover" src={asmath} alt="user" />
+            <img className="w-16 h-16 rounded-full border-2 border-black object-cover" src={sakthi} alt="user" />
+            <img className="w-16 h-16 rounded-full border-2 border-black object-cover" src={asmiya} alt="user" />
+            <img className="w-16 h-16 rounded-full border-2 border-black object-cover" src={sharukh} alt="user" />
+            <img className="w-16 h-16 rounded-full border-2 border-black object-cover" src={dinesh} alt="user" />
+            <img className="w-16 h-16 rounded-full border-2 border-black object-cover" src={aron} alt="user" />
+            <img className="w-16 h-16 rounded-full border-2 border-black object-cover" src={aravind} alt="user" />
+            <img className="w-16 h-16 rounded-full border-2 border-black object-cover" src={afzal} alt="user" />
           </div>
 
           {/* Highlight Text */}
-          <h2 className="text-xl md:text-2xl font-bold mb-3">
+          <h2 className="text-xl md:text-2xl font-bold">
             <span className="bg-gradient-to-r from-red-500 via-orange-500 to-yellow-400 bg-clip-text text-transparent">
-              +25,000 Students
+              25,000+ Students
             </span><span className="text-white pl-3">
             building their careers with Inymart Academy</span>
           </h2>
@@ -208,9 +186,10 @@ export default function TestimonialsSection() {
           </p>
 
           {/* CTA */}
-          <button className="px-6 py-3 bg-gradient-to-r from-orange-500 via-red-500 to-yellow-400 text-white font-semibold rounded-full shadow-lg hover:scale-105 transition">
+          <button className="px-6 py-3 bg-gradient-to-r from-orange-500 via-red-500 to-yellow-400 text-white font-semibold rounded-full shadow-lg hover:scale-105 transition" onClick={openPopup}>
             Begin Your Journey with Us
           </button>
+           <PopupForm isOpen={isPopupOpen} onClose={closePopup} />
         </div>
     </section>
   );

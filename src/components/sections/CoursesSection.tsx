@@ -165,7 +165,7 @@ const InymartAdvantages = () => {
   ];
 
   return (
-    <div className="bg-gradient-to-b from-[#14100C] to-[#25170A] py-20  lg:py-28 px-4 sm:px-6 lg:px-8 overflow-hidden relative">
+    <div className="bg-gradient-to-b from-[#14100C] to-[#25170A] py-10  lg:py-10 px-4 sm:px-6 lg:px-8 overflow-hidden relative">
         {/* Background glowing orbs */}
         <div className="absolute top-0 left-0 -translate-x-1/4 w-96 h-96 bg-orange-500/10 rounded-full filter blur-3xl"></div>
         <div className="absolute bottom-0 right-0 translate-x-1/4 w-96 h-96 bg-red-500/10 rounded-full filter blur-3xl"></div>
@@ -192,11 +192,11 @@ const InymartAdvantages = () => {
 
           {/* Center Column */}
           <div className="relative flex justify-center items-end h-full min-h-[500px] lg:min-h-0">
-              <div ref={manRef} className="relative bottom-[-110px] z-10">
+              <div ref={manRef} className="relative sm:bottom-0 md:bottom-[-40px] z-10">
                 <img
                   src={thinking}
                   alt="Man thinking about digital marketing strategies"
-                  className="max-w-full h-auto drop-shadow-2xl"
+                  className="max-w-full h-[600px] object-cover sm:opacity-0 md:opacity-100 drop-shadow-2xl"
                   onError={(e) => { e.target.onerror = null; e.target.src='https://placehold.co/400x600/14100C/FFFFFF?text=Inymart'; }}
                 />
               </div>

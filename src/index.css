@@ -17,6 +17,6 @@ body {
 
 .animate-blink-glow {
   animation: blink-glow 1.8s ease-in-out infinite;
-  color: #ffffff00;
+  color: #f7d785;
 }
 

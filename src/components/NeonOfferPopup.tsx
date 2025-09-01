@@ -20,7 +20,7 @@ const SunriseOfferPopup: React.FC<SunriseOfferPopupProps> = ({ onClose }) => {
     location: '',
     mobile: '',
     email: '',
-    occupation: '',
+    // occupation: '',
   });
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -28,11 +28,26 @@ const SunriseOfferPopup: React.FC<SunriseOfferPopupProps> = ({ onClose }) => {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+   const handleSubmit = async (e) => {
     e.preventDefault();
-    // Here you would typically send the data to a server
-    console.log('Form Submitted:', formData);
-    setView('success'); // Switch to the success view
+    try {
+      const response = await fetch('https://inymartacademy.com/new/api/sunrise_submission.php', { // Replace with your actual URL
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: new URLSearchParams(form).toString(),
+      });
+      const result = await response.json();
+      console.log('Response:', result); // Debug response
+      alert(result.message);
+      if (result.success) {
+        setForm({ name: '', reason: '', mobile: '', email: '', message: '' });
+      }
+    } catch (error) {
+      console.error('Submission error:', error);
+      alert('An error occurred. Please try again later.');
+    }
   };
 
   // --- Animation Variants ---
@@ -166,10 +181,10 @@ const SunriseOfferPopup: React.FC<SunriseOfferPopupProps> = ({ onClose }) => {
                       <input type="email" name="email" id="email" required value={formData.email} onChange={handleInputChange} className="mt-1 w-full bg-[#2a201a] border-2 border-orange-500/30 rounded-md p-2 text-white focus:outline-none focus:border-amber-400 transition-colors" />
                     </div>
                   </div>
-                  <div>
+                  {/* <div>
                     <label htmlFor="occupation" className="text-sm font-semibold text-gray-300">Occupation</label>
                     <input type="text" name="occupation" id="occupation" required value={formData.occupation} onChange={handleInputChange} className="mt-1 w-full bg-[#2a201a] border-2 border-orange-500/30 rounded-md p-2 text-white focus:outline-none focus:border-amber-400 transition-colors" />
-                  </div>
+                  </div> */}
                   <button type="submit" className="w-full mt-2 py-3 text-lg font-bold text-white bg-gradient-to-r from-orange-500 to-red-600 rounded-lg shadow-[0_0_15px_rgba(249,115,22,0.5)] hover:shadow-[0_0_25px_rgba(249,115,22,0.8)] hover:scale-105 transition-all duration-300">
                     Submit Details
                   </button>

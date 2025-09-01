@@ -4,7 +4,7 @@ import Footer from './components/Footer';
 import HeroSection from './components/HeroSection';
 import AboutSection from './components/sections/AboutSection';
 import CoursesSection from './components/sections/CoursesSection';
-import CertificationsSection from "./components/sections/CertificationSection";
+import CertificationsSection from './components/sections/CertificationSection';
 import TeamSection from './components/sections/TeamSection';
 import TestimonialsSection from './components/sections/TestimonialsSection';
 import ContactSection from './components/sections/ContactSection';
@@ -18,50 +18,50 @@ import About from './components/pages/About';
 import Contact from './components/pages/Contact';
 import Blog from './components/pages/Blog';
 import Testimonials from './components/pages/Testimonials';
+import { PopupProvider, PopupForm, usePopup } from './components/pages/PopupSolution';
 
 // Home Page Component
 function HomePage() {
+  const { isPopupOpen, closePopup } = usePopup(); // Access popup context
+
   return (
     <div className="min-h-screen bg-white">
       <main>
         <div id="home">
           <HeroSection />
         </div>
-        
         <TeamSection />
         <TestimonialsSection />
         <AboutSection />
         <CertificationsSection />
-        
         <CoursesSection />
-        
-        
         <ContactSection />
       </main>
       <Footer />
+      <PopupForm isOpen={isPopupOpen} onClose={closePopup} />
     </div>
   );
 }
 
 function App() {
   return (
-    <Router basename='/new'>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        
-        {/* Direct pages — each will now import & render Header internally */}
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/blog" element={<Blog />} />
-        <Route path="/student-application" element={<StudentForm />} />
-        <Route path="/testimonials" element={<Testimonials />} />
-        <Route path="/masters-digital-marketing" element={<MastersDigitalMarketing />} />
-        <Route path="/diploma-digital-marketing" element={<DiplomaDigitalMarketing />} />
-        <Route path="/workshop" element={<Workshop />} />
-        <Route path="/internship" element={<Internship />} />
-        <Route path="/agentic-ai" element={<AgenticAI />} />
-      </Routes>
-    </Router>
+    <PopupProvider>
+      <Router basename='/'>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/student-application" element={<StudentForm />} />
+          <Route path="/community" element={<Testimonials />} />
+          <Route path="/masters-digital-marketing" element={<MastersDigitalMarketing />} />
+          <Route path="/diploma-digital-marketing" element={<DiplomaDigitalMarketing />} />
+          <Route path="/workshop" element={<Workshop />} />
+          <Route path="/internship" element={<Internship />} />
+          <Route path="/agentic-ai" element={<AgenticAI />} />
+        </Routes>
+      </Router>
+    </PopupProvider>
   );
 }
 

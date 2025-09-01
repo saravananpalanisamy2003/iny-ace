@@ -1,28 +1,76 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
 import Header from './Header';
-import NeonOfferPopup from './NeonOfferPopup'; // --- 1. IMPORT THE NEW POPUP ---
+import { usePopup, PopupForm } from './pages/PopupSolution';
+import NeonOfferPopup from './NeonOfferPopup';
 
 // --- Placeholder Images ---
-import user1 from '../assets/bg6.jpg';
-import user2 from '../assets/bg7.jpg';
-import user3 from '../assets//1.png';
-import user4 from '../assets/2.png';
-import user5 from '../assets/bg5.jpg';
-import user6 from '../assets/bg1.jpg';
-import user7 from '../assets/3.png';
-import user8 from '../assets/4.png';
-import user9 from '../assets/5.png';
-import user10 from '../assets/6.png';
-import user11 from '../assets/7.png';
-import user12 from '../assets/8.png';
-import user13 from '../assets/bg9.jpg';
-import user14 from '../assets/bg3.jpg';
-import user15 from '../assets/bg4.jpg';
-
-// --- 1. IMPORT YOUR BACKGROUND IMAGE HERE ---
+import user1 from '../assets/1.png';
+import user2 from '../assets/2.png';
+import user3 from '../assets/3.png';
+import user4 from '../assets/4.png';
+import user5 from '../assets/5.png';
+import user6 from '../assets/6.png';
+import user7 from '../assets/7.png';
+import user8 from '../assets/8.png';
+import user9 from '../assets/9.png';
+import user10 from '../assets/10.png';
+import user11 from '../assets/11.png';
+import user12 from '../assets/1.png';
+import user13 from '../assets/2.png';
+import user14 from '../assets/3.png';
+import user15 from '../assets/4.png';
 import heroBg from '../assets/hero-bg.png'; // Make sure this path is correct!
+
+const VideoPlayIcon = () => {
+    const { isPopupOpen, openPopup, closePopup } = usePopup(); // Get openPopup here
+  return (
+    <div className="absolute top-[480px] md:top-[380px] inset-0 flex items-center justify-center">
+      {/* Main container for the button and its animations */}
+      <motion.div
+        className="relative"
+        initial={{ scale: 0.8, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 0.5 }}
+      >
+        {/* Layer 1 (Farthest, largest pulse) */}
+        <motion.div
+          className="absolute inset-0 rounded-[10px] w-auto h-[65px] py-2 bg-white/30"
+          animate={{
+            scale: [1, 1.1, 1], // Expands the most
+            opacity: [0.6, 0, 0.6],
+          }}
+          transition={{
+            duration: 3,
+            repeat: Infinity,
+            ease: "easeInOut",
+            
+          }}
+        />
+
+        {/* Layer 2 (Closer, smaller pulse) */}
+        <motion.div
+          className="absolute inset-0 rounded-[10px] w-auto h-[65px] py-2 bg-white/40"
+          animate={{
+            scale: [1, 1.2, 1], // Expands less than the outer layer
+            opacity: [0.6, 0, 0.6],
+          }}
+          transition={{
+            duration: 3,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+
+        {/* Layer 3 (The visible button) */}
+        <div className="relative w-auto px-8 py-4 flex items-center my-1 justify-center text-gray-900 font-bold hover:bg-[transparent] hover:text-white border border-orange-900 hover:border-white bg-white rounded-[10px] cursor-pointer shadow-lg" onClick={openPopup}>
+          Start Learning Today
+        </div>
+         <PopupForm isOpen={isPopupOpen} onClose={closePopup} />
+      </motion.div>
+    </div>
+  );
+};
 
 const users = [
     { id: 1, img: user1 }, { id: 2, img: user2 }, { id: 3, img: user3 },
@@ -33,20 +81,16 @@ const users = [
 ];
 
 const HeroSection = () => {
-    // --- 2. ADD STATE AND AN EFFECT TO CONTROL THE POPUP ---
-    const [showPopup, setShowPopup] = useState(false);
+    
+    const [showPopup, setShowPopup] = React.useState(false);
 
-    useEffect(() => {
+    React.useEffect(() => {
         const timer = setTimeout(() => {
             setShowPopup(true);
-        }, 3000); // 5000 milliseconds = 5 seconds
-
-        // Cleanup the timer if the component unmounts
+        }, 8000);
         return () => clearTimeout(timer);
-    }, []); // Empty dependency array ensures this runs only once on mount
+    }, []);
 
-
-    // Animation variants for the text
     const containerVariants = {
         hidden: { opacity: 0 },
         visible: { opacity: 1, transition: { staggerChildren: 0.2, delayChildren: 0.3 } },
@@ -57,12 +101,10 @@ const HeroSection = () => {
         visible: { opacity: 1, y: 0, transition: { type: 'spring', damping: 15, stiffness: 100 } },
     };
 
-    // --- 3D Ring Calculation ---
     const numImages = users.length;
     const radius = '35rem';
     const angleIncrement = 360 / numImages;
 
-    // --- Snowfall Circles ---
     const circles = Array.from({ length: 50 }).map((_, i) => ({
         id: i,
         x: Math.random() * 100,
@@ -75,28 +117,21 @@ const HeroSection = () => {
 
     return (
         <div className="bg-[#0a0a0a]">
-            {/* --- 3. RENDER THE POPUP CONDITIONALLY --- */}
             <AnimatePresence>
                 {showPopup && <NeonOfferPopup onClose={() => setShowPopup(false)} />}
             </AnimatePresence>
 
             <section className="relative w-full min-h-screen flex flex-col items-center text-white overflow-hidden pt-22 ">
-
-                {/* --- HEADER MOVED AND POSITIONED HERE --- */}
                 <div className="absolute top-0 left-0 right-0 z-50">
                     <Header />
                 </div>
-
-                {/* --- BACKGROUND IMAGE --- */}
                 <div
                     className="absolute inset-0 z-0 bg-cover bg-center"
-                    // --- 2. USE THE IMPORTED VARIABLE HERE ---
                     style={{ backgroundImage: `url(${heroBg})`, backgroundPosition: `top` }}
                 >
-                    <div className="absolute inset-0 bg-black/50"></div> {/* Optional: Adds a dark overlay for better text readability */}
+                    <div className="absolute inset-0 bg-black/50"></div>
                 </div>
 
-                {/* --- FLOATING CIRCLES (SNOWFALL EFFECT) --- */}
                 <div className="absolute inset-0 z-10 overflow-hidden">
                     {circles.map(circle => (
                         <motion.div
@@ -107,9 +142,7 @@ const HeroSection = () => {
                                 height: `${circle.size}px`,
                                 left: `${circle.x}%`,
                             }}
-                            animate={{
-                                y: ['-10vh', '110vh'],
-                            }}
+                            animate={{ y: ['-10vh', '110vh'] }}
                             transition={{
                                 duration: circle.duration,
                                 delay: circle.delay,
@@ -120,51 +153,37 @@ const HeroSection = () => {
                     ))}
                 </div>
 
-
-                <div className="relative z-20 flex   flex-col items-center text-center w-full px-3  mx-auto">
-                    {/* Main Headline and Subtext */}
-                    <motion.div variants={containerVariants} initial="hidden" animate="visible" className="pt-[170px] flex flex-col items-center gap-3 sm:px-3">
+                <div className="relative z-20 flex flex-col items-center text-center w-full px-3 mx-auto">
+                    <motion.div variants={containerVariants} initial="hidden" animate="visible" className="pt-[170px] flex flex-col items-center gap-3 relative mb-12 sm-px-3">
                         <motion.h6
                             className="text-sm bg-white/30 px-5 py-2 rounded-full md:text-sm font-bold tracking-tight"
-                            animate={{
-                                scale: [1, 0.92, 1], // shrink slightly then return
-                            }}
+                            animate={{ scale: [1, 0.92, 1] }}
                             transition={{
-                                duration: 3,       // slower & smoother
-                                repeat: Infinity,  // loop forever
-                                ease: "easeInOut",  // smooth in & out
+                                duration: 3,
+                                repeat: Infinity,
+                                ease: "easeInOut",
                             }}
                         >
                             No.1 Digital Marketing Training Institute in Trichy
                         </motion.h6>
-
-
-
-
                         <motion.h1 variants={itemVariants} className="text-3xl md:text-4xl font-bold tracking-tight">
-                            Inymart
-                            Institute  of
+                            Inymart Institute of
                             <span className="bg-gradient-to-r from-orange-400 to-yellow-400 bg-clip-text text-transparent"> Digital Learnings</span>
                         </motion.h1>
                         <motion.p variants={itemVariants} className="max-w-3xl text-lg text-gray-300">
                             Inymart Academy, the top digital marketing training institute in Trichy, transforms careers in just 12 weeks with our industry-leading digital marketing course in Trichy.
                         </motion.p>
-                        <motion.button variants={itemVariants} className="flex items-center justify-center gap-2 px-6 py-3 font-bold bg-white border-2 border-white backdrop-blur-lg text-black rounded-lg shadow-lg hover:bg-white/0 hover:text-orange-500 transition-all duration-300">
-                            Start Learning Today
-                            <ArrowRight className="w-5 h-5" />
-                        </motion.button>
+                        <VideoPlayIcon />
                     </motion.div>
                 </div>
 
-                {/* --- 3D Rotating Carousel --- */}
                 <div className="relative top-5 w-full h-[30rem] mt-[0px] flex items-center justify-center">
-                    {/* The 3D viewport */}
                     <div className="absolute w-full h-full" style={{ perspective: '500px' }}>
                         <motion.div
                             className="absolute w-full h-full"
                             style={{
                                 transformStyle: 'preserve-3d',
-                                transform: 'translateZ(-25rem)', // Pushes the ring away
+                                transform: 'translateZ(-25rem)',
                             }}
                             animate={{ rotateY: 360 }}
                             transition={{ duration: 50, ease: 'linear', repeat: Infinity }}
@@ -183,7 +202,6 @@ const HeroSection = () => {
                         </motion.div>
                     </div>
 
-                    {/* The SOLID OVERLAYS */}
                     <div className="absolute left-0 top-0 bottom-0 "></div>
                     <div className="absolute right-0 top-0 bottom-0 "></div>
                 </div>

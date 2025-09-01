@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import { usePopup, PopupForm } from '../pages/PopupSolution';
 import { Player } from "@lottiefiles/react-lottie-player";
 import about from '../../assets/about-bg.png';
 import { gsap } from "gsap";
@@ -7,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const DiversitySection = () => {
+    const { isPopupOpen, openPopup, closePopup } = usePopup(); // Get openPopup here
   const sectionRef = useRef(null);
   const rocketRef = useRef(null); // This now refers to the container for the image and its background animation
   const textRef = useRef(null);
@@ -38,8 +40,8 @@ const DiversitySection = () => {
         {
           opacity: 0,
           y: 50,
-          duration: 2.4, // 🐢 SLOWER: Increased from 1.2 to 2.4 seconds
-          stagger: 0.5,  // 🐢 MORE DELAY: Increased from 0.3 to 0.5 seconds
+          duration: 1.8, // 🐢 SLOWER: Increased from 1.2 to 2.4 seconds
+          stagger: 0.2,  // 🐢 MORE DELAY: Increased from 0.3 to 0.5 seconds
           ease: "power3.out",
         },
         "-=1" // This timing can remain the same
@@ -52,7 +54,7 @@ const DiversitySection = () => {
   return (
     <section
       ref={sectionRef}
-      className="py-[150px] bg-gradient-to-br from-black via-gray-900 to-orange-950 text-white relative overflow-hidden"
+      className="py-[80px] bg-gradient-to-br from-black via-gray-900 to-orange-950 text-white relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -124,9 +126,10 @@ const DiversitySection = () => {
               </div>
             </div>
 
-            <button className="fade-text bg-gradient-to-r from-red-500 to-yellow-500 hover:from-orange-600 hover:to-red-600 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-colors duration-200 shadow-lg hover:shadow-xl  block text-start">
+            <button className="fade-text bg-gradient-to-r from-red-500 to-yellow-500 hover:from-orange-600 hover:to-red-600 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-colors duration-200 shadow-lg hover:shadow-xl  block text-start" onClick={openPopup}>
               Get Started
             </button>
+            <PopupForm isOpen={isPopupOpen} onClose={closePopup} />
           </div>
         </div>
       </div>

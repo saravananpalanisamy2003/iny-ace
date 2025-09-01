@@ -4,6 +4,14 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Header from '../Header';
 import Footer from '../Footer';
+import IMG10 from '../../assets/IMG16.jpeg' 
+import { usePopup, PopupForm } from '../pages/PopupSolution';
+import IMG11 from '../../assets/IMG17.jpeg'
+import IMG12 from '../../assets/IMG18.jpeg'
+import IMG13 from '../../assets/IMG19.jpeg'
+import IMG14 from '../../assets/IMG2.jpg'
+import IMG15 from '../../assets/IMG12.jpeg'
+
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,6 +30,7 @@ const AccordionItem = ({ title, content, isOpen, onClick }) => (
             <span className="text-lg font-semibold text-white">{title}</span>
             <ChevronDown className={`w-6 h-6 text-orange-400 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
         </button>
+        
         <div className={`grid transition-all duration-500 ease-in-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
             <div className="overflow-hidden">
                 <p className="p-5 text-orange-200 bg-black/20">{content}</p>
@@ -31,6 +40,7 @@ const AccordionItem = ({ title, content, isOpen, onClick }) => (
 );
 
 export default function Workshop() {
+      const { isPopupOpen, openPopup, closePopup } = usePopup(); // Get openPopup here
     const mainRef = useRef(null);
     const [openAccordion, setOpenAccordion] = useState(0);
 
@@ -100,7 +110,7 @@ export default function Workshop() {
 
                     <div className="absolute inset-0 parallax-container">
                          
-                        <img src="https://images.pexels.com/photos/1624438/pexels-photo-1624438.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Person watching a sunrise" className="parallax-image absolute inset-0 h-full w-full object-cover opacity-50"/>
+                        <img src={IMG10} alt="Person watching a sunrise" className="parallax-image absolute inset-0 h-full w-full object-cover opacity-50"/>
                         <div className="absolute inset-0 bg-gradient-to-t from-[#1a110a] via-[#1a110a]/50 to-transparent"></div>
                     </div>
                     <div className="relative max-w-5xl mx-auto px-6">
@@ -114,15 +124,16 @@ export default function Workshop() {
                             {workshopContent.description}
                         </p>
                         <div className="animate-item">
-                            <button className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-black transition-all duration-300 bg-gradient-to-r from-orange-400 to-yellow-400 rounded-lg hover:from-orange-500 hover:to-yellow-500 shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40 transform hover:scale-105">
+                            <button className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-black transition-all duration-300 bg-gradient-to-r from-orange-400 to-yellow-400 rounded-lg hover:from-orange-500 hover:to-yellow-500 shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40 transform hover:scale-105" onClick={openPopup}>
                                 Register Now <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
                             </button>
+                           
                         </div>
                     </div>
                 </section>
 
                 {/* --- WHY ATTEND SECTION (VERTICAL LAYOUT) --- */}
-                <section className="py-24 animated-section">
+                <section className="py-8 animated-section">
                     <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                         <div className="space-y-8">
                             {workshopContent.whyAttend.map((item, index) => (
@@ -139,13 +150,13 @@ export default function Workshop() {
                         </div>
                         <div className="h-[500px] rounded-2xl overflow-hidden animate-item">
                             
-                            <img src="https://images.pexels.com/photos/3184433/pexels-photo-3184433.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Engaged workshop audience" className="w-full h-full object-cover"/>
+                            <img src={IMG11} alt="Engaged workshop audience" className="w-full h-full object-cover"/>
                         </div>
                     </div>
                 </section>
                 
                  {/* --- WHO SHOULD JOIN & WORKSHOP GALLERY --- */}
-                <section className="py-24 bg-black/20 animated-section">
+                <section className="py-14 bg-black/20 animated-section">
                     <div className="max-w-7xl mx-auto px-6">
                         <div className="text-center">
                             <h2 className="text-3xl md:text-4xl font-bold mb-4 animate-item">Is This Workshop For You?</h2>
@@ -154,12 +165,12 @@ export default function Workshop() {
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="space-y-4 pt-12">
-                                    <img src="https://images.pexels.com/photos/1181406/pexels-photo-1181406.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Workshop collaboration" className="h-64 w-full object-cover rounded-lg animate-item"/>
-                                    <img src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Team brainstorming" className="h-64 w-full object-cover rounded-lg animate-item"/>
+                                    <img src={IMG12} alt="Workshop collaboration" className="h-64 w-full object-cover rounded-lg animate-item"/>
+                                    <img src={IMG13} alt="Team brainstorming" className="h-64 w-full object-cover rounded-lg animate-item"/>
                                 </div>
                                 <div className="space-y-4">
-                                     <img src="https://images.pexels.com/photos/3184328/pexels-photo-3184328.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Presenter at a workshop" className="h-64 w-full object-cover rounded-lg animate-item"/>
-                                     <img src="https://images.pexels.com/photos/5905497/pexels-photo-5905497.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Networking at a seminar" className="h-64 w-full object-cover rounded-lg animate-item"/>
+                                     <img src={IMG14} alt="Presenter at a workshop" className="h-64 w-full object-cover rounded-lg animate-item"/>
+                                     <img src={IMG15} alt="Networking at a seminar" className="h-64 w-full object-cover rounded-lg animate-item"/>
                                 </div>
                             </div>
                             <div>
@@ -177,7 +188,7 @@ export default function Workshop() {
                 </section>
 
                 {/* --- WORKSHOP HIGHLIGHTS (ACCORDION) --- */}
-                <section className="py-24 animated-section">
+                <section className="py-14 animated-section">
                     <div className="max-w-4xl mx-auto px-6">
                         <div className="text-center mb-12">
                             <h2 className="text-3xl md:text-4xl font-bold mb-4 animate-item">Workshop Highlights</h2>
@@ -192,7 +203,7 @@ export default function Workshop() {
                 </section>
                 
                 {/* --- REGISTRATION CTA --- */}
-                <section className="py-24 animated-section">
+                <section className="py-14 animated-section">
                     <div className="relative max-w-5xl mx-auto px-6 py-16 text-center overflow-hidden border border-orange-500/20 rounded-2xl bg-black/20 backdrop-blur-md">
                         <div className="absolute inset-0 z-0 opacity-20">
                              
@@ -202,15 +213,16 @@ export default function Workshop() {
                             <h2 className="text-3xl md:text-4xl font-bold text-white animate-item mb-6">{workshopContent.register.title}</h2>
                             <p className="text-lg text-orange-200 mb-10 leading-relaxed max-w-3xl mx-auto animate-item">{workshopContent.register.text}</p>
                             <div className="animate-item">
-                               <button className="group relative inline-flex items-center justify-center px-10 py-4 text-xl font-bold text-black transition-all duration-300 bg-gradient-to-r from-orange-400 to-yellow-400 rounded-lg hover:from-orange-500 hover:to-yellow-500 shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40 transform hover:scale-105">
+                               <button className="group relative inline-flex items-center justify-center px-10 py-4 text-xl font-bold text-black transition-all duration-300 bg-gradient-to-r from-orange-400 to-yellow-400 rounded-lg hover:from-orange-500 hover:to-yellow-500 shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40 transform hover:scale-105" onClick={openPopup}>
                                     <span className="flex items-center justify-center"><Calendar className="w-6 h-6 mr-3" /> Secure Your Spot</span>
                                 </button>
+                                
                             </div>
                         </div>
                     </div>
                 </section>
             </main>
-
+ <PopupForm isOpen={isPopupOpen} onClose={closePopup} />
             <Footer />
         </div>
     );
