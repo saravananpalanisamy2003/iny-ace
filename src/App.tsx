@@ -15,6 +15,7 @@ import Workshop from './components/pages/Workshop';
 import Internship from './components/pages/Internship';
 import AgenticAI from './components/pages/AgenticAI';
 import About from './components/pages/About';
+import HeroFAQ from './components/HeroFAQ';
 import Contact from './components/pages/Contact';
 import Blog from './components/pages/Blog';
 import Testimonials from './components/pages/Testimonials';
@@ -36,6 +37,7 @@ function HomePage() {
         <CertificationsSection />
         <CoursesSection />
         <ContactSection />
+        <HeroFAQ/>
       </main>
       <Footer />
       <PopupForm isOpen={isPopupOpen} onClose={closePopup} />
@@ -46,7 +48,7 @@ function HomePage() {
 function App() {
   return (
     <PopupProvider>
-      <Router basename='/'>
+      <Router basename='/new'>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<About />} />

@@ -29,26 +29,26 @@ const SunriseOfferPopup: React.FC<SunriseOfferPopupProps> = ({ onClose }) => {
   };
 
    const handleSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      const response = await fetch('https://inymartacademy.com/new/api/sunrise_submission.php', { // Replace with your actual URL
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: new URLSearchParams(form).toString(),
-      });
-      const result = await response.json();
-      console.log('Response:', result); // Debug response
-      alert(result.message);
-      if (result.success) {
-        setForm({ name: '', reason: '', mobile: '', email: '', message: '' });
-      }
-    } catch (error) {
-      console.error('Submission error:', error);
-      alert('An error occurred. Please try again later.');
+  e.preventDefault();
+  try {
+    const response = await fetch('/new/api/sunrise_submission.php', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(form),
+    });
+    const result = await response.json();
+    console.log('Response:', result);
+    alert(result.message);
+    if (result.success) {
+      setFormData({ name: '', location: '', mobile: '', email: '' }); // Reset form
     }
-  };
+  } catch (error) {
+    console.error('Submission error:', error);
+    alert('An error occurred. Please try again later.');
+  }
+};
 
   // --- Animation Variants ---
   const backdropVariants = {

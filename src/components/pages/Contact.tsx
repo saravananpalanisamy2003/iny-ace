@@ -1,19 +1,27 @@
 import React, { useState } from 'react';
-import Footer from '../Footer';
+import { User, HelpCircle, Phone, Mail, MessageSquare, Send, Loader2, CheckCircle, XCircle } from 'lucide-react';
 import Header from '../Header';
-import contact from '../../assets/contact.jpg';
-import { User, HelpCircle, Phone, Mail, MessageSquare, Send } from 'lucide-react';
+import Footer from '../Footer';
+import contact_image from '../../assets/contact.jpg';
+// Using a placeholder for the image to make the component self-contained
+const contactImage = contact_image;
 
-const contactImage = contact;
+// Mock Header and Footer components for demonstration purposes
+
+
 
 const ContactPage = () => {
-  const [form, setForm] = useState({
+  const [formData, setFormData] = useState({
     name: '',
     reason: '',
     mobile: '',
     email: '',
     message: '',
   });
+
+  // --- IMPROVEMENT: State for submission status ---
+  const [status, setStatus] = useState('idle'); // 'idle', 'submitting', 'success', 'error'
+  const [responseMessage, setResponseMessage] = useState('');
 
   const reasons = [
     'General Inquiry',
@@ -25,7 +33,7 @@ const ContactPage = () => {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setForm((prev) => ({
+    setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
@@ -33,23 +41,35 @@ const ContactPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setStatus('submitting');
+    setResponseMessage('');
+
     try {
-      const response = await fetch('https://inymartacademy.com/new/api/contact_submission.php', { // Replace with your actual URL
+      const response = await fetch('/new/api/contact_submission.php', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: new URLSearchParams(form).toString(),
+        body: JSON.stringify(formData),
       });
+
       const result = await response.json();
-      console.log('Response:', result); // Debug response
-      alert(result.message);
-      if (result.success) {
-        setForm({ name: '', reason: '', mobile: '', email: '', message: '' });
+
+      if (!response.ok || !result.success) {
+        // Handle errors from the server (e.g., validation errors, server issues)
+        throw new Error(result.message || 'An unknown server error occurred.');
       }
+      
+      // --- IMPROVEMENT: Handle success state ---
+      setStatus('success');
+      setResponseMessage(result.message);
+      setFormData({ name: '', reason: '', mobile: '', email: '', message: '' }); // Clear form
+
     } catch (error) {
+      // --- IMPROVEMENT: Handle network or other errors ---
       console.error('Submission error:', error);
-      alert('An error occurred. Please try again later.');
+      setStatus('error');
+      setResponseMessage(error.message || 'An error occurred. Please try again later.');
     }
   };
 
@@ -75,7 +95,7 @@ const ContactPage = () => {
                 <input
                   type="text"
                   name="name"
-                  value={form.name}
+                  value={formData.name}
                   onChange={handleChange}
                   className="w-full pl-10 pr-4 py-3 rounded-lg bg-neutral-800 border border-neutral-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all"
                   placeholder="Enter your name"
@@ -86,7 +106,7 @@ const ContactPage = () => {
                 <HelpCircle className="absolute left-3 top-1/2 -translate-y-1/2 text-orange-400" size={20} />
                 <select
                   name="reason"
-                  value={form.reason}
+                  value={formData.reason}
                   onChange={handleChange}
                   className="w-full pl-10 pr-4 py-3 rounded-lg bg-neutral-800 border border-neutral-700 text-white focus:outline-none focus:ring-2 focus:ring-orange-500 appearance-none"
                   required
@@ -102,7 +122,7 @@ const ContactPage = () => {
                 <input
                   type="tel"
                   name="mobile"
-                  value={form.mobile}
+                  value={formData.mobile}
                   onChange={handleChange}
                   className="w-full pl-10 pr-4 py-3 rounded-lg bg-neutral-800 border border-neutral-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
                   placeholder="Mobile Number"
@@ -114,7 +134,7 @@ const ContactPage = () => {
                 <input
                   type="email"
                   name="email"
-                  value={form.email}
+                  value={formData.email}
                   onChange={handleChange}
                   className="w-full pl-10 pr-4 py-3 rounded-lg bg-neutral-800 border border-neutral-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
                   placeholder="example@email.com"
@@ -125,7 +145,7 @@ const ContactPage = () => {
                 <MessageSquare className="absolute left-3 top-3 text-orange-400" size={20} />
                 <textarea
                   name="message"
-                  value={form.message}
+                  value={formData.message}
                   onChange={handleChange}
                   rows={4}
                   className="w-full pl-10 pr-4 py-3 rounded-lg bg-neutral-800 border border-neutral-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 resize-none"
@@ -133,13 +153,34 @@ const ContactPage = () => {
                   required
                 />
               </div>
+              
+              {/* --- IMPROVEMENT: Display Success/Error Messages --- */}
+              {responseMessage && (
+                 <div className={`flex items-center gap-3 p-3 rounded-lg text-sm ${
+                    status === 'success' ? 'bg-green-900/50 text-green-300' : 'bg-red-900/50 text-red-300'
+                 }`}>
+                    {status === 'success' ? <CheckCircle size={20}/> : <XCircle size={20}/>}
+                    <span>{responseMessage}</span>
+                 </div>
+              )}
+
               <div className="pt-3">
                 <button
                   type="submit"
-                  className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-orange-500 to-red-600 text-white font-semibold py-3 rounded-lg hover:from-orange-600 hover:to-red-700 transition-all duration-300 shadow-lg shadow-orange-500/30 transform hover:scale-105"
+                  disabled={status === 'submitting'}
+                  className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-orange-500 to-red-600 text-white font-semibold py-3 rounded-lg hover:from-orange-600 hover:to-red-700 transition-all duration-300 shadow-lg shadow-orange-500/30 transform hover:scale-105 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  <Send size={20} />
-                  Send Message
+                  {status === 'submitting' ? (
+                    <>
+                      <Loader2 size={20} className="animate-spin" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      <Send size={20} />
+                      Send Message
+                    </>
+                  )}
                 </button>
               </div>
             </form>

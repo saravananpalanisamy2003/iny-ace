@@ -1,5 +1,8 @@
-
 import React, { createContext, useContext, useState, ReactNode } from 'react';
+
+// ----------------------------------------------------------------
+// 1. CONTEXT DEFINITION
+// ----------------------------------------------------------------
 
 // Define types for the context
 interface PopupContextType {
@@ -10,7 +13,10 @@ interface PopupContextType {
 
 const PopupContext = createContext<PopupContextType | undefined>(undefined);
 
-// Popup Provider Component
+// ----------------------------------------------------------------
+// 2. POPUP PROVIDER COMPONENT
+// ----------------------------------------------------------------
+
 interface PopupProviderProps {
   children: ReactNode;
 }
@@ -35,7 +41,10 @@ export const PopupProvider: React.FC<PopupProviderProps> = ({ children }) => {
   );
 };
 
-// Hook to use the popup context
+// ----------------------------------------------------------------
+// 3. CUSTOM HOOK
+// ----------------------------------------------------------------
+
 export const usePopup = () => {
   const context = useContext(PopupContext);
   if (!context) {
@@ -44,17 +53,76 @@ export const usePopup = () => {
   return context;
 };
 
-// Popup Form Component
+// ----------------------------------------------------------------
+// 4. POPUP FORM COMPONENT (CORRECTED)
+// ----------------------------------------------------------------
+
 interface PopupFormProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
 export const PopupForm: React.FC<PopupFormProps> = ({ isOpen, onClose }) => {
+  // State for form data
+  const [formData, setFormData] = useState({
+    reason: '',
+    fullName: '',
+    location: '',
+    mobileNo: '',
+    email: '',
+    occupation: '',
+    message: '',
+  });
+
+  // State for submission status and response message
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [responseMessage, setResponseMessage] = useState('');
+
   if (!isOpen) return null;
 
+  // Handler to update state on input changes
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData((prevData) => ({
+      ...prevData,
+      [name]: value,
+    }));
+  };
+
+  // Handler for form submission
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setStatus('submitting');
+    setResponseMessage('');
+
+    try {
+      // NOTE: This fetch URL is a placeholder. Replace it with your actual API endpoint.
+      const response = await fetch('/new/api/demo_submission.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || result.status !== 'success') {
+        throw new Error(result.message || 'An unknown server error occurred.');
+      }
+      
+      setStatus('success');
+      setResponseMessage(result.message || 'Thank you! Your submission was successful.');
+      // Reset form on success
+      setFormData({ reason: '', fullName: '', location: '', mobileNo: '', email: '', occupation: '', message: '' });
+
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : 'An error occurred. Please try again.';
+      setStatus('error');
+      setResponseMessage(errorMessage);
+    }
+  };
+
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-75 backdrop-blur-md flex items-center justify-center z-[9999] h-screen w-screen">
+    <div className="fixed inset-0 bg-black bg-opacity-75 backdrop-blur-md flex items-center justify-center z-[9999]">
       <div className="bg-gray-900 p-6 rounded-xl shadow-2xl w-full max-w-md relative" onClick={(e) => e.stopPropagation()}>
         <button
           onClick={onClose}
@@ -66,16 +134,21 @@ export const PopupForm: React.FC<PopupFormProps> = ({ isOpen, onClose }) => {
           <h2 className="text-2xl font-bold text-yellow-500 mb-2">Book Your Free Demo</h2>
           <p className="text-gray-400">Fill in your details and we'll contact you shortly.</p>
         </div>
-        <form className="space-y-4">
+        
+        <form className="space-y-4" onSubmit={handleSubmit}>
           <div>
             <label htmlFor="reason" className="block text-sm font-medium text-gray-300">
               Select a reason for contact
             </label>
             <select
               id="reason"
+              name="reason"
+              value={formData.reason}
+              onChange={handleChange}
               className="mt-1 block w-full bg-gray-800 border border-gray-700 rounded-md text-white p-2 focus:outline-none focus:ring-2 focus:ring-orange-500"
+              required
             >
-              <option value="">Select a reason</option>
+              <option value="" disabled>Select a reason...</option>
               <option value="general">General Inquiry</option>
               <option value="course">Course Information</option>
               <option value="admission">Admission/Enrollment</option>
@@ -91,10 +164,9 @@ export const PopupForm: React.FC<PopupFormProps> = ({ isOpen, onClose }) => {
                 Full Name
               </label>
               <input
-                type="text"
-                id="fullName"
+                type="text" id="fullName" name="fullName" value={formData.fullName} onChange={handleChange}
                 className="mt-1 block w-full bg-gray-800 border border-gray-700 rounded-md text-white p-2 focus:outline-none focus:ring-2 focus:ring-orange-500"
-                placeholder="Your name"
+                placeholder="Your name" required
               />
             </div>
             <div>
@@ -102,10 +174,9 @@ export const PopupForm: React.FC<PopupFormProps> = ({ isOpen, onClose }) => {
                 Location
               </label>
               <input
-                type="text"
-                id="location"
+                type="text" id="location" name="location" value={formData.location} onChange={handleChange}
                 className="mt-1 block w-full bg-gray-800 border border-gray-700 rounded-md text-white p-2 focus:outline-none focus:ring-2 focus:ring-orange-500"
-                placeholder="Your location"
+                placeholder="Your location" required
               />
             </div>
           </div>
@@ -115,10 +186,9 @@ export const PopupForm: React.FC<PopupFormProps> = ({ isOpen, onClose }) => {
                 Mobile No
               </label>
               <input
-                type="tel"
-                id="mobileNo"
+                type="tel" id="mobileNo" name="mobileNo" value={formData.mobileNo} onChange={handleChange}
                 className="mt-1 block w-full bg-gray-800 border border-gray-700 rounded-md text-white p-2 focus:outline-none focus:ring-2 focus:ring-orange-500"
-                placeholder="Your mobile number"
+                placeholder="Your mobile number" required
               />
             </div>
             <div>
@@ -126,10 +196,9 @@ export const PopupForm: React.FC<PopupFormProps> = ({ isOpen, onClose }) => {
                 Email ID
               </label>
               <input
-                type="email"
-                id="email"
+                type="email" id="email" name="email" value={formData.email} onChange={handleChange}
                 className="mt-1 block w-full bg-gray-800 border border-gray-700 rounded-md text-white p-2 focus:outline-none focus:ring-2 focus:ring-orange-500"
-                placeholder="Your email"
+                placeholder="Your email" required
               />
             </div>
           </div>
@@ -138,8 +207,7 @@ export const PopupForm: React.FC<PopupFormProps> = ({ isOpen, onClose }) => {
               Occupation
             </label>
             <input
-              type="text"
-              id="occupation"
+              type="text" id="occupation" name="occupation" value={formData.occupation} onChange={handleChange}
               className="mt-1 block w-full bg-gray-800 border border-gray-700 rounded-md text-white p-2 focus:outline-none focus:ring-2 focus:ring-orange-500"
               placeholder="Your occupation"
             />
@@ -149,17 +217,25 @@ export const PopupForm: React.FC<PopupFormProps> = ({ isOpen, onClose }) => {
               Message
             </label>
             <textarea
-              id="message"
+              id="message" name="message" value={formData.message} onChange={handleChange}
               className="mt-1 block w-full bg-gray-800 border border-gray-700 rounded-md text-white p-2 focus:outline-none focus:ring-2 focus:ring-orange-500 h-24 resize-none"
               placeholder="Your message"
             />
           </div>
+          
+          {responseMessage && (
+            <p className={`text-sm text-center ${status === 'success' ? 'text-green-400' : 'text-red-400'}`}>
+              {responseMessage}
+            </p>
+          )}
+
           <div className="flex justify-end">
             <button
               type="submit"
-              className="px-6 py-2 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-md hover:from-orange-400 hover:to-red-400"
+              disabled={status === 'submitting'}
+              className="px-6 py-2 bg-gradient-to-r from-orange-500 to-red-500 text-white font-semibold rounded-md hover:from-orange-400 hover:to-red-400 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              Submit Details
+              {status === 'submitting' ? 'Submitting...' : 'Submit Details'}
             </button>
           </div>
         </form>

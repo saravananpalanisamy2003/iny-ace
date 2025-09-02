@@ -10,6 +10,7 @@ import IMG4 from '../../assets/IMG11.jpeg';
 import IMG5 from '../../assets/IMG13.jpeg';
 import IMG6 from '../../assets/IMG2.jpg';
 import IMG7 from '../../assets/IMG3.jpeg';
+import SocialFAQ from './socialFAQ';
 import IMG8 from '../../assets/IMG9.jpeg';
 import IMG9 from '../../assets/IMG8.jpeg';
 import IMG10 from '../../assets/IMG7.jpeg';
@@ -212,7 +213,7 @@ const gameChangerFeatures = [
           </div>
         </div>
       </section>
-
+<SocialFAQ/>
       {/* Social Proof */}
       <section className="py-10 bg-[#14100C] animated-section">
         <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">

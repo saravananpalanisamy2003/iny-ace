@@ -5,9 +5,9 @@ import { usePopup, PopupForm } from './pages/PopupSolution';
 import NeonOfferPopup from './NeonOfferPopup';
 
 // --- Placeholder Images ---
-import user1 from '../assets/1.png';
+import user1 from '../assets/1.jpeg';
 import user2 from '../assets/2.png';
-import user3 from '../assets/3.png';
+import user3 from '../assets/3.jpeg';
 import user4 from '../assets/4.png';
 import user5 from '../assets/5.png';
 import user6 from '../assets/6.png';
@@ -16,10 +16,10 @@ import user8 from '../assets/8.png';
 import user9 from '../assets/9.png';
 import user10 from '../assets/10.png';
 import user11 from '../assets/11.png';
-import user12 from '../assets/1.png';
-import user13 from '../assets/2.png';
-import user14 from '../assets/3.png';
-import user15 from '../assets/4.png';
+import user12 from '../assets/12.jpeg';
+import user13 from '../assets/13.jpeg';
+import user14 from '../assets/14.jpeg';
+import user15 from '../assets/15.jpeg';
 import heroBg from '../assets/hero-bg.png'; // Make sure this path is correct!
 
 const VideoPlayIcon = () => {

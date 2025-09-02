@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  base: '/', // 👈 important for subfolder deployment
+  base: '/new/', // 👈 important for subfolder deployment
   plugins: [react()],
   optimizeDeps: {
     exclude: ['lucide-react'],

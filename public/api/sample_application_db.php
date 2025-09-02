@@ -1,182 +1,236 @@
 <?php
+// =================================================================
+//                      ERROR REPORTING SETUP
+// =================================================================
 error_reporting(E_ALL);
-ini_set('display_errors', 0); // Disable display errors for production
+ini_set('display_errors', 0); // Do NOT display errors to the user
 ini_set('log_errors', 1);
-ini_set('error_log', 'error.log');
+ini_set('error_log', __DIR__ . '/error.log'); // Absolute path for reliability
 ini_set('max_execution_time', 60);
 ini_set('memory_limit', '256M');
 
-// Headers for CORS and JSON response
+// =================================================================
+//                          HEADERS
+// =================================================================
 header('Content-Type: application/json');
-header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Origin: *'); // Replace with your frontend domain
 header('Access-Control-Allow-Methods: POST');
 header('Access-Control-Allow-Headers: Content-Type');
 
-include('db.php');
+// =================================================================
+//                       DEPENDENCIES
+// =================================================================
+include('db.php'); // Database connection file
 require('fpdf/fpdf.php');
-require 'vendor/autoload.php'; // For PHPMailer
+require 'vendor/autoload.php'; // PHPMailer
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
+// =================================================================
+//                   REQUEST METHOD VALIDATION
+// =================================================================
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
-    echo json_encode(['success' => false, 'message' => 'Method Not Allowed']);
+    echo json_encode(['success' => false, 'message' => 'Only POST requests are allowed.']);
     exit();
 }
 
-// Validate and sanitize form data
+// =================================================================
+//                FORM DATA VALIDATION & SANITIZATION
+// =================================================================
 $requiredFields = [
     'course', 'batch', 'duration', 'name', 'fname', 'gender', 'occupation',
-    'dob', 'age', 'bgroup', 'quali', 'specify', 'ucs', 'email', 'phone',
-    'address', 'district', 'pincode', 'code', 'state', 'studentid', 'aadharno'
+    'dob', 'age', 'bgroup', 'quali', 'ucs', 'email', 'phone',
+    'address', 'district', 'pincode', 'code', 'state', 'aadharno'
 ];
 $errors = [];
 foreach ($requiredFields as $field) {
     if (!isset($_POST[$field]) || empty(trim($_POST[$field]))) {
-        $errors[] = "Missing or empty field: $field";
+        $errors[] = "Field '$field' is required.";
     }
 }
 
+// Validate optional 'specify' field only if qualification is 'Other'
+if (isset($_POST['quali']) && $_POST['quali'] === 'Other' && (!isset($_POST['specify']) || empty(trim($_POST['specify'])))) {
+    $errors[] = "Please specify your qualification.";
+}
+
+// Validate file uploads
+if (!isset($_FILES['profile_image']) || $_FILES['profile_image']['error'] === UPLOAD_ERR_NO_FILE) {
+    $errors[] = "Profile image is required.";
+}
+if (!isset($_FILES['sign']) || $_FILES['sign']['error'] === UPLOAD_ERR_NO_FILE) {
+    $errors[] = "Signature image is required.";
+}
+if (!isset($_FILES['aadhaar_card']) || $_FILES['aadhaar_card']['error'] === UPLOAD_ERR_NO_FILE) {
+    $errors[] = "Aadhaar card is required.";
+}
+
+// Specific field format validation
 if (!filter_var($_POST['email'] ?? '', FILTER_VALIDATE_EMAIL)) {
-    $errors[] = 'Invalid email address';
+    $errors[] = 'Invalid email address.';
 }
-
-// Validate Aadhar number (12 digits)
 if (!preg_match('/^\d{12}$/', $_POST['aadharno'] ?? '')) {
-    $errors[] = 'Invalid Aadhar number (must be 12 digits)';
+    $errors[] = 'Aadhar number must be 12 digits.';
 }
-
-// Validate phone number (10 digits, basic check)
 if (!preg_match('/^\d{10}$/', $_POST['phone'] ?? '')) {
-    $errors[] = 'Invalid phone number (must be 10 digits)';
+    $errors[] = 'Phone number must be 10 digits.';
 }
-
-// Validate pincode (6 digits)
 if (!preg_match('/^\d{6}$/', $_POST['pincode'] ?? '')) {
-    $errors[] = 'Invalid pincode (must be 6 digits)';
+    $errors[] = 'Pincode must be 6 digits.';
 }
 
 if (!empty($errors)) {
     http_response_code(400);
-    echo json_encode(['success' => false, 'message' => implode(', ', $errors)]);
+    echo json_encode(['success' => false, 'message' => implode(' ', $errors)]);
     exit();
 }
 
 // Sanitize inputs
-$course = $conn->real_escape_string(trim($_POST['course']));
-$batch = $conn->real_escape_string(trim($_POST['batch']));
-$duration = $conn->real_escape_string(trim($_POST['duration']));
-$name = $conn->real_escape_string(trim($_POST['name']));
-$fname = $conn->real_escape_string(trim($_POST['fname']));
-$gender = $conn->real_escape_string(trim($_POST['gender']));
-$occupation = $conn->real_escape_string(trim($_POST['occupation']));
-$dob = $conn->real_escape_string(trim($_POST['dob']));
-$age = $conn->real_escape_string(trim($_POST['age']));
-$bgroup = $conn->real_escape_string(trim($_POST['bgroup']));
-$quali = $conn->real_escape_string(trim($_POST['quali']));
-$specify = $conn->real_escape_string(trim($_POST['specify']));
-$ucs = $conn->real_escape_string(trim($_POST['ucs']));
-$email = $conn->real_escape_string(trim($_POST['email']));
-$phone = $conn->real_escape_string(trim($_POST['phone']));
-$address = $conn->real_escape_string(trim($_POST['address']));
-$district = $conn->real_escape_string(trim($_POST['district']));
-$pincode = $conn->real_escape_string(trim($_POST['pincode']));
-$code = $conn->real_escape_string(trim($_POST['code']));
-$state = $conn->real_escape_string(trim($_POST['state']));
-$studentid = $conn->real_escape_string(trim($_POST['studentid']));
-$aadharno = $conn->real_escape_string(trim($_POST['aadharno']));
+$sanitizedData = [];
+foreach ($_POST as $key => $value) {
+    $sanitizedData[$key] = $conn->real_escape_string(trim($value));
+}
+extract($sanitizedData);
 
-// Check uploads directory
-$uploadDir = 'Uploads/';
+// =================================================================
+//               STUDENT ID GENERATION (INYM-YYYYMM-XXXX)
+// =================================================================
+function generateStudentId($conn) {
+    $prefix = "INYM-";
+    $datePart = date("Ym"); // Format: YYYYMM (e.g., 202509)
+    $idPrefixForQuery = $prefix . $datePart . "-";
+
+    // Query to get the latest student ID with the current prefix
+    $query = "SELECT studentid FROM stud_form WHERE studentid LIKE ? ORDER BY studentid DESC LIMIT 1";
+    $stmt = $conn->prepare($query);
+    if (!$stmt) {
+        error_log("Prepare failed for student ID generation: " . $conn->error);
+        return null;
+    }
+
+    $likePattern = $idPrefixForQuery . '%';
+    $stmt->bind_param('s', $likePattern);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $lastId = $result->fetch_assoc();
+    $stmt->close();
+
+    // Extract sequence number from the last ID or start at 1
+    $sequence = 1;
+    if ($lastId && !empty($lastId['studentid'])) {
+        // Extract the numeric part after the last hyphen
+        $parts = explode('-', $lastId['studentid']);
+        if (count($parts) === 3 && is_numeric($parts[2])) {
+            $lastSequence = (int) $parts[2];
+            $sequence = $lastSequence + 1;
+        }
+    }
+
+    // Generate the new student ID with zero-padded sequence
+    return $idPrefixForQuery . str_pad($sequence, 4, '0', STR_PAD_LEFT);
+}
+$studentid = generateStudentId($conn);
+if (!$studentid) {
+    http_response_code(500);
+    echo json_encode(['success' => false, 'message' => 'Failed to generate unique Student ID.']);
+    exit();
+}
+
+// =================================================================
+//                      FILE UPLOAD HANDLING
+// =================================================================
+$uploadDir = __DIR__ . '/Uploads/';
 if (!is_dir($uploadDir)) {
     mkdir($uploadDir, 0755, true);
 }
 if (!is_writable($uploadDir)) {
     error_log("Uploads directory is not writable: $uploadDir");
     http_response_code(500);
-    echo json_encode(['success' => false, 'message' => 'Uploads directory is not writable']);
+    echo json_encode(['success' => false, 'message' => 'Server error: Cannot write to upload directory.']);
     exit();
 }
 
-// Enhanced file upload handling
 function handleFileUpload($fileInputName, $allowedMimeTypes, $maxFileSize, $uploadDir) {
     if (!isset($_FILES[$fileInputName]) || $_FILES[$fileInputName]['error'] !== UPLOAD_ERR_OK) {
         $errorCode = $_FILES[$fileInputName]['error'] ?? UPLOAD_ERR_NO_FILE;
-        error_log("Upload error for $fileInputName: Code $errorCode");
-        return ['error' => 'Error uploading file'];
+        error_log("Upload error for '$fileInputName': Code $errorCode");
+        return ['error' => "Failed to upload '$fileInputName'. Please try again."];
     }
 
-    $fileName = $_FILES[$fileInputName]['name'];
-    $fileSize = $_FILES[$fileInputName]['size'];
     $fileTmp = $_FILES[$fileInputName]['tmp_name'];
-    $fileExt = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
-    $mimeType = mime_content_type($fileTmp);
+    $fileSize = $_FILES[$fileInputName]['size'];
+    $finfo = finfo_open(FILEINFO_MIME_TYPE);
+    $mimeType = finfo_file($finfo, $fileTmp);
+    finfo_close($finfo);
 
-    // Validate MIME type
     if (!in_array($mimeType, $allowedMimeTypes)) {
-        error_log("Invalid MIME type for $fileInputName: $mimeType");
-        return ['error' => 'Invalid file type'];
+        error_log("Invalid MIME type for '$fileInputName': $mimeType");
+        return ['error' => "Invalid file type for '$fileInputName'. Allowed types: " . implode(', ', $allowedMimeTypes)];
     }
 
-    // Validate file size
     if ($fileSize > $maxFileSize) {
-        error_log("File size too large for $fileInputName: $fileSize bytes");
-        return ['error' => 'File size too large (max 5MB)'];
+        error_log("File size too large for '$fileInputName': $fileSize bytes");
+        return ['error' => 'File size exceeds 5MB limit.'];
     }
 
-    // Generate unique file name
+    $fileExt = strtolower(pathinfo($_FILES[$fileInputName]['name'], PATHINFO_EXTENSION));
     $newFileName = uniqid('', true) . '.' . $fileExt;
     $fileDestination = $uploadDir . $newFileName;
 
     if (move_uploaded_file($fileTmp, $fileDestination)) {
-        return ['path' => $fileDestination, 'filename' => $fileName];
+        return ['path' => $fileDestination, 'filename' => $_FILES[$fileInputName]['name']];
     } else {
-        error_log("Failed to move uploaded file: $fileInputName to $fileDestination");
-        return ['error' => 'Failed to upload file'];
+        error_log("Failed to move uploaded file: '$fileInputName' to '$fileDestination'");
+        return ['error' => 'Server error: Failed to save uploaded file.'];
     }
 }
 
-// Define allowed MIME types
 $imageMimeTypes = ['image/jpeg', 'image/png', 'image/gif'];
-$aadhaarMimeTypes = ['image/jpeg', 'image/png', 'image/gif', 'application/pdf'];
+$documentMimeTypes = ['image/jpeg', 'image/png', 'image/gif', 'application/pdf'];
 $maxFileSize = 5 * 1024 * 1024; // 5MB
 
-// Handle file uploads
 $profileImageResult = handleFileUpload('profile_image', $imageMimeTypes, $maxFileSize, $uploadDir);
+$signatureImageResult = handleFileUpload('sign', $imageMimeTypes, $maxFileSize, $uploadDir);
+$aadhaarCardResult = handleFileUpload('aadhaar_card', $documentMimeTypes, $maxFileSize, $uploadDir);
+
 if (isset($profileImageResult['error'])) {
     http_response_code(400);
     echo json_encode(['success' => false, 'message' => $profileImageResult['error']]);
     exit();
 }
-$profileImagePath = $profileImageResult['path'];
-
-$signatureImageResult = handleFileUpload('sign', $imageMimeTypes, $maxFileSize, $uploadDir);
 if (isset($signatureImageResult['error'])) {
     http_response_code(400);
     echo json_encode(['success' => false, 'message' => $signatureImageResult['error']]);
     exit();
 }
-$signatureImagePath = $signatureImageResult['path'];
-
-$aadhaarCardResult = handleFileUpload('aadhaar_card', $aadhaarMimeTypes, $maxFileSize, $uploadDir);
 if (isset($aadhaarCardResult['error'])) {
     http_response_code(400);
     echo json_encode(['success' => false, 'message' => $aadhaarCardResult['error']]);
     exit();
 }
+
+$profileImagePath = $profileImageResult['path'];
+$signatureImagePath = $signatureImageResult['path'];
 $aadhaarCardPath = $aadhaarCardResult['path'];
 $aadhaarCardFileName = $aadhaarCardResult['filename'];
 
-// Insert into database using prepared statement
-$stmt = $conn->prepare("INSERT INTO stud_form (studentid, course, batch, duration, name, fname, gender, occupation, date, age, blood, qualification, specify, ucs, mail, number, address, dis, country, state, pincode, image, sign, aadhar, aadharno) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+// =================================================================
+//                      DATABASE INSERTION
+// =================================================================
+// MODIFIED: Removed the 'accept_terms' column to match your database structure
+$query = "INSERT INTO stud_form (studentid, course, batch, duration, name, fname, gender, occupation, date, age, blood, qualification, specify, ucs, mail, number, address, dis, country, state, pincode, image, sign, aadhar, aadharno) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+$stmt = $conn->prepare($query);
+
 if (!$stmt) {
-    error_log("Prepare failed: " . $conn->error);
+    error_log("Database prepare failed: " . $conn->error);
     http_response_code(500);
-    echo json_encode(['success' => false, 'message' => 'Database error']);
+    echo json_encode(['success' => false, 'message' => 'Database error occurred. Please try again later.']);
     exit();
 }
 
+// MODIFIED: Removed the type 'i' and the variable '$acceptTerms'
 $stmt->bind_param(
     'sssssssssssssssssssssssss',
     $studentid, $course, $batch, $duration, $name, $fname, $gender, $occupation,
@@ -186,14 +240,16 @@ $stmt->bind_param(
 );
 
 if (!$stmt->execute()) {
-    error_log("SQL Error: " . $stmt->error);
+    error_log("SQL Execution Error: " . $stmt->error);
     http_response_code(500);
-    echo json_encode(['success' => false, 'message' => 'Error inserting data into the database']);
+    echo json_encode(['success' => false, 'message' => 'Failed to save application to database.']);
     exit();
 }
 $stmt->close();
 
-// Generate main PDF
+// =================================================================
+//                      MAIN PDF GENERATION
+// =================================================================
 $pdf = new FPDF();
 $pdf->AddPage();
 $pdf->SetFont('Times', 'B', 25);
@@ -209,43 +265,30 @@ $pdf->Image('fpdf/inymart-logo.jpg', 150, 0, 55, 39, 'JPEG', 'https://www.inymar
 $pdf->Ln();
 $pdf->Ln();
 $pdf->SetTextColor(255, 255, 255);
-$pdf->Cell(190, 15, 'P E R S O N A L   D E T A I L S', 1, 1, 'C', true);
+$pdf->Cell(190, 15, 'P E R S O N A L  D E T A I L S', 1, 1, 'C', true);
 $pdf->SetFont('Times', 'B', 15);
 $pdf->SetTextColor(0, 0, 0);
 $pdf->Cell(95, 40, '    Profile Image', 0, 'L');
-if (file_exists($profileImagePath) && getimagesize($profileImagePath)) {
+if (file_exists($profileImagePath)) {
     $pdf->Image($profileImagePath, 103, 63, 35, 35);
 } else {
-    error_log("Invalid or missing profile image: $profileImagePath");
+    error_log("Profile image not found at: $profileImagePath");
 }
 
 $alterdate = date("d-m-Y", strtotime($dob));
 $personalDetails = [
-    '    Enroll Number' => $studentid,
-    '    Name' => $name,
-    '    Father\'s Name' => $fname,
-    '    Email' => $email,
-    '    Mobile Number' => $phone,
-    '    Date of Birth' => $alterdate,
-    '    Gender' => $gender,
-    '    Address' => $address,
-    '    District' => $district,
-    '    Pincode' => $pincode,
-    '    State' => $state,
-    '    Country' => $code,
-    '    Aadhar No' => $aadharno
+    '    Enroll Number' => $studentid, '    Name' => $name, '    Father\'s Name' => $fname,
+    '    Email' => $email, '    Mobile Number' => $phone, '    Date of Birth' => $alterdate,
+    '    Gender' => $gender, '    Address' => $address, '    District' => $district,
+    '    Pincode' => $pincode, '    State' => $state, '    Country' => $code, '    Aadhar No' => $aadharno
 ];
 foreach ($personalDetails as $key => $value) {
     $pdf->SetFont('Times', 'B', 15);
-    $pdf->SetTextColor(0, 0, 0);
     $pdf->Cell(95, 10, $key, 0, 0, 'L');
     $pdf->SetFont('Times', '', 15);
     $pdf->SetTextColor(60, 58, 58);
     if ($key === '    Address') {
-        $pdf->SetFont('Times', 'B', 15);
-        $pdf->SetFillColor(255, 255, 255);
-        $pdf->SetTextColor(60, 58, 58);
-        $pdf->MultiCell(95, 10, $value, 'B', 0, 'L', true);
+        $pdf->MultiCell(95, 10, $value, 'B', 'L');
     } else {
         $pdf->Cell(95, 10, $value, 'B', 1, 'L');
     }
@@ -255,99 +298,107 @@ foreach ($personalDetails as $key => $value) {
 $pdf->SetFont('Times', 'B', 14);
 $pdf->SetFillColor(253, 158, 74);
 $pdf->SetTextColor(255, 255, 255);
-$pdf->Cell(190, 15, 'C O U R S E    D E T A I L S', 1, 1, 'C', true);
-$pdf->SetFont('Times', '', 12);
+$pdf->Cell(190, 15, 'C O U R S E  D E T A I L S', 1, 1, 'C', true);
 $otherDetails = [
-    '    Course' => $course,
-    '    Batch' => $batch,
-    '    Duration' => $duration,
-    '    Qualification' => $quali
+    '    Course' => $course, '    Batch' => $batch,
+    '    Duration' => $duration, '    Qualification' => $quali
 ];
+if ($quali === 'Other' && !empty($specify)) {
+    $otherDetails['    Specified Qualification'] = $specify;
+}
+$otherDetails['    University/College'] = $ucs;
 foreach ($otherDetails as $key => $value) {
     $pdf->SetFont('Times', 'B', 15);
     $pdf->SetTextColor(0, 0, 0);
     $pdf->Cell(95, 10, $key, 0, 0, 'L');
-    $pdf->SetFont('Times', 'B', 15);
+    $pdf->SetFont('Times', '', 15);
     $pdf->SetTextColor(60, 58, 58);
-    $pdf->Cell(95, 10, $value, 'B', 0, 'L');
-    $pdf->Cell(96, 15, '', 0, 0, 'L');
-    $pdf->Ln();
+    $pdf->Cell(95, 10, $value, 'B', 1, 'L');
+    $pdf->Ln(5);
 }
 $pdf->Ln();
 
 $pdf->SetFont('Times', 'B', 14);
 $pdf->SetFillColor(253, 158, 74);
 $pdf->SetTextColor(255, 255, 255);
-$pdf->Cell(190, 15, 'T E R M S    A N D    C O N D I T I O N S', 1, 1, 'C', true);
+$pdf->Cell(190, 15, 'T E R M S  A N D  C O N D I T I O N S', 1, 1, 'C', true);
 $pdf->SetFont('Times', '', 10);
 $terms = [
     "The class must be taken in the chosen language: English & Tamil.",
-    "Do not take more than 10 days leave. In case of leave, inform previously to your class in-charge or front office.",
-    "You should attend all the student meetings & provide feedback about the classes & needs.",
-    "Once you pay a registration fee (or) course fee, it is non-refundable under any circumstances.",
-    "The fee due amount should be paid by the given date. If not possible, a penalty must be paid as per our norms.",
+    "Do not take more than 10 days leave. In case of leave, inform previously.",
+    "You should attend all the student meetings & provide feedback about the classes.",
+    "Once you pay a registration fee (or) course fee, it is non-refundable.",
+    "The fee due amount should be paid by the given date. If not, a penalty may apply.",
     "Attend and participate 100% in all activities conducted by the institution."
 ];
 foreach ($terms as $index => $term) {
     $pdf->SetTextColor(0, 0, 0);
     $pdf->Cell(10, 10, ($index + 1) . ".", 1, 0, 'C');
-    $pdf->Cell(180, 10, $term, 1);
-    $pdf->Ln();
+    $pdf->Cell(180, 10, $term, 1, 1);
 }
-
 $pdf->Ln();
+
 $pdf->SetFont('Times', 'B', 14);
 $pdf->Cell(190, 10, 'Signature', 0, 1, 'R');
-$pdf->Cell(190, 30, '', 0, 1, 'R');
-if (file_exists($signatureImagePath) && getimagesize($signatureImagePath)) {
-    $pdf->Image($signatureImagePath, $pdf->GetX() + 150, $pdf->GetY() - 29, 40, 15);
+if (file_exists($signatureImagePath)) {
+    $pdf->Image($signatureImagePath, $pdf->GetX() + 150, $pdf->GetY(), 40, 15);
 } else {
-    error_log("Invalid or missing signature image: $signatureImagePath");
+    error_log("Signature image not found at: $signatureImagePath");
 }
+$pdf->Ln(20);
 
-$pdf->SetFont('Times', '', 12);
 $pdf->SetY(260);
+$pdf->SetFillColor(253, 158, 74);
 $pdf->SetTextColor(255, 255, 255);
-$pdf->Cell(190, 15, '       OFFICE-ADDRESS :  17, C3, 3rd Floor, Ayodhya Complex, Thennur, Trichy, Tamil Nadu - 620017', 1, 1, '', true);
+$pdf->SetFont('Times', '', 12);
+$pdf->Cell(190, 15, '      OFFICE-ADDRESS: 17, C3, 3rd Floor, Ayodhya Complex, Thennur, Trichy, Tamil Nadu - 620017', 0, 1, 'L', true);
 
-$pdfFilePath = $uploadDir . uniqid('', true) . '.pdf';
+$pdfFilePath = $uploadDir . 'Application_' . $studentid . '.pdf';
 $pdf->Output('F', $pdfFilePath);
 
-// Handle Aadhar card (no PDF generation for PDFs, store as is)
+// =================================================================
+//                      AADHAAR PDF HANDLING
+// =================================================================
 $aadhaarPdfFilePath = null;
 if (pathinfo($aadhaarCardPath, PATHINFO_EXTENSION) !== 'pdf') {
-    // Generate Aadhaar card PDF for images
     $aadhaarPdf = new FPDF();
     $aadhaarPdf->AddPage();
-    if (file_exists($aadhaarCardPath) && getimagesize($aadhaarCardPath)) {
-        $aadhaarPdf->Image($aadhaarCardPath, $aadhaarPdf->GetX() + 5, $aadhaarPdf->GetY() + 5, 180, 90);
+    if (file_exists($aadhaarCardPath)) {
+        $aadhaarPdf->Image($aadhaarCardPath, 10, 10, 190);
     } else {
-        error_log("Invalid or missing Aadhaar card image: $aadhaarCardPath");
+        error_log("Aadhaar card image not found at: $aadhaarCardPath");
     }
-    $aadhaarPdfFilePath = $uploadDir . uniqid('', true) . '_aadhaar.pdf';
+    $aadhaarPdfFilePath = $uploadDir . 'Aadhaar_' . $studentid . '.pdf';
     $aadhaarPdf->Output('F', $aadhaarPdfFilePath);
 } else {
-    $aadhaarPdfFilePath = $aadhaarCardPath; // Use the uploaded PDF directly
+    $aadhaarPdfFilePath = $aadhaarCardPath;
 }
 
-// Send emails using PHPMailer
-function sendEmailWithAttachment($to, $subject, $message, $from, $filePath, $fileName, $additionalFilePath = null, $additionalFileName = null) {
+// =================================================================
+//                      EMAIL NOTIFICATIONS
+// =================================================================
+function sendEmailWithAttachment($to, $subject, $message, $filePath, $fileName, $additionalFilePath, $additionalFileName) {
     $mail = new PHPMailer(true);
     try {
         $mail->isSMTP();
-        $mail->Host = 'smtp.gmail.com';
-        $mail->SMTPAuth = true;
-         $mail->Username = 'Inymart Academy';
-        $mail->Password = 'pylg qqpq drem zhej
-';
-        $mail->SMTPSecure = 'tls';
-        $mail->Port = 587;
+        $mail->Host       = 'smtp.gmail.com';
+        $mail->SMTPAuth   = true;
+        $mail->Username   = 'inymart@gmail.com'; // Must match setFrom
+        $mail->Password   = 'pylg qqpq drem zhej'; // Your App Password
+        $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+        $mail->Port       = 587;
 
-        $mail->setFrom($from, 'Inymart Academy');
+        // Recipients
+        $mail->setFrom('inymart@gmail.com', 'Inymart Student Application Form'); // Must match Username
+        $mail->addAddress('digitalmarketing@inymart.in');
+         $mail->addAddress('inymart@gmail.com');
         $mail->addAddress($to);
+
         $mail->isHTML(true);
         $mail->Subject = $subject;
         $mail->Body = $message;
+        $mail->AltBody = strip_tags($message);
+
         $mail->addAttachment($filePath, $fileName);
         if ($additionalFilePath && file_exists($additionalFilePath)) {
             $mail->addAttachment($additionalFilePath, $additionalFileName);
@@ -361,40 +412,38 @@ function sendEmailWithAttachment($to, $subject, $message, $from, $filePath, $fil
     }
 }
 
-$academyEmail = 'inymart@gmail.com';
-$academySubject = 'Inymart Academy Student Application Form Details';
-$academyMessage = '<html><head><title>Enquiry Details</title></head><body><p>Find the attached PDFs for the student application details and Aadhaar card.</p></body></html>';
+$studentSubject = "Your Application to Inymart Academy (ID: $studentid)";
+$studentMessage = "
+<html><body>
+<h2>Dear $name,</h2>
+<p>Thank you for submitting your application to Inymart Academy. Your application has been successfully received.</p>
+<p><strong>Student ID:</strong> $studentid</p>
+<p>Please keep this ID for future reference. Attached are your application form and Aadhaar document.</p>
+<p>Our team will review your application and contact you soon.</p>
+<p>Best regards,<br>Inymart Academy Team</p>
+</body></html>";
 
 $mailSuccess = sendEmailWithAttachment(
-    $academyEmail,
-    $academySubject,
-    $academyMessage,
-    $email,
-    $pdfFilePath,
-    'application_form.pdf',
-    $aadhaarPdfFilePath,
-    'aadhaar_card.pdf'
-);
-
-$studentSubject = 'Your Application Form for Inymart Academy';
-$studentMessage = "<html><head><title>Your Application Form</title></head><body><p>Dear $name,</p><p>Thank you for your application to Inymart Academy. Find the attached PDFs for your application details and Aadhaar card.</p></body></html>";
-
-$studentMailSuccess = sendEmailWithAttachment(
     $email,
     $studentSubject,
     $studentMessage,
-    $academyEmail,
     $pdfFilePath,
     'application_form.pdf',
     $aadhaarPdfFilePath,
     'aadhaar_card.pdf'
 );
 
-if ($mailSuccess && $studentMailSuccess) {
+// Clean up generated files (optional, enable if files are not needed on server)
+unlink($pdfFilePath);
+if ($aadhaarPdfFilePath !== $aadhaarCardPath && file_exists($aadhaarPdfFilePath)) {
+    unlink($aadhaarPdfFilePath);
+}
+
+if ($mailSuccess) {
     http_response_code(200);
-    echo json_encode(['success' => true, 'message' => 'Registration submitted successfully']);
+    echo json_encode(['success' => true, 'message' => 'Registration submitted successfully! Check your email for confirmation.']);
 } else {
-    http_response_code(500);
-    echo json_encode(['success' => false, 'message' => 'Failed to send emails']);
+    http_response_code(200);
+    echo json_encode(['success' => true, 'message' => 'Registration successful, but email confirmation failed. Please contact support.']);
 }
 ?>

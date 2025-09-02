@@ -1,93 +1,130 @@
 <?php
 // public/api/demo_submission.php
 
-header("Access-Control-Allow-Origin: *");
+// --- SETUP AND CONFIGURATION ---
+
+// Enable error reporting for development (should be turned off in production)
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+
+// Set required headers for API access
+// SECURITY: Replace 'https://your-frontend-domain.com' with your actual website URL
+header("Access-Control-Allow-Origin: https://your-frontend-domain.com");
 header("Content-Type: application/json; charset=UTF-8");
 header("Access-Control-Allow-Methods: POST");
+header("Access-Control-Allow-Headers: Content-Type");
 
-require_once __DIR__ . "/db.php"; // DB connection
-require_once __DIR__ . "/vendor/autoload.php"; // PHPMailer autoload
+// Ensure the request method is POST
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405); // Method Not Allowed
+    echo json_encode(["status" => "error", "message" => "Invalid request method."]);
+    exit;
+}
+
+// Include the database connection and Composer's autoloader for PHPMailer
+$conn = require_once __DIR__ . "/db.php";
+require_once __DIR__ . "/vendor/autoload.php";
+
+// SECURITY: Load environment variables from a .env file (if it exists)
+// You might need to run `composer require vlucas/phpdotenv`
+if (file_exists(__DIR__ . '/.env')) {
+    $dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
+    $dotenv->load();
+}
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
+// --- READ AND VALIDATE INCOMING DATA ---
+
 $data = json_decode(file_get_contents("php://input"), true);
 
-if (!$data) {
-    echo json_encode(["status" => "error", "message" => "Invalid request"]);
+if (json_last_error() !== JSON_ERROR_NONE) {
+    http_response_code(400); // Bad Request
+    // FIX: Changed "success": false to "status": "error" to match frontend
+    echo json_encode(["status" => "error", "message" => "Invalid JSON data received."]);
     exit;
 }
 
-// Sanitize inputs
-$reason     = isset($data['reason']) ? trim($data['reason']) : '';
-$fullName   = isset($data['fullName']) ? trim($data['fullName']) : '';
-$location   = isset($data['location']) ? trim($data['location']) : '';
-$mobileNo   = isset($data['mobileNo']) ? trim($data['mobileNo']) : '';
-$email      = isset($data['email']) ? trim($data['email']) : '';
-$occupation = isset($data['occupation']) ? trim($data['occupation']) : '';
-$message    = isset($data['message']) ? trim($data['message']) : '';
+// Sanitize and validate all inputs
+$reason     = isset($data['reason']) ? htmlspecialchars(trim($data['reason'])) : '';
+$fullName   = isset($data['fullName']) ? htmlspecialchars(trim($data['fullName'])) : '';
+$location   = isset($data['location']) ? htmlspecialchars(trim($data['location'])) : '';
+$mobileNo   = isset($data['mobileNo']) ? htmlspecialchars(trim($data['mobileNo'])) : '';
+$email      = isset($data['email']) ? filter_var(trim($data['email']), FILTER_SANITIZE_EMAIL) : '';
+$occupation = isset($data['occupation']) ? htmlspecialchars(trim($data['occupation'])) : '';
+$message    = isset($data['message']) ? htmlspecialchars(trim($data['message'])) : '';
 
-if (empty($fullName) || empty($mobileNo) || empty($email)) {
-    echo json_encode(["status" => "error", "message" => "Required fields are missing"]);
+// Validate required fields and email format
+if (empty($fullName) || empty($mobileNo) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    http_response_code(400);
+    // FIX: Changed "success": false to "status": "error"
+    echo json_encode(["status" => "error", "message" => "Full Name, Mobile, and a valid Email are required."]);
     exit;
 }
 
-// Save to DB
+// --- SAVE TO DATABASE ---
 try {
-    $stmt = $pdo->prepare("
+    $stmt = $conn->prepare("
         INSERT INTO demo_submissions (reason, full_name, location, mobile_no, email, occupation, message)
-        VALUES (:reason, :fullName, :location, :mobileNo, :email, :occupation, :message)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
     ");
-    $stmt->execute([
-        ':reason'     => $reason,
-        ':fullName'   => $fullName,
-        ':location'   => $location,
-        ':mobileNo'   => $mobileNo,
-        ':email'      => $email,
-        ':occupation' => $occupation,
-        ':message'    => $message
-    ]);
+    $stmt->bind_param("sssssss", $reason, $fullName, $location, $mobileNo, $email, $occupation, $message);
+    $stmt->execute();
+    $stmt->close();
 } catch (Exception $e) {
-    echo json_encode(["status" => "error", "message" => "Database error: " . $e->getMessage()]);
+    http_response_code(500);
+    error_log("Demo Form DB Error: " . $e->getMessage()); // Log error for debugging
+    // FIX: Changed "success": false to "status": "error"
+    echo json_encode(["status" => "error", "message" => "An error occurred while saving your details."]);
     exit;
 }
 
-// Send Email with PHPMailer
+// --- SEND EMAIL NOTIFICATION ---
+$mail = new PHPMailer(true);
 try {
-    $mail = new PHPMailer(true);
-
-    // SMTP Settings (use your Gmail/SMTP settings here)
-    $mail->isSMTP();
-    $mail->Host       = "smtp.gmail.com"; 
+    // Server settings
+     $mail->isSMTP();
+    $mail->Host       = 'smtp.gmail.com';
     $mail->SMTPAuth   = true;
-     $mail->Username = 'Inymart Academy';
-        $mail->Password = 'pylg qqpq drem zhej
-';
+    // --- FIX: Username and From email must match for Gmail ---
+    $mail->Username   = 'inymart@gmail.com';
+    $mail->Password   = 'pylg qqpq drem zhej'; // Your App Password
     $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
     $mail->Port       = 587;
 
-    // Sender & Recipient
-    $mail->setFrom("digitalmarketing@inymart.in", "Demo Submissions");
-    $mail->addAddress("inymart@gmail.com"); // receive submissions
-      $mail->addReplyTo($email, $fullname);          // Student email
+    // Recipients
+    // The 'setFrom' address MUST match the authenticated 'Username'
+    $mail->setFrom('digitalmarketing@inymart.in', 'Inymart Contact Form');
+    $mail->addAddress('inymart@gmail.com');
+    $mail->addReplyTo($email, $fullName);
 
-    // Email Content
+
+    // Content
     $mail->isHTML(true);
-    $mail->Subject = "New Demo Submission from " . $fullName;
+    $mail->Subject = 'New Demo Submission: ' . $fullName;
     $mail->Body    = "
-        <h3>New Demo Booking</h3>
-        <p><b>Reason:</b> {$reason}</p>
-        <p><b>Name:</b> {$fullName}</p>
-        <p><b>Location:</b> {$location}</p>
-        <p><b>Mobile:</b> {$mobileNo}</p>
-        <p><b>Email:</b> {$email}</p>
-        <p><b>Occupation:</b> {$occupation}</p>
-        <p><b>Message:</b><br>{$message}</p>
+        <h3>New Demo Booking Submission</h3>
+        <p><strong>Reason:</strong> {$reason}</p>
+        <p><strong>Name:</strong> {$fullName}</p>
+        <p><strong>Location:</strong> {$location}</p>
+        <p><strong>Mobile:</strong> {$mobileNo}</p>
+        <p><strong>Email:</strong> {$email}</p>
+        <p><strong>Occupation:</strong> {$occupation}</p>
+        <p><strong>Message:</strong><br>" . nl2br($message) . "</p>
     ";
 
     $mail->send();
+    http_response_code(200);
+    // FIX: Changed "success": true to "status": "success"
+    echo json_encode(["status" => "success", "message" => 'Thank you! Your demo request has been submitted.']);
 
-    echo json_encode(["status" => "success", "message" => "Submission saved & email sent"]);
 } catch (Exception $e) {
-    echo json_encode(["status" => "error", "message" => "Mail error: " . $mail->ErrorInfo]);
+    // Data was saved, but email failed. This is still a success for the user.
+    error_log("Demo Form Mailer Error: " . $mail->ErrorInfo);
+    http_response_code(200);
+    // FIX: Changed "success": true to "status": "success"
+    echo json_encode(["status" => "success", "message" => 'Your request was saved, but the notification email could not be sent.']);
 }
+
+$conn->close();

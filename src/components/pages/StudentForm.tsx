@@ -1,10 +1,9 @@
-
-import React, { useState } from 'react';
+import React, { useState, FormEvent, ChangeEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { User, Mail, Phone, GraduationCap, Upload, Check, ChevronDown, FileText, Award } from 'lucide-react';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { motion, AnimatePresence } from 'framer-motion';
 
-// --- INTERFACE ---
 interface FormData {
   course: string;
   batch: string;
@@ -16,7 +15,9 @@ interface FormData {
   dob: string;
   age: string;
   bgroup: string;
-  profile_image: File | null;
+  quali: string;
+  specify: string;
+  ucs: string;
   email: string;
   phone: string;
   address: string;
@@ -24,457 +25,468 @@ interface FormData {
   pincode: string;
   code: string;
   state: string;
-  studentid: string;
   aadharno: string;
-  aadhaar_card: File | null;
-  sign: File | null;
-  quali: string;
-  specify: string;
-  ucs: string;
   acceptTerms: boolean;
+  profile_image: File | null;
+  sign: File | null;
+  aadhaar_card: File | null;
 }
 
-const Registration: React.FC = () => {
-  const [currentStep, setCurrentStep] = useState(0);
-  const [formData, setFormData] = useState<FormData>({
-    course: '', batch: '', duration: '', name: '', fname: '', gender: '',
-    occupation: '', dob: '', age: '', bgroup: '', profile_image: null,
-    email: '', phone: '', address: '', district: '', pincode: '', code: 'India',
-    state: '', studentid: '', aadharno: '', aadhaar_card: null, sign: null,
-    quali: '', specify: '', ucs: '', acceptTerms: false
-  });
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
+const statesAndDistricts: { [key: string]: string[] } = {
+  'Andhra Pradesh': ['Anantapur', 'Chittoor', 'East Godavari', 'Guntur', 'Krishna', 'Kurnool', 'Nellore', 'Prakasam', 'Srikakulam', 'Visakhapatnam', 'Vizianagaram', 'West Godavari', 'YSR Kadapa'],
+  'Arunachal Pradesh': ['Tawang', 'West Kameng', 'East Kameng', 'Papum Pare', 'Kurung Kumey', 'Kra Daadi', 'Lower Subansiri', 'Upper Subansiri', 'West Siang', 'East Siang', 'Siang', 'Upper Siang', 'Lower Siang', 'Lower Dibang Valley', 'Dibang Valley', 'Anjaw', 'Lohit', 'Namsai', 'Changlang', 'Tirap', 'Longding'],
+  'Assam': ['Baksa', 'Barpeta', 'Biswanath', 'Bongaigaon', 'Cachar', 'Charaideo', 'Chirang', 'Darrang', 'Dhemaji', 'Dhubri', 'Dibrugarh', 'Goalpara', 'Golaghat', 'Hailakandi', 'Hojai', 'Jorhat', 'Kamrup', 'Kamrup Metropolitan', 'Karbi Anglong', 'Karimganj', 'Kokrajhar', 'Lakhimpur', 'Majuli', 'Morigaon', 'Nagaon', 'Nalbari', 'Dima Hasao', 'Sivasagar', 'Sonitpur', 'South Salmara-Mankachar', 'Tinsukia', 'Udalguri', 'West Karbi Anglong'],
+  'Bihar': ['Araria', 'Arwal', 'Aurangabad', 'Banka', 'Begusarai', 'Bhagalpur', 'Bhojpur', 'Buxar', 'Darbhanga', 'East Champaran', 'Gaya', 'Gopalganj', 'Jamui', 'Jehanabad', 'Kaimur', 'Katihar', 'Khagaria', 'Kishanganj', 'Lakhisarai', 'Madhepura', 'Madhubani', 'Munger', 'Muzaffarpur', 'Nalanda', 'Nawada', 'Patna', 'Purnia', 'Rohtas', 'Saharsa', 'Samastipur', 'Saran', 'Sheikhpura', 'Sheohar', 'Sitamarhi', 'Siwan', 'Supaul', 'Vaishali', 'West Champaran'],
+  'Chhattisgarh': ['Balod', 'Baloda Bazar', 'Balrampur', 'Bastar', 'Bemetara', 'Bijapur', 'Bilaspur', 'Dantewada', 'Dhamtari', 'Durg', 'Gariaband', 'Janjgir-Champa', 'Jashpur', 'Kabirdham', 'Kanker', 'Kondagaon', 'Korba', 'Koriya', 'Mahasamund', 'Mungeli', 'Narayanpur', 'Raigarh', 'Raipur', 'Rajnandgaon', 'Sukma', 'Surajpur', 'Surguja'],
+  'Goa': ['North Goa', 'South Goa'],
+  'Gujarat': ['Ahmedabad', 'Amreli', 'Anand', 'Aravalli', 'Banaskantha', 'Bharuch', 'Bhavnagar', 'Botad', 'Chhota Udaipur', 'Dahod', 'Dang', 'Devbhoomi Dwarka', 'Gandhinagar', 'Gir Somnath', 'Jamnagar', 'Junagadh', 'Kheda', 'Kutch', 'Mahisagar', 'Mehsana', 'Morbi', 'Narmada', 'Navsari', 'Panchmahal', 'Patan', 'Porbandar', 'Rajkot', 'Sabarkantha', 'Surat', 'Surendranagar', 'Tapi', 'Vadodara', 'Valsad'],
+  'Haryana': ['Ambala', 'Bhiwani', 'Charkhi Dadri', 'Faridabad', 'Fatehabad', 'Gurugram', 'Hisar', 'Jhajjar', 'Jind', 'Kaithal', 'Karnal', 'Kurukshetra', 'Mahendragarh', 'Nuh', 'Palwal', 'Panchkula', 'Panipat', 'Rewari', 'Rohtak', 'Sirsa', 'Sonipat', 'Yamunanagar'],
+  'Himachal Pradesh': ['Bilaspur', 'Chamba', 'Hamirpur', 'Kangra', 'Kinnaur', 'Kullu', 'Lahaul and Spiti', 'Mandi', 'Shimla', 'Sirmaur', 'Solan', 'Una'],
+  'Jharkhand': ['Bokaro', 'Chatra', 'Deoghar', 'Dhanbad', 'Dumka', 'East Singhbhum', 'Garhwa', 'Giridih', 'Godda', 'Gumla', 'Hazaribagh', 'Jamtara', 'Khunti', 'Koderma', 'Latehar', 'Lohardaga', 'Pakur', 'Palamu', 'Ramgarh', 'Ranchi', 'Sahebganj', 'Seraikela-Kharsawan', 'Simdega', 'West Singhbhum'],
+  'Karnataka': ['Bagalkot', 'Ballari', 'Belagavi', 'Bengaluru Rural', 'Bengaluru Urban', 'Bidar', 'Chamarajanagar', 'Chikballapur', 'Chikkamagaluru', 'Chitradurga', 'Dakshina Kannada', 'Davanagere', 'Dharwad', 'Gadag', 'Hassan', 'Haveri', 'Kalaburagi', 'Kodagu', 'Kolar', 'Koppal', 'Mandya', 'Mysuru', 'Raichur', 'Ramanagara', 'Shivamogga', 'Tumakuru', 'Udupi', 'Uttara Kannada', 'Vijayapura', 'Yadgir'],
+  'Kerala': ['Alappuzha', 'Ernakulam', 'Idukki', 'Kannur', 'Kasaragod', 'Kollam', 'Kottayam', 'Kozhikode', 'Malappuram', 'Palakkad', 'Pathanamthitta', 'Thiruvananthapuram', 'Thrissur', 'Wayanad'],
+  'Madhya Pradesh': ['Agar Malwa', 'Alirajpur', 'Anuppur', 'Ashoknagar', 'Balaghat', 'Barwani', 'Betul', 'Bhind', 'Bhopal', 'Burhanpur', 'Chhatarpur', 'Chhindwara', 'Damoh', 'Datia', 'Dewas', 'Dhar', 'Dindori', 'Guna', 'Gwalior', 'Harda', 'Hoshangabad', 'Indore', 'Jabalpur', 'Jhabua', 'Katni', 'Khandwa', 'Khargone', 'Mandla', 'Mandsaur', 'Morena', 'Narsinghpur', 'Neemuch', 'Niwari', 'Panna', 'Raisen', 'Rajgarh', 'Ratlam', 'Rewa', 'Sagar', 'Satna', 'Sehore', 'Seoni', 'Shahdol', 'Shajapur', 'Sheopur', 'Shivpuri', 'Sidhi', 'Singrauli', 'Tikamgarh', 'Ujjain', 'Umaria', 'Vidisha'],
+  'Maharashtra': ['Ahmednagar', 'Akola', 'Amravati', 'Aurangabad', 'Beed', 'Bhandara', 'Buldhana', 'Chandrapur', 'Dhule', 'Gadchiroli', 'Gondia', 'Hingoli', 'Jalgaon', 'Jalna', 'Kolhapur', 'Latur', 'Mumbai City', 'Mumbai Suburban', 'Nagpur', 'Nanded', 'Nandurbar', 'Nashik', 'Osmanabad', 'Palghar', 'Parbhani', 'Pune', 'Raigad', 'Ratnagiri', 'Sangli', 'Satara', 'Sindhudurg', 'Solapur', 'Thane', 'Wardha', 'Washim', 'Yavatmal'],
+  'Manipur': ['Bishnupur', 'Chandel', 'Churachandpur', 'Imphal East', 'Imphal West', 'Jiribam', 'Kakching', 'Kamjong', 'Kangpokpi', 'Noney', 'Pherzawl', 'Senapati', 'Tamenglong', 'Tengnoupal', 'Thoubal', 'Ukhrul'],
+  'Meghalaya': ['East Garo Hills', 'East Jaintia Hills', 'East Khasi Hills', 'North Garo Hills', 'Ri Bhoi', 'South Garo Hills', 'South West Garo Hills', 'South West Khasi Hills', 'West Garo Hills', 'West Jaintia Hills', 'West Khasi Hills'],
+  'Mizoram': ['Aizawl', 'Champhai', 'Hnahthial', 'Khawzawl', 'Kolasib', 'Lawngtlai', 'Lunglei', 'Mamit', 'Saiha', 'Saitual', 'Serchhip'],
+  'Nagaland': ['Dimapur', 'Kiphire', 'Kohima', 'Longleng', 'Mokokchung', 'Mon', 'Noklak', 'Peren', 'Phek', 'Tuensang', 'Wokha', 'Zunheboto'],
+  'Odisha': ['Angul', 'Balangir', 'Balasore', 'Bargarh', 'Bhadrak', 'Boudh', 'Cuttack', 'Deogarh', 'Dhenkanal', 'Gajapati', 'Ganjam', 'Jagatsinghpur', 'Jajpur', 'Jharsuguda', 'Kalahandi', 'Kandhamal', 'Kendrapara', 'Kendujhar', 'Khordha', 'Koraput', 'Malkangiri', 'Mayurbhanj', 'Nabarangpur', 'Nayagarh', 'Nuapada', 'Puri', 'Rayagada', 'Sambalpur', 'Subarnapur', 'Sundargarh'],
+  'Punjab': ['Amritsar', 'Barnala', 'Bathinda', 'Faridkot', 'Fatehgarh Sahib', 'Fazilka', 'Ferozepur', 'Gurdaspur', 'Hoshiarpur', 'Jalandhar', 'Kapurthala', 'Ludhiana', 'Mansa', 'Moga', 'Muktsar', 'Nawanshahr', 'Pathankot', 'Patiala', 'Rupnagar', 'Sangrur', 'SAS Nagar', 'Tarn Taran'],
+  'Rajasthan': ['Ajmer', 'Alwar', 'Banswara', 'Baran', 'Barmer', 'Bharatpur', 'Bhilwara', 'Bikaner', 'Bundi', 'Chittorgarh', 'Churu', 'Dausa', 'Dholpur', 'Dungarpur', 'Hanumangarh', 'Jaipur', 'Jaisalmer', 'Jalore', 'Jhalawar', 'Jhunjhunu', 'Jodhpur', 'Karauli', 'Kota', 'Nagaur', 'Pali', 'Pratapgarh', 'Rajsamand', 'Sawai Madhopur', 'Sikar', 'Sirohi', 'Sri Ganganagar', 'Tonk', 'Udaipur'],
+  'Sikkim': ['East Sikkim', 'North Sikkim', 'South Sikkim', 'West Sikkim'],
+  'Tamil Nadu': ['Ariyalur', 'Chennai', 'Coimbatore', 'Cuddalore', 'Dharmapuri', 'Dindigul', 'Erode', 'Kanchipuram', 'Kanyakumari', 'Karur', 'Krishnagiri', 'Madurai', 'Nagapattinam', 'Namakkal', 'Nilgiris', 'Perambalur', 'Pudukkottai', 'Ramanathapuram', 'Salem', 'Sivaganga', 'Thanjavur', 'Theni', 'Thoothukudi', 'Tiruchirappalli', 'Tirunelveli', 'Tiruppur', 'Tiruvallur', 'Tiruvannamalai', 'Tiruvarur', 'Vellore', 'Viluppuram', 'Virudhunagar'],
+  'Telangana': ['Adilabad', 'Bhadradri Kothagudem', 'Hyderabad', 'Jagtial', 'Jangaon', 'Jayashankar Bhupalpally', 'Jogulamba Gadwal', 'Kamareddy', 'Karimnagar', 'Khammam', 'Komaram Bheem', 'Mahabubabad', 'Mahbubnagar', 'Mancherial', 'Medak', 'Medchal-Malkajgiri', 'Nagarkurnool', 'Nalgonda', 'Nirmal', 'Nizamabad', 'Peddapalli', 'Rajanna Sircilla', 'Rangareddy', 'Sangareddy', 'Siddipet', 'Suryapet', 'Vikarabad', 'Wanaparthy', 'Warangal Rural', 'Warangal Urban', 'Yadadri Bhuvanagiri'],
+  'Tripura': ['Dhalai', 'Gomati', 'Khowai', 'North Tripura', 'Sepahijala', 'South Tripura', 'Unakoti', 'West Tripura'],
+  'Uttar Pradesh': ['Agra', 'Aligarh', 'Ambedkar Nagar', 'Amethi', 'Amroha', 'Auraiya', 'Ayodhya', 'Azamgarh', 'Baghpat', 'Bahraich', 'Ballia', 'Balrampur', 'Banda', 'Barabanki', 'Bareilly', 'Basti', 'Bhadohi', 'Bijnor', 'Budaun', 'Bulandshahr', 'Chandauli', 'Chitrakoot', 'Deoria', 'Etah', 'Etawah', 'Farrukhabad', 'Fatehpur', 'Firozabad', 'Gautam Buddha Nagar', 'Ghaziabad', 'Ghazipur', 'Gonda', 'Gorakhpur', 'Hamirpur', 'Hapur', 'Hardoi', 'Hathras', 'Jalaun', 'Jaunpur', 'Jhansi', 'Kannauj', 'Kanpur Dehat', 'Kanpur Nagar', 'Kasganj', 'Kaushambi', 'Kushinagar', 'Lakhimpur Kheri', 'Lalitpur', 'Lucknow', 'Maharajganj', 'Mahoba', 'Mainpuri', 'Mathura', 'Mau', 'Meerut', 'Mirzapur', 'Moradabad', 'Muzaffarnagar', 'Pilibhit', 'Pratapgarh', 'Prayagraj', 'Raebareli', 'Rampur', 'Saharanpur', 'Sambhal', 'Sant Kabir Nagar', 'Shahjahanpur', 'Shamli', 'Shravasti', 'Siddharthnagar', 'Sitapur', 'Sonbhadra', 'Sultanpur', 'Unnao', 'Varanasi'],
+  'Uttarakhand': ['Almora', 'Bageshwar', 'Chamoli', 'Champawat', 'Dehradun', 'Haridwar', 'Nainital', 'Pauri Garhwal', 'Pithoragarh', 'Rudraprayag', 'Tehri Garhwal', 'Udham Singh Nagar', 'Uttarkashi'],
+  'West Bengal': ['Alipurduar', 'Bankura', 'Birbhum', 'Cooch Behar', 'Dakshin Dinajpur', 'Darjeeling', 'Hooghly', 'Howrah', 'Jalpaiguri', 'Jhargram', 'Kalimpong', 'Kolkata', 'Malda', 'Murshidabad', 'Nadia', 'North 24 Parganas', 'Paschim Bardhaman', 'Paschim Medinipur', 'Purba Bardhaman', 'Purba Medinipur', 'Purulia', 'South 24 Parganas', 'Uttar Dinajpur'],
+  'Andaman and Nicobar Islands': ['Nicobar', 'North and Middle Andaman', 'South Andaman'],
+  'Chandigarh': ['Chandigarh'],
+  'Dadra and Nagar Haveli and Daman and Diu': ['Dadra and Nagar Haveli', 'Daman', 'Diu'],
+  'Delhi': ['Central Delhi', 'East Delhi', 'New Delhi', 'North Delhi', 'North East Delhi', 'North West Delhi', 'Shahdara', 'South Delhi', 'South East Delhi', 'South West Delhi', 'West Delhi'],
+  'Jammu and Kashmir': ['Anantnag', 'Bandipora', 'Baramulla', 'Budgam', 'Doda', 'Ganderbal', 'Jammu', 'Kathua', 'Kishtwar', 'Kulgam', 'Kupwara', 'Poonch', 'Pulwama', 'Rajouri', 'Ramban', 'Reasi', 'Samba', 'Shopian', 'Srinagar', 'Udhampur'],
+  'Ladakh': ['Kargil', 'Leh'],
+  'Lakshadweep': ['Lakshadweep'],
+  'Puducherry': ['Karaikal', 'Mahe', 'Puducherry', 'Yanam']
+};
+
+const MultiStepForm: React.FC = () => {
   const navigate = useNavigate();
+  const [step, setStep] = useState(1);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formData, setFormData] = useState<FormData>({
+    course: '', batch: '', duration: '', name: '', fname: '', gender: '', occupation: '',
+    dob: '', age: '', bgroup: '', quali: '', specify: '', ucs: '', email: '', phone: '',
+    address: '', district: '', pincode: '', code: 'India', state: '', aadharno: '', acceptTerms: false,
+    profile_image: null, sign: null, aadhaar_card: null,
+  });
+  const [errors, setErrors] = useState<Partial<Record<keyof FormData, string>>>({});
 
-  const steps = [
-    { id: 'course', title: 'Course Details', icon: GraduationCap },
-    { id: 'personal', title: 'Personal Details', icon: User },
-    { id: 'contact', title: 'Contact Details', icon: Mail },
-    { id: 'education', title: 'Qualification', icon: Award },
-    { id: 'terms', title: 'Submit Application', icon: FileText }
-  ];
-
-  const courses = ['Masters in Digital Marketing', 'Social Media Marketing', 'Internship', 'Workshop'];
-  const courseDurations: Record<string, string> = {
-    'Masters in Digital Marketing': '120 days',
-    'Social Media Marketing': '45 days',
-    'Internship': '30 days',
-    'Workshop': '15 days'
-  };
-  const batches = ['Morning (9AM - 12PM)', 'Afternoon (1PM - 4PM)', 'Evening (5PM - 8PM)'];
-  const genders = ['Male', 'Female', 'Other'];
-  const occupations = ['Student', 'Employed', 'Self-Employed', 'Unemployed', 'Other'];
-  const bloodGroups = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
-  const qualifications = ['High School', 'Bachelor\'s Degree', 'Master\'s Degree', 'PhD', 'Other'];
-  const countries = ['India'];
-  const indianStates = [
-    "Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar",
-    "Chandigarh", "Chhattisgarh", "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Goa",
-    "Gujarat", "Haryana", "Himachal Pradesh", "Jammu and Kashmir", "Jharkhand", "Karnataka",
-    "Kerala", "Lakshadweep", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram",
-    "Nagaland", "Odisha", "Puducherry", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu",
-    "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal"
-  ];
-  const stateDistricts: Record<string, string[]> = {
-    "Andaman and Nicobar Islands": ["Nicobar", "North and Middle Andaman", "South Andaman"],
-    "Andhra Pradesh": ["Anantapur", "Chittoor", "East Godavari", "Guntur", "Krishna", "Kurnool", "Prakasam", "SPS Nellore", "Srikakulam", "Visakhapatnam", "Vizianagaram", "West Godavari", "YSR Kadapa"],
-    "Arunachal Pradesh": ["Anjaw", "Changlang", "Dibang Valley", "East Kameng", "East Siang", "Kra Daadi", "Kurung Kumey", "Lohit", "Longding", "Lower Dibang Valley", "Lower Siang", "Lower Subansiri", "Namsai", "Papum Pare", "Siang", "Tawang", "Tirap", "Upper Siang", "Upper Subansiri", "West Kameng", "West Siang"],
-    "Assam": ["Baksa", "Barpeta", "Biswanath", "Bongaigaon", "Cachar", "Charaideo", "Chirang", "Darrang", "Dhemaji", "Dhubri", "Dibrugarh", "Dima Hasao", "Goalpara", "Golaghat", "Hailakandi", "Hojai", "Jorhat", "Kamrup", "Kamrup Metropolitan", "Karbi Anglong", "Karimganj", "Kokrajhar", "Lakhimpur", "Majuli", "Morigaon", "Nagaon", "Nalbari", "Sivasagar", "Sonitpur", "South Salmara-Mankachar", "Tinsukia", "Udalguri", "West Karbi Anglong"],
-    "Bihar": ["Araria", "Arwal", "Aurangabad", "Banka", "Begusarai", "Bhagalpur", "Bhojpur", "Buxar", "Darbhanga", "East Champaran", "Gaya", "Gopalganj", "Jamui", "Jehanabad", "Kaimur", "Katihar", "Khagaria", "Kishanganj", "Lakhisarai", "Madhepura", "Madhubani", "Munger", "Muzaffarpur", "Nalanda", "Nawada", "Patna", "Purnia", "Rohtas", "Saharsa", "Samastipur", "Saran", "Sheikhpura", "Sheohar", "Sitamarhi", "Siwan", "Supaul", "Vaishali", "West Champaran"],
-    "Chandigarh": ["Chandigarh"],
-    "Chhattisgarh": ["Balod", "Baloda Bazar", "Balrampur", "Bastar", "Bemetara", "Bijapur", "Bilaspur", "Dantewada", "Dhamtari", "Durg", "Gariaband", "Janjgir-Champa", "Jashpur", "Kabirdham", "Kanker", "Kondagaon", "Korba", "Koriya", "Mahasamund", "Mungeli", "Narayanpur", "Raigarh", "Raipur", "Rajnandgaon", "Sukma", "Surajpur", "Surguja"],
-    "Dadra and Nagar Haveli and Daman and Diu": ["Dadra and Nagar Haveli", "Daman", "Diu"],
-    "Delhi": ["Central Delhi", "East Delhi", "New Delhi", "North Delhi", "North East Delhi", "North West Delhi", "Shahdara", "South Delhi", "South East Delhi", "South West Delhi", "West Delhi"],
-    "Goa": ["North Goa", "South Goa"],
-    "Gujarat": ["Ahmedabad", "Amreli", "Anand", "Aravalli", "Banaskantha", "Bharuch", "Bhavnagar", "Botad", "Chhota Udaipur", "Dahod", "Dang", "Devbhoomi Dwarka", "Gandhinagar", "Gir Somnath", "Jamnagar", "Junagadh", "Kheda", "Kutch", "Mahisagar", "Mehsana", "Morbi", "Narmada", "Navsari", "Panchmahal", "Patan", "Porbandar", "Rajkot", "Sabarkantha", "Surat", "Surendranagar", "Tapi", "Vadodara", "Valsad"],
-    "Haryana": ["Ambala", "Bhiwani", "Charkhi Dadri", "Faridabad", "Fatehabad", "Gurugram", "Hisar", "Jhajjar", "Jind", "Kaithal", "Karnal", "Kurukshetra", "Mahendragarh", "Mewat", "Palwal", "Panchkula", "Panipat", "Rewari", "Rohtak", "Sirsa", "Sonipat", "Yamunanagar"],
-    "Himachal Pradesh": ["Bilaspur", "Chamba", "Hamirpur", "Kangra", "Kinnaur", "Kullu", "Lahaul and Spiti", "Mandi", "Shimla", "Sirmaur", "Solan", "Una"],
-    "Jammu and Kashmir": ["Anantnag", "Bandipora", "Baramulla", "Budgam", "Doda", "Ganderbal", "Jammu", "Kargil", "Kathua", "Kishtwar", "Kulgam", "Kupwara", "Leh", "Poonch", "Pulwama", "Rajouri", "Ramban", "Reasi", "Samba", "Shopian", "Srinagar", "Udhampur"],
-    "Jharkhand": ["Bokaro", "Chatra", "Deoghar", "Dhanbad", "Dumka", "East Singhbhum", "Garhwa", "Giridih", "Godda", "Gumla", "Hazaribagh", "Jamtara", "Khunti", "Kodarma", "Latehar", "Lohardaga", "Pakur", "Palamu", "Ramgarh", "Ranchi", "Sahibganj", "Seraikela Kharsawan", "Simdega", "West Singhbhum"],
-    "Karnataka": ["Bagalkot", "Ballari", "Belagavi", "Bengaluru Rural", "Bengaluru Urban", "Bidar", "Chamarajanagar", "Chikkaballapur", "Chikkamagaluru", "Chitradurga", "Dakshina Kannada", "Davanagere", "Dharwad", "Gadag", "Hassan", "Haveri", "Kalaburagi", "Kodagu", "Kolar", "Koppal", "Mandya", "Mysuru", "Raichur", "Ramanagara", "Shivamogga", "Tumakuru", "Udupi", "Uttara Kannada", "Vijayapura", "Yadgir"],
-    "Kerala": ["Alappuzha", "Ernakulam", "Idukki", "Kannur", "Kasaragod", "Kollam", "Kottayam", "Kozhikode", "Malappuram", "Palakkad", "Pathanamthitta", "Thiruvananthapuram", "Thrissur", "Wayanad"],
-    "Lakshadweep": ["Lakshadweep"],
-    "Madhya Pradesh": ["Agar Malwa", "Alirajpur", "Anuppur", "Ashoknagar", "Balaghat", "Barwani", "Betul", "Bhind", "Bhopal", "Burhanpur", "Chhatarpur", "Chhindwara", "Damoh", "Datia", "Dewas", "Dhar", "Dindori", "Guna", "Gwalior", "Harda", "Hoshangabad", "Indore", "Jabalpur", "Jhabua", "Katni", "Khandwa", "Khargone", "Mandla", "Mandsaur", "Morena", "Narsinghpur", "Neemuch", "Niwari", "Panna", "Raisen", "Rajgarh", "Ratlam", "Rewa", "Sagar", "Satna", "Sehore", "Seoni", "Shahdol", "Shajapur", "Sheopur", "Shivpuri", "Sidhi", "Singrauli", "Tikamgarh", "Ujjain", "Umaria", "Vidisha"],
-    "Maharashtra": ["Ahmednagar", "Akola", "Amravati", "Aurangabad", "Beed", "Bhandara", "Buldhana", "Chandrapur", "Dhule", "Gadchiroli", "Gondia", "Hingoli", "Jalgaon", "Jalna", "Kolhapur", "Latur", "Mumbai City", "Mumbai Suburban", "Nagpur", "Nanded", "Nandurbar", "Nashik", "Osmanabad", "Palghar", "Parbhani", "Pune", "Raigad", "Ratnagiri", "Sangli", "Satara", "Sindhudurg", "Solapur", "Thane", "Wardha", "Washim", "Yavatmal"],
-    "Manipur": ["Bishnupur", "Chandel", "Churachandpur", "Imphal East", "Imphal West", "Jiribam", "Kakching", "Kamjong", "Kangpokpi", "Noney", "Pherzawl", "Senapati", "Tamenglong", "Tengnoupal", "Thoubal", "Ukhrul"],
-    "Meghalaya": ["East Garo Hills", "East Jaintia Hills", "East Khasi Hills", "North Garo Hills", "Ri Bhoi", "South Garo Hills", "South West Garo Hills", "South West Khasi Hills", "West Garo Hills", "West Jaintia Hills", "West Khasi Hills"],
-    "Mizoram": ["Aizawl", "Champhai", "Hnahthial", "Khawzawl", "Kolasib", "Lawngtlai", "Lunglei", "Mamit", "Saiha", "Saitual", "Serchhip"],
-    "Nagaland": ["Dimapur", "Kiphire", "Kohima", "Longleng", "Mokokchung", "Mon", "Noklak", "Peren", "Phek", "Tuensang", "Wokha", "Zunheboto"],
-    "Odisha": ["Angul", "Balangir", "Balasore", "Bargarh", "Bhadrak", "Boudh", "Cuttack", "Deogarh", "Dhenkanal", "Gajapati", "Ganjam", "Jagatsinghpur", "Jajpur", "Jharsuguda", "Kalahandi", "Kandhamal", "Kendrapara", "Kendujhar", "Khordha", "Koraput", "Malkangiri", "Mayurbhanj", "Nabarangpur", "Nayagarh", "Nuapada", "Puri", "Rayagada", "Sambalpur", "Subarnapur", "Sundargarh"],
-    "Puducherry": ["Karaikal", "Mahe", "Puducherry", "Yanam"],
-    "Punjab": ["Amritsar", "Barnala", "Bathinda", "Faridkot", "Fatehgarh Sahib", "Fazilka", "Ferozepur", "Gurdaspur", "Hoshiarpur", "Jalandhar", "Kapurthala", "Ludhiana", "Malerkotla", "Mansa", "Moga", "Mohali", "Muktsar", "Pathankot", "Patiala", "Rupnagar", "Sangrur", "Shaheed Bhagat Singh Nagar", "Tarn Taran"],
-    "Rajasthan": ["Ajmer", "Alwar", "Banswara", "Baran", "Barmer", "Bharatpur", "Bhilwara", "Bikaner", "Bundi", "Chittorgarh", "Churu", "Dausa", "Dholpur", "Dungarpur", "Ganganagar", "Hanumangarh", "Jaipur", "Jaisalmer", "Jalore", "Jhalawar", "Jhunjhunu", "Jodhpur", "Karauli", "Kota", "Nagaur", "Pali", "Pratapgarh", "Rajsamand", "Sawai Madhopur", "Sikar", "Sirohi", "Tonk", "Udaipur"],
-    "Sikkim": ["East Sikkim", "North Sikkim", "South Sikkim", "West Sikkim"],
-    "Tamil Nadu": ["Ariyalur", "Chengalpattu", "Chennai", "Coimbatore", "Cuddalore", "Dharmapuri", "Dindigul", "Erode", "Kallakurichi", "Kanchipuram", "Kanyakumari", "Karur", "Krishnagiri", "Madurai", "Mayiladuthurai", "Nagapattinam", "Namakkal", "Nilgiris", "Perambalur", "Pudukkottai", "Ramanathapuram", "Ranipet", "Salem", "Sivaganga", "Tenkasi", "Thanjavur", "Theni", "Thoothukudi", "Tiruchirappalli", "Tirunelveli", "Tirupathur", "Tiruppur", "Tiruvallur", "Tiruvannamalai", "Tiruvarur", "Vellore", "Viluppuram", "Virudhunagar"],
-    "Telangana": ["Adilabad", "Bhadradri Kothagudem", "Hyderabad", "Jagtial", "Jangaon", "Jayashankar Bhupalapally", "Jogulamba Gadwal", "Kamareddy", "Karimnagar", "Khammam", "Komaram Bheem", "Mahabubabad", "Mahabubnagar", "Mancherial", "Medak", "Medchal–Malkajgiri", "Mulugu", "Nagarkurnool", "Nalgonda", "Narayanpet", "Nirmal", "Nizamabad", "Peddapalli", "Rajanna Siricilla", "Ranga Reddy", "Sangareddy", "Siddipet", "Suryapet", "Vikarabad", "Wanaparthy", "Warangal Rural", "Warangal Urban", "Yadadri Bhuvanagiri"],
-    "Tripura": ["Dhalai", "Gomati", "Khowai", "North Tripura", "Sepahijala", "South Tripura", "Unakoti", "West Tripura"],
-    "Uttar Pradesh": ["Agra", "Aligarh", "Ambedkar Nagar", "Amethi", "Amroha", "Auraiya", "Ayodhya", "Azamgarh", "Baghpat", "Bahraich", "Ballia", "Balrampur", "Banda", "Barabanki", "Bareilly", "Basti", "Bhadohi", "Bijnor", "Budaun", "Bulandshahr", "Chandauli", "Chitrakoot", "Deoria", "Etah", "Etawah", "Farrukhabad", "Fatehpur", "Firozabad", "Gautam Buddha Nagar", "Ghaziabad", "Ghazipur", "Gonda", "Gorakhpur", "Hamirpur", "Hapur", "Hardoi", "Hathras", "Jalaun", "Jaunpur", "Jhansi", "Kannauj", "Kanpur Dehat", "Kanpur Nagar", "Kasganj", "Kaushambi", "Kushinagar", "Lakhimpur Kheri", "Lalitpur", "Lucknow", "Maharajganj", "Mahoba", "Mainpuri", "Mathura", "Mau", "Meerut", "Mirzapur", "Moradabad", "Muzaffarnagar", "Pilibhit", "Pratapgarh", "Prayagraj", "Raebareli", "Rampur", "Saharanpur", "Sambhal", "Sant Kabir Nagar", "Shahjahanpur", "Shamli", "Shravasti", "Siddharthnagar", "Sitapur", "Sonbhadra", "Sultanpur", "Unnao", "Varanasi"],
-    "Uttarakhand": ["Almora", "Bageshwar", "Chamoli", "Champawat", "Dehradun", "Haridwar", "Nainital", "Pauri Garhwal", "Pithoragarh", "Rudraprayag", "Tehri Garhwal", "Udham Singh Nagar", "Uttarkashi"],
-    "West Bengal": ["Alipurduar", "Bankura", "Birbhum", "Cooch Behar", "Dakshin Dinajpur", "Darjeeling", "Hooghly", "Howrah", "Jalpaiguri", "Jhargram", "Kalimpong", "Kolkata", "Malda", "Murshidabad", "Nadia", "North 24 Parganas", "Paschim Bardhaman", "Paschim Medinipur", "Purba Bardhaman", "Purba Medinipur", "Purulia", "South 24 Parganas", "Uttar Dinajpur"]
-  };
-
-  const handleInputChange = (field: keyof FormData, value: any) => {
-    let newFormData = { ...formData, [field]: value };
-    if (field === 'course') {
-      newFormData.duration = courseDurations[value] || '';
-    }
-    if (field === 'state') {
-      newFormData.district = ''; // Reset district when state changes
-    }
-    setFormData(newFormData);
-    if (errors[field]) {
-      setErrors(prev => ({ ...prev, [field]: '' }));
+  const setDurationBasedOnCourse = (course: string) => {
+    switch (course) {
+      case 'Masters in Digital Marketing':
+        return '120 days';
+      case 'Diploma in Social Media Marketing':
+        return '45 days';
+      case 'Internship':
+        return '30 days';
+      case 'Workshop':
+        return '15 days';
+      default:
+        return '';
     }
   };
 
-  const handleFileUpload = (field: keyof FormData, file: File | null) => {
-    setFormData(prev => ({ ...prev, [field]: file }));
-    if (errors[field]) {
-      setErrors(prev => ({ ...prev, [field]: '' }));
-    }
-  };
-
-  const validateStep = (step: number): boolean => {
-    const newErrors: Record<string, string> = {};
-    switch (step) {
-      case 0:
-        if (!formData.course) newErrors.course = 'Please select a course';
-        if (!formData.batch) newErrors.batch = 'Please select a batch';
-        if (!formData.duration) newErrors.duration = 'Duration is required (auto-set based on course)';
-        break;
-      case 1:
-        if (!formData.name) newErrors.name = 'Name is required';
-        if (!formData.fname) newErrors.fname = 'Father\'s name is required';
-        if (!formData.gender) newErrors.gender = 'Please select a gender';
-        if (!formData.occupation) newErrors.occupation = 'Occupation is required';
-        if (!formData.dob) newErrors.dob = 'Date of birth is required';
-        if (!formData.age) newErrors.age = 'Age is required';
-        if (!formData.bgroup) newErrors.bgroup = 'Blood group is required';
-        if (!formData.profile_image) newErrors.profile_image = 'Profile image is required';
-        break;
-      case 2:
-        if (!formData.email) newErrors.email = 'Email is required';
-        else if (!/\S+@\S+\.\S+/.test(formData.email)) newErrors.email = 'Email is invalid';
-        if (!formData.phone) newErrors.phone = 'Phone number is required';
-        if (!formData.address) newErrors.address = 'Address is required';
-        if (!formData.state) newErrors.state = 'State is required';
-        if (!formData.district) newErrors.district = 'District is required';
-        if (!formData.pincode) newErrors.pincode = 'Pincode is required';
-        if (!formData.code) newErrors.code = 'Country is required';
-        if (!formData.studentid) newErrors.studentid = 'Student ID is required';
-        if (!formData.aadharno) newErrors.aadharno = 'Aadhar number is required';
-        if (!formData.aadhaar_card) newErrors.aadhaar_card = 'Aadhar card upload is required';
-        if (!formData.sign) newErrors.sign = 'Signature upload is required';
-        break;
-      case 3:
-        if (!formData.quali) newErrors.quali = 'Qualification is required';
-        if (!formData.specify) newErrors.specify = 'Specify qualification is required';
-        if (!formData.ucs) newErrors.ucs = 'University / College is required';
-        break;
-      case 4:
-        if (!formData.acceptTerms) newErrors.acceptTerms = 'You must accept the terms';
-        break;
+  const validateStep = (): boolean => {
+    const newErrors: Partial<Record<keyof FormData, string>> = {};
+    if (step === 1) {
+      if (!formData.course) newErrors.course = 'Please select a course';
+      if (!formData.batch) newErrors.batch = 'Please select a batch';
+      if (!formData.duration) newErrors.duration = 'Please enter course duration';
+    } else if (step === 2) {
+      if (!formData.name) newErrors.name = 'Full name is required';
+      if (!formData.fname) newErrors.fname = "Father's name is required";
+      if (!formData.gender) newErrors.gender = 'Please select gender';
+      if (!formData.occupation) newErrors.occupation = 'Occupation is required';
+      if (!formData.dob) newErrors.dob = 'Date of birth is required';
+      if (!formData.age) newErrors.age = 'Age is required';
+      if (!formData.bgroup) newErrors.bgroup = 'Please select blood group';
+      if (!formData.profile_image) newErrors.profile_image = 'Profile photo is required';
+    } else if (step === 3) {
+      if (!formData.email) newErrors.email = 'Email is required';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email || '')) newErrors.email = 'Invalid email format';
+      if (!formData.phone) newErrors.phone = 'Phone number is required';
+      if (!/^\d{10}$/.test(formData.phone || '')) newErrors.phone = 'Phone must be 10 digits';
+      if (!formData.address) newErrors.address = 'Address is required';
+      if (!formData.district) newErrors.district = 'Please select district';
+      if (!formData.pincode) newErrors.pincode = 'Pincode is required';
+      if (!/^\d{6}$/.test(formData.pincode || '')) newErrors.pincode = 'Pincode must be 6 digits';
+      if (!formData.state) newErrors.state = 'Please select state';
+      if (!formData.aadharno) newErrors.aadharno = 'Aadhaar number is required';
+      if (!/^\d{12}$/.test(formData.aadharno || '')) newErrors.aadharno = 'Aadhaar must be 12 digits';
+      if (!formData.aadhaar_card) newErrors.aadhaar_card = 'Aadhaar card is required';
+      if (!formData.sign) newErrors.sign = 'Signature is required';
+    } else if (step === 4) {
+      if (!formData.quali) newErrors.quali = 'Please select qualification';
+      if (formData.quali === 'Other' && !formData.specify) newErrors.specify = 'Please specify qualification';
+      if (!formData.ucs) newErrors.ucs = 'University/College is required';
     }
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
-  const nextStep = () => {
-    if (validateStep(currentStep)) {
-      setCurrentStep(prev => Math.min(prev + 1, steps.length - 1));
-    }
-  };
-
-  const prevStep = () => {
-    setCurrentStep(prev => Math.max(prev - 1, 0));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!validateStep(4)) return;
-
-    setIsSubmitting(true);
-    const formDataToSend = new FormData();
-    Object.entries(formData).forEach(([key, value]) => {
-      if (key === 'profile_image' || key === 'aadhaar_card' || key === 'sign') {
-        if (value instanceof File) {
-          formDataToSend.append(key, value);
-        }
-      } else if (key !== 'acceptTerms') {
-        formDataToSend.append(key, value as string);
+  const handleInputChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => {
+      const updatedFormData = { ...prev, [name]: value };
+      if (name === 'course') {
+        updatedFormData.duration = setDurationBasedOnCourse(value);
       }
+      if (name === 'state') {
+        updatedFormData.district = '';
+      }
+      return updatedFormData;
     });
+    if (errors[name as keyof FormData]) setErrors(prev => ({ ...prev, [name]: undefined }));
+  };
 
-    try {
-      const response = await fetch('/public/api/sample_application_db.php', {
-        method: 'POST',
-        body: formDataToSend,
+  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const { name, files } = e.target;
+    if (files && files[0]) setFormData(prev => ({ ...prev, [name]: files[0] }));
+    if (errors[name as keyof FormData]) setErrors(prev => ({ ...prev, [name]: undefined }));
+  };
+
+  const nextStep = () => {
+    if (validateStep()) setStep(prev => prev + 1);
+    else toast.error('Please fill all required fields correctly', { position: 'top-center' });
+  };
+
+  const prevStep = () => setStep(prev => prev - 1);
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (validateStep() && formData.acceptTerms) {
+      setIsSubmitting(true);
+      const formDataToSend = new FormData();
+      Object.entries(formData).forEach(([key, value]) => {
+        if (value instanceof File) formDataToSend.append(key, value);
+        else formDataToSend.append(key, value.toString());
       });
-
-      if (!response.ok) {
-        throw new Error('Submission failed');
+      try {
+        const response = await fetch('/new/api/sample_application_db.php', { method: 'POST', body: formDataToSend });
+        const result = await response.json();
+        toast.success(result.message, { position: 'top-center' });
+        setTimeout(() => navigate('/'), 1000);
+      } catch (error) {
+        toast.error('Submission failed. Please try again.', { position: 'top-center' });
+      } finally {
+        setIsSubmitting(false);
       }
-
-      const result = await response.text();
-      alert('🎉 Registration submitted successfully!');
-      navigate('/');
-    } catch (error) {
-      console.error('Submission error:', error);
-      alert('Error submitting registration. Please try again.');
-    } finally {
-      setIsSubmitting(false);
+    } else {
+      toast.error('Please accept terms and fill all fields correctly', { position: 'top-center' });
     }
   };
 
-  // RENDER FUNCTION FOR FORM STEPS
-  const renderStepContent = () => {
-    // --- Reusable Field Components ---
-    const SelectInput = ({ label, field, options, error, required = true }: any) => (
-      <div>
-        <label className="block text-sm font-medium text-orange-200 mb-2">{label} {required && '*'}</label>
-        <div className="relative">
-          <select
-            name={field}
-            value={formData[field]}
-            onChange={(e) => handleInputChange(field, e.target.value)}
-            className="w-full p-3 border border-gray-600 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent bg-gray-700 bg-opacity-100 text-gray-200 placeholder-gray-400"
-          >
-            <option value="">{`Select ${label.toLowerCase()}...`}</option>
-            {options.map((opt: string) => <option key={opt} value={opt}>{opt}</option>)}
-          </select>
-          {/* <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5 pointer-events-none" /> */}
-        </div>
-        {error && <p className="text-red-400 text-sm mt-1">{error}</p>}
-      </div>
-    );
-
-    const TextInput = ({ label, field, error, placeholder, type = 'text', required = true, readOnly = false }: any) => (
-      <div>
-        <label className="block text-sm font-medium text-orange-200 mb-2">{label} {required && '*'}</label>
-        <input
-          type={type}
-          name={field}
-          value={formData[field] || ''}
-          onChange={(e) => !readOnly && handleInputChange(field, e.target.value)}
-          readOnly={readOnly}
-          className="w-full p-3 border border-gray-600 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent bg-gray-700 bg-opacity-50 text-gray-200 placeholder-gray-400"
-          placeholder={placeholder || `Enter ${label.toLowerCase()}`}
-        />
-        {error && <p className="text-red-400 text-sm mt-1">{error}</p>}
-      </div>
-    );
-
-    const FileInput = ({ label, field, error, accept, required = true }: any) => (
-      <div>
-        <label className="block text-sm font-medium text-orange-200 mb-2">{label} {required && '*'}</label>
-        <div className="border-2 border-dashed border-gray-600 rounded-lg p-4 text-center hover:border-orange-500 transition-colors bg-gray-700 bg-opacity-50">
-          <input
-            type="file"
-            name={field}
-            accept={accept}
-            onChange={(e) => handleFileUpload(field, e.target.files?.[0] || null)}
-            className="hidden"
-            id={`${field}-upload`}
-          />
-          <label htmlFor={`${field}-upload`} className="cursor-pointer">
-            <Upload className="w-6 h-6 text-gray-400 mx-auto mb-2" />
-            <span className="text-orange-400 font-medium">Choose File</span>
-            <span className="text-gray-400 ml-2 block text-sm truncate">{formData[field] ? (formData[field] as File).name : 'No file chosen'}</span>
-          </label>
-        </div>
-        {error && <p className="text-red-400 text-sm mt-1">{error}</p>}
-      </div>
-    );
-
-    switch (currentStep) {
-      case 0:
-        return (
-          <div className="space-y-6">
-            <SelectInput label="Course" field="course" options={courses} error={errors.course} />
-            <SelectInput label="Batch" field="batch" options={batches} error={errors.batch} />
-            <TextInput label="Duration" field="duration" error={errors.duration} readOnly={true} />
-          </div>
-        );
-      case 1:
-        return (
-          <div className="space-y-6">
-            <FileInput label="Profile Image" field="profile_image" error={errors.profile_image} accept=".jpg,.jpeg,.png,.gif" />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <TextInput label="Full Name" field="name" error={errors.name} />
-              <TextInput label="Father's Name" field="fname" error={errors.fname} />
-              <SelectInput label="Gender" field="gender" options={genders} error={errors.gender} />
-              <SelectInput label="Occupation" field="occupation" options={occupations} error={errors.occupation} />
-              <TextInput label="Date Of Birth" field="dob" error={errors.dob} type="date" />
-              <TextInput label="Age" field="age" error={errors.age} type="number" />
-            </div>
-            <SelectInput label="Blood Group" field="bgroup" options={bloodGroups} error={errors.bgroup} />
-          </div>
-        );
-      case 2:
-        return (
-          <div className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <TextInput label="Email Address" field="email" error={errors.email} type="email" />
-              <TextInput label="Phone Number" field="phone" error={errors.phone} type="tel" />
-            </div>
-            <TextInput label="Address" field="address" error={errors.address} />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <SelectInput label="Country" field="code" options={countries} error={errors.code} />
-              <SelectInput label="State" field="state" options={indianStates} error={errors.state} />
-              <SelectInput label="District" field="district" options={stateDistricts[formData.state] || []} error={errors.district} />
-              <TextInput label="Pincode" field="pincode" error={errors.pincode} />
-            </div>
-            <TextInput label="Student ID" field="studentid" error={errors.studentid} placeholder="Enter student ID" />
-            <TextInput label="Aadhar Number" field="aadharno" error={errors.aadharno} />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <FileInput label="Aadhar Card" field="aadhaar_card" error={errors.aadhaar_card} accept=".jpg,.jpeg,.png,.gif" />
-              <FileInput label="Signature" field="sign" error={errors.sign} accept=".jpg,.jpeg,.png,.gif" />
-            </div>
-          </div>
-        );
-      case 3:
-        return (
-          <div className="space-y-6">
-            <SelectInput label="Highest Qualification" field="quali" options={qualifications} error={errors.quali} />
-            <TextInput label="Specify Qualification" field="specify" placeholder="e.g., B.Sc. in Computer Science" error={errors.specify} />
-            <TextInput label="University / College" field="ucs" placeholder="Name of your institution" error={errors.ucs} />
-          </div>
-        );
-      case 4:
-        return (
-          <div className="space-y-6">
-            <div className="bg-gray-800 bg-opacity-70 rounded-lg p-6 border border-gray-700">
-              <h3 className="text-xl font-bold mb-4 text-orange-300">Terms and Conditions</h3>
-              <div className="space-y-3 text-sm text-gray-300 max-h-48 overflow-y-auto pr-2">
-                <p>• Classes are available in English & Tamil.</p>
-                <p>• A maximum of 10 days leave is permitted, with prior information to the office.</p>
-                <p>• Attendance at all student meetings is mandatory.</p>
-                <p>• Registration and course fees are non-refundable under any circumstances.</p>
-              </div>
-              <div className="mt-6">
-                <label className="flex items-center space-x-3 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    name="acceptTerms"
-                    checked={formData.acceptTerms}
-                    onChange={(e) => handleInputChange('acceptTerms', e.target.checked)}
-                    className="w-5 h-5 text-orange-500 bg-gray-700 border-gray-600 rounded focus:ring-orange-500"
-                  />
-                  <span className="text-gray-300">I accept the Terms and Conditions *</span>
-                </label>
-                {errors.acceptTerms && <p className="text-red-400 text-sm mt-2">{errors.acceptTerms}</p>}
-              </div>
-            </div>
-          </div>
-        );
-      default:
-        return null;
-    }
+  const formVariants = {
+    hidden: { opacity: 0, x: 50 },
+    visible: { opacity: 1, x: 0, transition: { duration: 0.5, ease: 'easeOut' } },
+    exit: { opacity: 0, x: -50, transition: { duration: 0.5, ease: 'easeIn' } }
   };
 
   return (
-    <div
-      className="min-h-screen p-4 sm:p-8 flex items-center justify-center"
-      style={{
-        backgroundImage: 'linear-gradient(to bottom, #0f172a, #1e293b)',
-        backgroundSize: 'cover',
-        backgroundAttachment: 'fixed',
-      }}
-    >
-      <div className="w-full max-w-4xl">
-        <div className="text-center mb-8">
-          <div className="flex justify-center mb-4">
-            <div className="w-14 h-14 rounded-full bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-md">
-              <GraduationCap className="text-white w-7 h-7" />
-            </div>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-bold text-orange-200">Student Application</h1>
-          <p className="text-base text-orange-300 mt-2">Embark on your learning journey with us.</p>
-        </div>
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-orange-900 to-gray-900 flex items-center justify-center p-4">
+      <ToastContainer position="top-center" autoClose={3000} theme="dark" />
+      <motion.div 
+        className="bg-gray-800 bg-opacity-95 backdrop-blur-lg rounded-2xl shadow-2xl w-full max-w-6xl p-6 md:p-10"
+        initial={{ scale: 0.95, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 0.6, ease: 'easeOut' }}
+      >
+        <h1 className="text-4xl font-extrabold text-orange-400 mb-4 text-center tracking-tight">Join Inymart Academy</h1>
+        <p className="text-orange-200 text-center mb-8 text-lg">Embark on your learning journey with us!</p>
 
-        {/* --- Progress Steps --- */}
-        <div className="mb-8">
-          <div className="flex items-center">
-            {steps.map((step, index) => (
-              <React.Fragment key={step.id}>
-                <div className="flex flex-col items-center">
-                  <div className={`flex items-center justify-center w-10 h-10 rounded-full border-2 transition-all duration-300 ${
-                    index <= currentStep ? 'bg-orange-500 border-orange-500 text-white' : 'bg-gray-700 border-gray-600 text-orange-400'
-                  }`}>
-                    {index < currentStep ? <Check className="w-6 h-6" /> : <step.icon className="w-5 h-5" />}
-                  </div>
-                  <p className={`text-xs text-center mt-2 font-medium ${
-                    index <= currentStep ? 'text-orange-300' : 'text-gray-400'
-                  }`}>{step.title}</p>
-                </div>
-                {index < steps.length - 1 && (
-                  <div className={`flex-1 h-1 mx-2 transition-colors duration-300 rounded-full ${
-                    index < currentStep ? 'bg-orange-500' : 'bg-gray-600'
-                  }`} />
-                )}
-              </React.Fragment>
-            ))}
-          </div>
-        </div>
-
-        {/* --- Form Container --- */}
-        <motion.div
-          className="bg-gray-800 rounded-xl shadow-xl p-6 sm:p-8 border border-gray-700 bg-opacity-70 backdrop-filter backdrop-blur-md"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <form onSubmit={handleSubmit} encType="multipart/form-data">
-            <motion.div
-              key={currentStep}
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.3 }}
-            >
-              {renderStepContent()}
-            </motion.div>
-
-            {/* --- Navigation Buttons --- */}
-            <div className="flex justify-between mt-8">
-              <motion.button
-                type="button"
-                onClick={prevStep}
-                disabled={currentStep === 0}
-                className="px-5 py-2.5 rounded-md font-medium transition-all duration-300 bg-gray-600 text-gray-200 hover:bg-gray-500 disabled:bg-gray-800 disabled:text-gray-500 disabled:cursor-not-allowed"
-                whileHover={{ scale: currentStep > 0 ? 1.05 : 1 }}
-                whileTap={{ scale: currentStep > 0 ? 0.95 : 1 }}
+        {/* Progress Bar */}
+        <div className="flex justify-between mb-10">
+          {['Course Details', 'Personal Details', 'Contact Details', 'Education', 'Submit'].map((stepName, index) => (
+            <div key={index} className="flex-1 text-center">
+              <motion.div 
+                className={`w-10 h-10 md:w-12 md:h-12 mx-auto rounded-full flex items-center justify-center ${step > index + 1 ? 'bg-orange-500' : step === index + 1 ? 'bg-orange-400' : 'bg-gray-600'} text-white mb-2 md:mb-3 shadow-lg`}
+                animate={{ scale: step === index + 1 ? 1.1 : 1 }}
+                transition={{ duration: 0.3 }}
               >
-                Previous
-              </motion.button>
-
-              {currentStep < steps.length - 1 ? (
-                <motion.button
-                  type="button"
-                  onClick={nextStep}
-                  className="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 rounded-md font-medium shadow-md"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  Next Step
-                </motion.button>
-              ) : (
-                <motion.button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="bg-green-600 hover:bg-green-700 text-white px-5 py-2.5 rounded-md font-medium shadow-md disabled:opacity-60 disabled:cursor-wait"
-                  whileHover={{ scale: !isSubmitting ? 1.05 : 1 }}
-                  whileTap={{ scale: !isSubmitting ? 0.95 : 1 }}
-                >
-                  {isSubmitting ? 'Submitting...' : 'Submit Application'}
-                </motion.button>
-              )}
+                {step > index + 1 ? '✓' : index + 1}
+              </motion.div>
+              <span className="text-xs md:text-sm text-gray-300 font-medium">{stepName}</span>
             </div>
-          </form>
-        </motion.div>
-      </div>
+          ))}
+        </div>
+
+        <form onSubmit={handleSubmit} encType="multipart/form-data" className="space-y-6">
+          <AnimatePresence mode="wait">
+            {step === 1 && (
+              <motion.div key="step1" variants={formVariants} initial="hidden" animate="visible" exit="exit" className="space-y-6">
+                <div>
+                  <label className="block text-sm font-medium text-orange-200 mb-2">Course <span className="text-orange-400">*</span></label>
+                  <select name="course" value={formData.course} onChange={handleInputChange} className="mt-1 block w-full rounded-lg bg-gray-700 border-gray-600 text-white focus:ring-orange-400 focus:border-orange-400 p-2 md:p-3 transition-all duration-300">
+                    <option value="">Select course</option>
+                    <option value="Masters in Digital Marketing">Masters in Digital Marketing</option>
+                    <option value="Diploma in Social Media Marketing">Diploma in Social Media Marketing</option>
+                    <option value="Internship">Internship</option>
+                    <option value="Workshop">Workshop</option>
+                  </select>
+                  {errors.course && <p className="text-red-400 text-sm mt-2 animate-pulse">{errors.course}</p>}
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-orange-200 mb-2">Batch <span className="text-orange-400">*</span></label>
+                  <select name="batch" value={formData.batch} onChange={handleInputChange} className="mt-1 block w-full rounded-lg bg-gray-700 border-gray-600 text-white focus:ring-orange-400 focus:border-orange-400 p-2 md:p-3 transition-all duration-300">
+                    <option value="">Select batch</option>
+                    <option value="Morning Batch">Morning Batch</option>
+                    <option value="Afternoon Batch">Afternoon Batch</option>
+                    <option value="Evening Batch">Evening Batch</option>
+                  </select>
+                  {errors.batch && <p className="text-red-400 text-sm mt-2 animate-pulse">{errors.batch}</p>}
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-orange-200 mb-2">Duration <span className="text-orange-400">*</span></label>
+                  <input type="text" name="duration" value={formData.duration} readOnly className="mt-1 block w-full rounded-lg bg-gray-700 border-gray-600 text-white focus:ring-orange-400 focus:border-orange-400 p-2 md:p-3 transition-all duration-300" />
+                  {errors.duration && <p className="text-red-400 text-sm mt-2 animate-pulse">{errors.duration}</p>}
+                </div>
+              </motion.div>
+            )}
+
+            {step === 2 && (
+              <motion.div key="step2" variants={formVariants} initial="hidden" animate="visible" exit="exit" className="space-y-6">
+                <div>
+                  <label className="block text-sm font-medium text-orange-200 mb-2">Profile Photo <span className="text-orange-400">*</span></label>
+                  <input type="file" name="profile_image" accept="image/jpeg,image/png,image/gif" onChange={handleFileChange} className="mt-1 block w-full text-gray-300 bg-gray-700 rounded-lg p-2 md:p-3 border border-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-orange-500 file:text-white hover:file:bg-orange-400 transition-all duration-300" />
+                  {errors.profile_image && <p className="text-red-400 text-sm mt-2 animate-pulse">{errors.profile_image}</p>}
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                  <div>
+                    <label className="block text-sm font-medium text-orange-200 mb-2">Full Name <span className="text-orange-400">*</span></label>
+                    <input type="text" name="name" value={formData.name} onChange={handleInputChange} placeholder="Enter your full name" className="mt-1 block w-full rounded-lg bg-gray-700 border-gray-600 text-white focus:ring-orange-400 focus:border-orange-400 p-2 md:p-3 transition-all duration-300" />
+                    {errors.name && <p className="text-red-400 text-sm mt-2 animate-pulse">{errors.name}</p>}
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-orange-200 mb-2">Father's Name <span className="text-orange-400">*</span></label>
+                    <input type="text" name="fname" value={formData.fname} onChange={handleInputChange} placeholder="Enter your father's name" className="mt-1 block w-full rounded-lg bg-gray-700 border-gray-600 text-white focus:ring-orange-400 focus:border-orange-400 p-2 md:p-3 transition-all duration-300" />
+                    {errors.fname && <p className="text-red-400 text-sm mt-2 animate-pulse">{errors.fname}</p>}
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-orange-200 mb-2">Gender <span className="text-orange-400">*</span></label>
+                    <select name="gender" value={formData.gender} onChange={handleInputChange} className="mt-1 block w-full rounded-lg bg-gray-700 border-gray-600 text-white focus:ring-orange-400 focus:border-orange-400 p-2 md:p-3 transition-all duration-300">
+                      <option value="">Select gender</option>
+                      <option value="Male">Male</option>
+                      <option value="Female">Female</option>
+                      <option value="Other">Other</option>
+                    </select>
+                    {errors.gender && <p className="text-red-400 text-sm mt-2 animate-pulse">{errors.gender}</p>}
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-orange-200 mb-2">Occupation <span className="text-orange-400">*</span></label>
+                    <input type="text" name="occupation" value={formData.occupation} onChange={handleInputChange} placeholder="Enter your occupation" className="mt-1 block w-full rounded-lg bg-gray-700 border-gray-600 text-white focus:ring-orange-400 focus:border-orange-400 p-2 md:p-3 transition-all duration-300" />
+                    {errors.occupation && <p className="text-red-400 text-sm mt-2 animate-pulse">{errors.occupation}</p>}
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-orange-200 mb-2">Date of Birth <span className="text-orange-400">*</span></label>
+                    <input type="date" name="dob" value={formData.dob} onChange={handleInputChange} className="mt-1 block w-full rounded-lg bg-gray-700 border-gray-600 text-white focus:ring-orange-400 focus:border-orange-400 p-2 md:p-3 transition-all duration-300" />
+                    {errors.dob && <p className="text-red-400 text-sm mt-2 animate-pulse">{errors.dob}</p>}
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-orange-200 mb-2">Age <span className="text-orange-400">*</span></label>
+                    <input type="number" name="age" value={formData.age} onChange={handleInputChange} className="mt-1 block w-full rounded-lg bg-gray-700 border-gray-600 text-white focus:ring-orange-400 focus:border-orange-400 p-2 md:p-3 transition-all duration-300" />
+                    {errors.age && <p className="text-red-400 text-sm mt-2 animate-pulse">{errors.age}</p>}
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-orange-200 mb-2">Blood Group <span className="text-orange-400">*</span></label>
+                    <select name="bgroup" value={formData.bgroup} onChange={handleInputChange} className="mt-1 block w-full rounded-lg bg-gray-700 border-gray-600 text-white focus:ring-orange-400 focus:border-orange-400 p-2 md:p-3 transition-all duration-300">
+                      <option value="">Select blood group</option>
+                      <option value="A+">A+</option>
+                      <option value="A-">A-</option>
+                      <option value="B+">B+</option>
+                      <option value="B-">B-</option>
+                      <option value="AB+">AB+</option>
+                      <option value="AB-">AB-</option>
+                      <option value="O+">O+</option>
+                      <option value="O-">O-</option>
+                    </select>
+                    {errors.bgroup && <p className="text-red-400 text-sm mt-2 animate-pulse">{errors.bgroup}</p>}
+                  </div>
+                </div>
+              </motion.div>
+            )}
+
+            {step === 3 && (
+              <motion.div key="step3" variants={formVariants} initial="hidden" animate="visible" exit="exit" className="space-y-6">
+                <div>
+                  <label className="block text-sm font-medium text-orange-200 mb-2">Email Address <span className="text-orange-400">*</span></label>
+                  <input type="email" name="email" value={formData.email} onChange={handleInputChange} placeholder="Enter your email" className="mt-1 block w-full rounded-lg bg-gray-700 border-gray-600 text-white focus:ring-orange-400 focus:border-orange-400 p-2 md:p-3 transition-all duration-300" />
+                  {errors.email && <p className="text-red-400 text-sm mt-2 animate-pulse">{errors.email}</p>}
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-orange-200 mb-2">Phone Number <span className="text-orange-400">*</span></label>
+                  <input type="tel" name="phone" value={formData.phone} onChange={handleInputChange} placeholder="Enter 10-digit phone number" className="mt-1 block w-full rounded-lg bg-gray-700 border-gray-600 text-white focus:ring-orange-400 focus:border-orange-400 p-2 md:p-3 transition-all duration-300" />
+                  {errors.phone && <p className="text-red-400 text-sm mt-2 animate-pulse">{errors.phone}</p>}
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-orange-200 mb-2">Address <span className="text-orange-400">*</span></label>
+                  <textarea name="address" value={formData.address} onChange={handleInputChange} placeholder="Enter your full address" className="mt-1 block w-full rounded-lg bg-gray-700 border-gray-600 text-white focus:ring-orange-400 focus:border-orange-400 p-2 md:p-3 transition-all duration-300" rows={4} />
+                  {errors.address && <p className="text-red-400 text-sm mt-2 animate-pulse">{errors.address}</p>}
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                  <div>
+                    <label className="block text-sm font-medium text-orange-200 mb-2">Country <span className="text-orange-400">*</span></label>
+                    <select name="code" value={formData.code} onChange={handleInputChange} className="mt-1 block w-full rounded-lg bg-gray-700 border-gray-600 text-white focus:ring-orange-400 focus:border-orange-400 p-2 md:p-3 transition-all duration-300">
+                      <option value="India">India</option>
+                    </select>
+                    {errors.code && <p className="text-red-400 text-sm mt-2 animate-pulse">{errors.code}</p>}
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-orange-200 mb-2">State <span className="text-orange-400">*</span></label>
+                    <select name="state" value={formData.state} onChange={handleInputChange} className="mt-1 block w-full rounded-lg bg-gray-700 border-gray-600 text-white focus:ring-orange-400 focus:border-orange-400 p-2 md:p-3 transition-all duration-300">
+                      <option value="">Select state</option>
+                      {Object.keys(statesAndDistricts).map(state => (
+                        <option key={state} value={state}>{state}</option>
+                      ))}
+                    </select>
+                    {errors.state && <p className="text-red-400 text-sm mt-2 animate-pulse">{errors.state}</p>}
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-orange-200 mb-2">District <span className="text-orange-400">*</span></label>
+                    <select name="district" value={formData.district} onChange={handleInputChange} className="mt-1 block w-full rounded-lg bg-gray-700 border-gray-600 text-white focus:ring-orange-400 focus:border-orange-400 p-2 md:p-3 transition-all duration-300">
+                      <option value="">Select district</option>
+                      {formData.state && statesAndDistricts[formData.state]?.map(district => (
+                        <option key={district} value={district}>{district}</option>
+                      ))}
+                    </select>
+                    {errors.district && <p className="text-red-400 text-sm mt-2 animate-pulse">{errors.district}</p>}
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-orange-200 mb-2">Pincode <span className="text-orange-400">*</span></label>
+                    <input type="text" name="pincode" value={formData.pincode} onChange={handleInputChange} placeholder="Enter 6-digit pincode" className="mt-1 block w-full rounded-lg bg-gray-700 border-gray-600 text-white focus:ring-orange-400 focus:border-orange-400 p-2 md:p-3 transition-all duration-300" />
+                    {errors.pincode && <p className="text-red-400 text-sm mt-2 animate-pulse">{errors.pincode}</p>}
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-orange-200 mb-2">Aadhaar Number <span className="text-orange-400">*</span></label>
+                    <input type="text" name="aadharno" value={formData.aadharno} onChange={handleInputChange} placeholder="Enter 12-digit Aadhaar number" className="mt-1 block w-full rounded-lg bg-gray-700 border-gray-600 text-white focus:ring-orange-400 focus:border-orange-400 p-2 md:p-3 transition-all duration-300" />
+                    {errors.aadharno && <p className="text-red-400 text-sm mt-2 animate-pulse">{errors.aadharno}</p>}
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                  <div>
+                    <label className="block text-sm font-medium text-orange-200 mb-2">Aadhaar Card <span className="text-orange-400">*</span></label>
+                    <input type="file" name="aadhaar_card" accept="image/jpeg,image/png,image/gif,application/pdf" onChange={handleFileChange} className="mt-1 block w-full text-gray-300 bg-gray-700 rounded-lg p-2 md:p-3 border border-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-orange-500 file:text-white hover:file:bg-orange-400 transition-all duration-300" />
+                    {errors.aadhaar_card && <p className="text-red-400 text-sm mt-2 animate-pulse">{errors.aadhaar_card}</p>}
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-orange-200 mb-2">Signature <span className="text-orange-400">*</span></label>
+                    <input type="file" name="sign" accept="image/jpeg,image/png,image/gif" onChange={handleFileChange} className="mt-1 block w-full text-gray-300 bg-gray-700 rounded-lg p-2 md:p-3 border border-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-orange-500 file:text-white hover:file:bg-orange-400 transition-all duration-300" />
+                    {errors.sign && <p className="text-red-400 text-sm mt-2 animate-pulse">{errors.sign}</p>}
+                  </div>
+                </div>
+              </motion.div>
+            )}
+
+            {step === 4 && (
+              <motion.div key="step4" variants={formVariants} initial="hidden" animate="visible" exit="exit" className="space-y-6">
+                <div>
+                  <label className="block text-sm font-medium text-orange-200 mb-2">Qualification <span className="text-orange-400">*</span></label>
+                  <select name="quali" value={formData.quali} onChange={handleInputChange} className="mt-1 block w-full rounded-lg bg-gray-700 border-gray-600 text-white focus:ring-orange-400 focus:border-orange-400 p-2 md:p-3 transition-all duration-300">
+                    <option value="">Select qualification</option>
+                    <option value="High School">High School</option>
+                    <option value="Bachelor's">Bachelor's</option>
+                    <option value="Master's">Master's</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  {errors.quali && <p className="text-red-400 text-sm mt-2 animate-pulse">{errors.quali}</p>}
+                </div>
+                {formData.quali === 'Other' && (
+                  <div>
+                    <label className="block text-sm font-medium text-orange-200 mb-2">Specify Qualification</label>
+                    <input type="text" name="specify" value={formData.specify} onChange={handleInputChange} className="mt-1 block w-full rounded-lg bg-gray-700 border-gray-600 text-white focus:ring-orange-400 focus:border-orange-400 p-2 md:p-3 transition-all duration-300" />
+                    {errors.specify && <p className="text-red-400 text-sm mt-2 animate-pulse">{errors.specify}</p>}
+                  </div>
+                )}
+                <div>
+                  <label className="block text-sm font-medium text-orange-200 mb-2">University/College <span className="text-orange-400">*</span></label>
+                  <input type="text" name="ucs" value={formData.ucs} onChange={handleInputChange} className="mt-1 block w-full rounded-lg bg-gray-700 border-gray-600 text-white focus:ring-orange-400 focus:border-orange-400 p-2 md:p-3 transition-all duration-300" />
+                  {errors.ucs && <p className="text-red-400 text-sm mt-2 animate-pulse">{errors.ucs}</p>}
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-orange-200 mb-2">Terms and Conditions <span className="text-orange-400">*</span></label>
+                  <ul className="list-disc list-inside text-gray-300 space-y-3 mt-3 bg-gray-700 p-4 md:p-6 rounded-lg">
+                    <li>The class must be taken in English & Tamil.</li>
+                    <li>Do not take more than 10 days leave.</li>
+                    <li>Attend all student meetings.</li>
+                    <li>Fees are non-refundable.</li>
+                    <li>Pay fees by due date to avoid penalties.</li>
+                    <li>Participate 100% in activities.</li>
+                  </ul>
+                  <div className="mt-4 flex items-center">
+                    <input type="checkbox" name="acceptTerms" checked={formData.acceptTerms} onChange={(e) => setFormData(prev => ({ ...prev, acceptTerms: e.target.checked }))} className="h-4 w-4 md:h-5 md:w-5 text-orange-400 focus:ring-orange-400 border-gray-600 rounded" />
+                    <label className="ml-2 md:ml-3 text-sm text-gray-300">I accept the terms and conditions</label>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+
+            {step === 5 && (
+              <motion.div key="step5" variants={formVariants} initial="hidden" animate="visible" exit="exit" className="text-center space-y-6">
+                <h2 className="text-3xl font-bold text-orange-400 mb-4">Review and Submit</h2>
+                <p className="text-gray-300 mb-6 text-lg">Please review your details before submitting your application.</p>
+                <motion.button 
+                  type="submit" 
+                  className="py-2 md:py-3 px-6 md:px-8 bg-orange-500 text-white rounded-lg hover:bg-orange-400 transition-colors shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                  whileHover={{ scale: isSubmitting ? 1 : 1.05 }}
+                  whileTap={{ scale: isSubmitting ? 1 : 0.95 }}
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? (
+                    <div className="flex items-center justify-center">
+                      <svg className="animate-spin h-5 w-5 mr-3 text-white" viewBox="0 0 24 24">
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                      </svg>
+                      Submitting...
+                    </div>
+                  ) : (
+                    'Submit Application'
+                  )}
+                </motion.button>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Navigation Buttons */}
+          <div className="flex justify-between mt-6">
+            <motion.button 
+              type="button" 
+              onClick={prevStep} 
+              disabled={step === 1 || isSubmitting} 
+              className="py-2 md:py-3 px-6 bg-gray-600 text-white rounded-lg hover:bg-gray-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              whileHover={{ scale: step === 1 || isSubmitting ? 1 : 1.05 }}
+              whileTap={{ scale: step === 1 || isSubmitting ? 1 : 0.95 }}
+            >
+              Back
+            </motion.button>
+            {step < 5 && (
+              <motion.button 
+                type="button" 
+                onClick={nextStep} 
+                disabled={isSubmitting}
+                className="py-2 md:py-3 px-6 bg-orange-500 text-white rounded-lg hover:bg-orange-400 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-lg"
+                whileHover={{ scale: isSubmitting ? 1 : 1.05 }}
+                whileTap={{ scale: isSubmitting ? 1 : 0.95 }}
+              >
+                Next
+              </motion.button>
+            )}
+          </div>
+        </form>
+      </motion.div>
     </div>
   );
 };
 
-export default Registration;
+export default MultiStepForm;
