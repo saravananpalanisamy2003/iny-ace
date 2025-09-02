@@ -95,76 +95,87 @@ const VideoPlayIcon = ({ youtubeUrl = 'https://www.youtube.com/embed/wntFLhj5iyc
 
   return (
     <div className="absolute inset-0 flex items-center justify-center">
-      {isVideoOpen ? (
-        <div className="relative w-full h-full bg-black rounded-3xl shadow-2xl">
-          <iframe
-            className="w-full h-full rounded-3xl"
-            src={`${youtubeUrl}?autoplay=1`}
-            title="YouTube video player"
-            frameBorder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          ></iframe>
-          <button
-            onClick={handleCloseClick}
-            className="absolute top-2 right-2 p-2 bg-orange-500 rounded-full hover:bg-orange-600 transition-all duration-300"
-            aria-label="Close video"
+      <AnimatePresence>
+        {isVideoOpen ? (
+          <motion.div
+            key="video"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            transition={{ duration: 0.3 }}
+            className="relative w-full h-full bg-black rounded-3xl shadow-2xl"
           >
-            <X className="w-6 h-6 text-white" />
-          </button>
-        </div>
-      ) : (
-        <motion.div
-          className="relative"
-          initial={{ scale: 0.8, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.5 }}
-        >
+            <iframe
+              className="w-full h-full rounded-3xl"
+              src={`${youtubeUrl}?autoplay=1`}
+              title="YouTube video player"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            ></iframe>
+            <button
+              onClick={handleCloseClick}
+              className="absolute top-2 right-2 p-2 bg-orange-500 rounded-full hover:bg-orange-600 transition-all duration-300"
+              aria-label="Close video"
+            >
+              <X className="w-6 h-6 text-white" />
+            </button>
+          </motion.div>
+        ) : (
           <motion.div
-            className="absolute inset-0 bg-orange-500 rounded-full"
-            animate={{
-              scale: [1, 1.2, 1],
-              opacity: [0.7, 0, 0.7],
-            }}
-            transition={{
-              duration: 2,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-          />
-          <motion.div
-            className="absolute inset-0 bg-orange-400 rounded-full"
-            animate={{
-              scale: [1, 1.5, 1],
-              opacity: [0.5, 0, 0.5],
-            }}
-            transition={{
-              duration: 2,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: 0.5
-            }}
-          />
-          <div
-            onClick={handlePlayClick}
-            className="relative w-20 h-20 bg-gradient-to-r from-orange-500 to-red-600 rounded-full flex items-center justify-center shadow-2xl cursor-pointer hover:from-orange-600 hover:to-red-700 transition-all duration-300 z-10"
-            aria-label="Play video"
+            key="play-button"
+            initial={{ scale: 0.8, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.8, opacity: 0 }}
+            transition={{ duration: 0.5 }}
+            className="relative"
           >
             <motion.div
+              className="absolute inset-0 bg-orange-500 rounded-full"
               animate={{
-                scale: [1, 1.1, 1],
+                scale: [1, 1.2, 1],
+                opacity: [0.7, 0, 0.7],
               }}
               transition={{
-                duration: 1.5,
+                duration: 2,
                 repeat: Infinity,
                 ease: "easeInOut"
               }}
+            />
+            <motion.div
+              className="absolute inset-0 bg-orange-400 rounded-full"
+              animate={{
+                scale: [1, 1.5, 1],
+                opacity: [0.5, 0, 0.5],
+              }}
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: 0.5
+              }}
+            />
+            <div
+              onClick={handlePlayClick}
+              className="relative w-20 h-20 bg-gradient-to-r from-orange-500 to-red-600 rounded-full flex items-center justify-center shadow-2xl cursor-pointer hover:from-orange-600 hover:to-red-700 transition-all duration-300 z-10"
+              aria-label="Play video"
             >
-              <Play className="w-10 h-10 text-white fill-current ml-1" />
-            </motion.div>
-          </div>
-        </motion.div>
-      )}
+              <motion.div
+                animate={{
+                  scale: [1, 1.1, 1],
+                }}
+                transition={{
+                  duration: 1.5,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              >
+                <Play className="w-10 h-10 text-white fill-current ml-1" />
+              </motion.div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
@@ -327,12 +338,19 @@ function DiplomaDigitalMarketing() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center py-10">
             <div className="relative animate-in order-2 lg:order-2">
               <div className="absolute -inset-2 bg-gradient-to-r from-orange-600 to-red-600 rounded-3xl blur-xl opacity-20"></div>
-              <div className="relative w-full md:h-[400px] rounded-3xl shadow-2xl overflow-hidden">
-                <img
-                  src={IMG2}
-                  alt="Team collaborating"
-                  className={`w-full h-full object-contain ${isVideoOpen ? 'hidden' : 'block'}`}
-                />
+              <div className="relative w-full aspect-[16/9] md:h-[400px] rounded-3xl shadow-2xl overflow-hidden">
+                <AnimatePresence>
+                  <motion.img
+                    key="thumbnail"
+                    src={IMG2}
+                    alt="Team collaborating"
+                    className="w-full h-full object-contain absolute inset-0"
+                    initial={{ opacity: 1 }}
+                    animate={{ opacity: isVideoOpen ? 0 : 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.3 }}
+                  />
+                </AnimatePresence>
                 <VideoPlayIcon
                   youtubeUrl="https://www.youtube.com/embed/wntFLhj5iyc?si=0Tz3URH7KQ8o5RP7"
                   isVideoOpen={isVideoOpen}

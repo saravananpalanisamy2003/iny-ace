@@ -174,7 +174,7 @@ const MultiStepForm: React.FC = () => {
         else formDataToSend.append(key, value.toString());
       });
       try {
-        const response = await fetch('/new/api/sample_application_db.php', { method: 'POST', body: formDataToSend });
+        const response = await fetch('/api/sample_application_db.php', { method: 'POST', body: formDataToSend });
         const result = await response.json();
         toast.success(result.message, { position: 'top-center' });
         setTimeout(() => navigate('/'), 1000);

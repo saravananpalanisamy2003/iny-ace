@@ -6,6 +6,8 @@ import { ArrowRight, CalendarDays, Users, Star, BrainCircuit, Code, Twitter, Lin
 import community1 from '../../assets/community1.jpeg';
 import community2 from '../../assets/community2.jpeg';
 import community3 from '../../assets/community3.jpeg';
+import community13 from '../../assets/community4.jpeg';
+import community12 from '../../assets/community5.jpg';
 import community4 from '../../assets/IMG1.jpg';
 import community5 from '../../assets/IMG10.jpeg';
 import community6 from '../../assets/IMG11.jpeg';
@@ -25,6 +27,8 @@ const galleryImages = [
     { id: 6, src: community7, alt: 'Creative brainstorming session' },
     { id: 7, src: community8, alt: 'Content creation setup' },
     { id: 8, src: community9, alt: 'Social media meetup' },
+    {id:9, src:community12, alt:''},
+    {id:10, src:community13, alt:''}
 ];
 
 const successStories = [
@@ -185,50 +189,50 @@ const Hero = () => {
     );
 };
 
-const UpcomingEvents = () => {
-    const sectionRef = useRef(null);
-    useBlurInAnimation(sectionRef);
+// const UpcomingEvents = () => {
+//     const sectionRef = useRef(null);
+//     useBlurInAnimation(sectionRef);
 
-    useEffect(() => {
-        if (!window.gsap) return;
-        const q = window.gsap.utils.selector(sectionRef);
-        const path = q(".timeline-path-fill")[0];
-        window.gsap.from(path, {
-            scaleY: 0, transformOrigin: 'top center', duration: 2, ease: 'power2.inOut',
-            scrollTrigger: { trigger: sectionRef.current, start: 'top 50%', end: 'bottom 80%', scrub: 1 }
-        });
-    }, []);
+//     useEffect(() => {
+//         if (!window.gsap) return;
+//         const q = window.gsap.utils.selector(sectionRef);
+//         const path = q(".timeline-path-fill")[0];
+//         window.gsap.from(path, {
+//             scaleY: 0, transformOrigin: 'top center', duration: 2, ease: 'power2.inOut',
+//             scrollTrigger: { trigger: sectionRef.current, start: 'top 50%', end: 'bottom 80%', scrub: 1 }
+//         });
+//     }, []);
 
-    return (
-        <section id="events" ref={sectionRef} className="py-24">
-            <div className="container mx-auto px-6 text-center">
-                <h2 className="text-4xl font-bold text-white mb-4">Community Knowledge Hub</h2>
-                <p className="text-orange-200/70 text-lg mb-16">Exclusive events to sharpen your marketing toolkit.</p>
-                <div className="relative max-w-3xl mx-auto">
-                    <div className="absolute left-1/2 -translate-x-1/2 top-2 h-full w-1 bg-orange-500/10 rounded-full timeline-path">
-                        <div className="w-full h-full bg-orange-500 rounded-full timeline-path-fill"></div>
-                    </div>
-                    <div className="space-y-12">
-                        {upcomingEvents.map((event, index) => (
-                            <div key={index} className="relative flex items-center timeline-event">
-                                <div className="absolute left-1/2 -translate-x-1/2 z-10">
-                                    <div className="w-10 h-10 bg-[#100a06] border-2 border-orange-500 rounded-full flex items-center justify-center">
-                                        <event.icon className="w-5 h-5 text-orange-400" />
-                                    </div>
-                                </div>
-                                <div className={`w-[calc(50%-2.5rem)] p-6 rounded-xl border border-orange-500/20 shadow-lg backdrop-blur-md bg-orange-950/20 hover:border-orange-500/50 hover:bg-orange-950/40 transition-all duration-300 text-left ${index % 2 === 0 ? 'mr-auto' : 'ml-auto'}`}>
-                                    <p className="text-orange-400 font-bold text-sm mb-1">{event.date}</p>
-                                    <h3 className="font-bold text-xl text-white mb-2">{event.title}</h3>
-                                    <p className="text-orange-200/60 text-sm">{event.description}</p>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
-};
+    // return (
+        // <section id="events" ref={sectionRef} className="py-24">
+        //     <div className="container mx-auto px-6 text-center">
+        //         <h2 className="text-4xl font-bold text-white mb-4">Community Knowledge Hub</h2>
+        //         <p className="text-orange-200/70 text-lg mb-16">Exclusive events to sharpen your marketing toolkit.</p>
+        //         <div className="relative max-w-3xl mx-auto">
+        //             <div className="absolute left-1/2 -translate-x-1/2 top-2 h-full w-1 bg-orange-500/10 rounded-full timeline-path">
+        //                 <div className="w-full h-full bg-orange-500 rounded-full timeline-path-fill"></div>
+        //             </div>
+        //             <div className="space-y-12">
+        //                 {upcomingEvents.map((event, index) => (
+        //                     <div key={index} className="relative flex items-center timeline-event">
+        //                         <div className="absolute left-1/2 -translate-x-1/2 z-10">
+        //                             <div className="w-10 h-10 bg-[#100a06] border-2 border-orange-500 rounded-full flex items-center justify-center">
+        //                                 <event.icon className="w-5 h-5 text-orange-400" />
+        //                             </div>
+        //                         </div>
+        //                         <div className={`w-[calc(50%-2.5rem)] p-6 rounded-xl border border-orange-500/20 shadow-lg backdrop-blur-md bg-orange-950/20 hover:border-orange-500/50 hover:bg-orange-950/40 transition-all duration-300 text-left ${index % 2 === 0 ? 'mr-auto' : 'ml-auto'}`}>
+        //                             <p className="text-orange-400 font-bold text-sm mb-1">{event.date}</p>
+        //                             <h3 className="font-bold text-xl text-white mb-2">{event.title}</h3>
+        //                             <p className="text-orange-200/60 text-sm">{event.description}</p>
+        //                         </div>
+        //                     </div>
+        //                 ))}
+        //             </div>
+        //         </div>
+        //     </div>
+        // </section>
+//     );
+// };
 
 const Gallery = () => {
     const sectionRef = useRef(null);
@@ -368,7 +372,7 @@ export default function App() {
             <Header />
             <main>
                 <Hero />
-                <UpcomingEvents />
+                {/* <UpcomingEvents /> */}
                 <Gallery />
                 {/* <SuccessStories /> */}
                 <JoinCommunity />

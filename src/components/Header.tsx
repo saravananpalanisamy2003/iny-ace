@@ -22,8 +22,8 @@ const Header = () => {
   // This approach makes it easy to add, remove, or reorder menu items.
 
   const courseMenuItems = [
-    { name: 'Masters in Digital Marketing', href: '/masters-digital-marketing' },
-    { name: 'Social Media Marketing', href: '/diploma-digital-marketing' },
+    { name: 'Masters in Digital Marketing', href: '/digital-marketing-course-in-trichy' },
+    { name: 'Social Media Marketing', href: '/social-media-marketing-course-in-trichy' },
     { name: 'Workshop', href: '/workshop' },
     { name: 'Internship', href: '/internship' },
     { name: 'Agentic AI', href: '/agentic-ai', featured: true, description: 'AI-Powered Marketing Revolution' }

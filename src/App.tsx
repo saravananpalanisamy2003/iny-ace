@@ -48,16 +48,17 @@ function HomePage() {
 function App() {
   return (
     <PopupProvider>
-      <Router basename='/new'>
+      <Router basename='/'>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/blog" element={<Blog />} />
+          
           <Route path="/student-application" element={<StudentForm />} />
           <Route path="/community" element={<Testimonials />} />
-          <Route path="/masters-digital-marketing" element={<MastersDigitalMarketing />} />
-          <Route path="/diploma-digital-marketing" element={<DiplomaDigitalMarketing />} />
+          <Route path="/digital-marketing-course-in-trichy" element={<MastersDigitalMarketing />} />
+          <Route path="/social-media-marketing-course-in-trichy" element={<DiplomaDigitalMarketing />} />
           <Route path="/workshop" element={<Workshop />} />
           <Route path="/internship" element={<Internship />} />
           <Route path="/agentic-ai" element={<AgenticAI />} />

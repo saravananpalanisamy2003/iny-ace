@@ -45,7 +45,7 @@ const ContactPage = () => {
     setResponseMessage('');
 
     try {
-      const response = await fetch('/new/api/contact_submission.php', {
+      const response = await fetch('/api/contact_submission.php', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

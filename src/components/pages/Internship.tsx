@@ -186,7 +186,7 @@ export default function Internship() {
                 </section>
 
                 {/* --- SUCCESS STORY --- */}
-                <section className="py-14 animated-section">
+                {/* <section className="py-14 animated-section">
                     <div className="max-w-4xl mx-auto px-6 text-center">
                         <img src={pageContent.successStory.image} alt={pageContent.successStory.name} className="w-24 h-24 rounded-full mx-auto mb-6 border-4 border-orange-500/50 animate-item"/>
                         <div className="relative animate-item">
@@ -199,7 +199,7 @@ export default function Internship() {
                             <p className="text-orange-400">{pageContent.successStory.role}</p>
                         </div>
                     </div>
-                </section>
+                </section> */}
                 
                 {/* --- REGISTRATION CTA --- */}
                 <section className="py-14 animated-section">

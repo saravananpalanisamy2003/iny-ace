@@ -97,7 +97,7 @@ export const PopupForm: React.FC<PopupFormProps> = ({ isOpen, onClose }) => {
 
     try {
       // NOTE: This fetch URL is a placeholder. Replace it with your actual API endpoint.
-      const response = await fetch('/new/api/demo_submission.php', {
+      const response = await fetch('/api/demo_submission.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),

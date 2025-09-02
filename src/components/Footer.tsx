@@ -64,7 +64,7 @@ const Footer = () => {
             <ul className="space-y-3">
               <li>
                 <button
-                  onClick={() => scrollToSection('masters-digital-marketing', '/masters-digital-marketing')}
+                  onClick={() => scrollToSection('digital-marketing-course-in-trichy', '/digital-marketing-course-in-trichy')}
                   className="text-gray-300 hover:text-orange-400 transition-colors"
                 >
                   Master's in Digital Marketing
@@ -72,7 +72,7 @@ const Footer = () => {
               </li>
               <li>
                 <button
-                  onClick={() => scrollToSection('diploma-digital-marketing', '/diploma-digital-marketing')}
+                  onClick={() => scrollToSection('social-media-marketing-course-in-trichy', '/social-media-marketing-course-in-trichy')}
                   className="text-gray-300 hover:text-orange-400 transition-colors"
                 >
                   Diploma in Social Media Marketing
@@ -96,7 +96,7 @@ const Footer = () => {
               </li>
               <li>
                 <button
-                  onClick={() => scrollToSection('community', '/testimonials')}
+                  onClick={() => scrollToSection('community', '/community')}
                   className="text-gray-300 hover:text-orange-400 transition-colors"
                 >
                   Community

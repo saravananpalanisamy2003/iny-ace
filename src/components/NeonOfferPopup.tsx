@@ -31,7 +31,7 @@ const SunriseOfferPopup: React.FC<SunriseOfferPopupProps> = ({ onClose }) => {
    const handleSubmit = async (e) => {
   e.preventDefault();
   try {
-    const response = await fetch('/new/api/sunrise_submission.php', {
+    const response = await fetch('/api/sunrise_submission.php', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
