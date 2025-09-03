@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { usePopup, PopupForm } from '../pages/PopupSolution';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import heroImage from '../../assets/bg2.png'; // replace with your chosen image
+import heroImage from '../../assets/img9.jpeg'; // replace with your chosen image
 
 gsap.registerPlugin(ScrollTrigger);
 

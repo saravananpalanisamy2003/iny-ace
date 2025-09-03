@@ -153,6 +153,7 @@ export const PopupForm: React.FC<PopupFormProps> = ({ isOpen, onClose }) => {
               <option value="course">Course Information</option>
               <option value="admission">Admission/Enrollment</option>
               <option value="support">Support</option>
+              <option value="community">Join Our Community</option>
               <option value="partnership">Partnership Request</option>
               <option value="internship">Internship</option>
               <option value="workshop">Workshop</option>

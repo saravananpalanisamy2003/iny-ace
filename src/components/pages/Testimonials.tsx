@@ -9,26 +9,34 @@ import community3 from '../../assets/community3.jpeg';
 import community13 from '../../assets/community4.jpeg';
 import community12 from '../../assets/community5.jpg';
 import community4 from '../../assets/IMG1.jpg';
-import community5 from '../../assets/IMG10.jpeg';
-import community6 from '../../assets/IMG11.jpeg';
-import community7 from '../../assets/IMG12.jpeg';
-import community8 from '../../assets/IMG13.jpeg';
+import community5 from '../../assets/IMG10_.jpeg';
+import community6 from '../../assets/IMG11_.jpeg';
+import community7 from '../../assets/IMG12_.jpeg';
+import community8 from '../../assets/IMG13_.jpeg';
 import community9 from '../../assets/IMG14.jpeg';
 import community10 from '../../assets/IMG15.jpeg';
 import community11 from '../../assets/IMG16.jpeg';
+import community14 from '../../assets/IMG14_.jpeg';
+import community15 from '../../assets/IMG15_.jpeg';
+import community16 from '../../assets/IMG16_.jpeg';
+import community17 from '../../assets/IMG17_.jpeg';
 
 // --- MOCK DATA (Unchanged) --- //
 const galleryImages = [
-    { id: 1, src: community10, alt: 'Team collaborating on a project' },
-    { id: 2, src: community11, alt: 'Digital marketing workshop' },
-    { id: 3, src: community4, alt: 'Presenter at a marketing seminar' },
-    { id: 4, src: community5, alt: 'Networking event for professionals' },
-    { id: 5, src: community6, alt: 'Celebrating a successful campaign launch' },
-    { id: 6, src: community7, alt: 'Creative brainstorming session' },
-    { id: 7, src: community8, alt: 'Content creation setup' },
-    { id: 8, src: community9, alt: 'Social media meetup' },
-    {id:9, src:community12, alt:''},
-    {id:10, src:community13, alt:''}
+    { id: 1, src: community10, alt: '' },
+    { id: 2, src: community11, alt: '' },
+    { id: 3, src: community4, alt: '' },
+    { id: 4, src: community5, alt: '' },
+    { id: 5, src: community6, alt: '' },
+    { id: 6, src: community7, alt: '' },
+    { id: 7, src: community8, alt: '' },
+    { id: 8, src: community9, alt: '' },
+    { id: 9, src: community12, alt: '' },
+    { id: 10, src: community13, alt: '' },
+    { id: 11, src: community14, alt: '' },
+    { id: 12, src: community15, alt: '' },
+    { id: 13, src: community16, alt: '' },
+    { id: 14, src: community17, alt: '' }
 ];
 
 const successStories = [
@@ -45,7 +53,7 @@ const successStories = [
     {
         name: 'Quantum Solutions',
         story: 'The access to bleeding-edge AI marketing tools and workshops gave us a significant competitive advantage.',
-        image: 'https://images.unsplash.com/photo-1521737451536-00a86f871b56?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb&w=200',
+        image: 'https://images.unsplash.com/photo-1521737451536-00a0a6f871b56?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb&w=200',
     },
     {
         name: 'Eco Threads',
@@ -108,7 +116,7 @@ const AnimatedBackground = () => (
 // --- PAGE SECTION COMPONENTS --- //
 
 const Hero = () => {
-       const { isPopupOpen, openPopup, closePopup } = usePopup(); // Get openPopup here
+    const { isPopupOpen, openPopup, closePopup } = usePopup();
     const heroRef = useRef(null);
     const imagesRef = useRef(null);
 
@@ -145,22 +153,18 @@ const Hero = () => {
     }, []);
 
     return (
-        // CHANGE 2: Removed pt-24 from the section tag
         <section ref={heroRef} className="relative flex items-center min-h-screen px-4 mt-[-120px] pt-[40px] overflow-hidden">
-            {/* CHANGE 1: Added dotted background div */}
             <div className="absolute inset-0 z-0 opacity-80 [background-image:radial-gradient(circle_at_1px_1px,_rgba(255,255,255,0.2)_1px,_transparent_0)] [background-size:20px_20px]"></div>
-
-            {/* CHANGE 3: Added pt-20 to the container to create space for the fixed header */}
             <div className="container mx-auto grid md:grid-cols-2 max-w-7xl gap-8 items-center pt-20">
                 <div className="relative z-10 text-center md:text-left">
                     <h1 className="animate-in text-5xl md:text-6xl font-bold text-white mb-6">
-                        The Convergence of<br />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-300 to-red-400 animate-shimmer bg-[length:200%_100%]">
-                            Marketing Minds
+                        Join Our Community of
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-300 to-red-400 animate-shimmer bg-[length:200%_100%] pl-1">
+                            Marketing Experts
                         </span>
                     </h1>
                     <p className="animate-in text-lg md:text-xl text-orange-100/80 max-w-xl mx-auto md:mx-0 mb-8">
-                        This is the nexus for the world's brightest marketers. Share growth strategies, master new tech, and collaborate on the campaigns that will define tomorrow.
+                        Connect with top marketers worldwide at Inymart Academy's community hub in Trichy. Exchange growth ideas, learn cutting-edge tech, and team up on game-changing digital marketing campaigns.
                     </p>
                     <div className="animate-in">
                         <button className="group relative inline-flex items-center justify-center px-8 py-3 font-semibold text-white bg-orange-600 rounded-full overflow-hidden transition-all duration-300 ease-in-out hover:shadow-[0_0_20px_rgba(255,112,67,0.8)] hover:scale-105">
@@ -170,7 +174,6 @@ const Hero = () => {
                                 <ArrowRight className="h-5 w-5 ml-2 transition-transform duration-300 group-hover:translate-x-1" />
                             </span>
                         </button>
-                        
                     </div>
                 </div>
                 <div ref={imagesRef} className="relative h-[50vh] md:h-[60vh] z-0">
@@ -189,51 +192,6 @@ const Hero = () => {
     );
 };
 
-// const UpcomingEvents = () => {
-//     const sectionRef = useRef(null);
-//     useBlurInAnimation(sectionRef);
-
-//     useEffect(() => {
-//         if (!window.gsap) return;
-//         const q = window.gsap.utils.selector(sectionRef);
-//         const path = q(".timeline-path-fill")[0];
-//         window.gsap.from(path, {
-//             scaleY: 0, transformOrigin: 'top center', duration: 2, ease: 'power2.inOut',
-//             scrollTrigger: { trigger: sectionRef.current, start: 'top 50%', end: 'bottom 80%', scrub: 1 }
-//         });
-//     }, []);
-
-    // return (
-        // <section id="events" ref={sectionRef} className="py-24">
-        //     <div className="container mx-auto px-6 text-center">
-        //         <h2 className="text-4xl font-bold text-white mb-4">Community Knowledge Hub</h2>
-        //         <p className="text-orange-200/70 text-lg mb-16">Exclusive events to sharpen your marketing toolkit.</p>
-        //         <div className="relative max-w-3xl mx-auto">
-        //             <div className="absolute left-1/2 -translate-x-1/2 top-2 h-full w-1 bg-orange-500/10 rounded-full timeline-path">
-        //                 <div className="w-full h-full bg-orange-500 rounded-full timeline-path-fill"></div>
-        //             </div>
-        //             <div className="space-y-12">
-        //                 {upcomingEvents.map((event, index) => (
-        //                     <div key={index} className="relative flex items-center timeline-event">
-        //                         <div className="absolute left-1/2 -translate-x-1/2 z-10">
-        //                             <div className="w-10 h-10 bg-[#100a06] border-2 border-orange-500 rounded-full flex items-center justify-center">
-        //                                 <event.icon className="w-5 h-5 text-orange-400" />
-        //                             </div>
-        //                         </div>
-        //                         <div className={`w-[calc(50%-2.5rem)] p-6 rounded-xl border border-orange-500/20 shadow-lg backdrop-blur-md bg-orange-950/20 hover:border-orange-500/50 hover:bg-orange-950/40 transition-all duration-300 text-left ${index % 2 === 0 ? 'mr-auto' : 'ml-auto'}`}>
-        //                             <p className="text-orange-400 font-bold text-sm mb-1">{event.date}</p>
-        //                             <h3 className="font-bold text-xl text-white mb-2">{event.title}</h3>
-        //                             <p className="text-orange-200/60 text-sm">{event.description}</p>
-        //                         </div>
-        //                     </div>
-        //                 ))}
-        //             </div>
-        //         </div>
-        //     </div>
-        // </section>
-//     );
-// };
-
 const Gallery = () => {
     const sectionRef = useRef(null);
     const gridRef = useRef(null);
@@ -243,10 +201,14 @@ const Gallery = () => {
         if (!window.gsap) return;
         const cols = window.gsap.utils.toArray(".gallery-col");
         cols.forEach((col, i) => {
-            const y = i % 2 === 0 ? -100 : 100;
+            const y = i % 2 === 0 ? -50 : 50; // Reduced offset for smoother alignment
             window.gsap.to(col, {
-                y, scrollTrigger: {
-                    trigger: gridRef.current, start: 'top bottom', end: 'bottom top', scrub: 1.5,
+                y: 0, // Reset to 0 after initial animation
+                scrollTrigger: {
+                    trigger: gridRef.current,
+                    start: 'top 80%', // Adjusted to start later for better control
+                    end: 'bottom 20%',
+                    scrub: 0.8, // Reduced scrub for smoother motion
                 }
             });
         });
@@ -259,13 +221,13 @@ const Gallery = () => {
         <section id="gallery" ref={sectionRef} className="py-24 overflow-hidden">
             <div className="container mx-auto px-6 text-center">
                 <h2 className="text-4xl font-bold text-white mb-4">Gallery</h2>
-                <p className="text-orange-200/70 text-lg mb-20 ">Snapshots from our vibrant community of marketers and builders.</p>
+                <p className="text-orange-200/70 text-lg mb-20">Snapshots from our vibrant community of marketers and builders.</p>
                 <div ref={gridRef} className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
                     {columns.map((col, i) => (
-                        <div key={i} className="grid gap-4 md:gap-6 gallery-col">
+                        <div key={i} className="grid gap-4 md:gap-6 gallery-col" style={{ minHeight: '400px' }}>
                             {col.map(image => (
                                 <div key={image.id} className="overflow-hidden rounded-xl group relative border border-orange-500/10">
-                                    <img src={image.src} alt={image.alt} className="w-full h-auto object-cover transform transition-transform duration-700 ease-in-out group-hover:scale-110" />
+                                    <img src={image.src} alt={image.alt} className="w-full h-64 object-cover transform transition-transform duration-700 ease-in-out group-hover:scale-110" />
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-4">
                                         <p className="text-white text-sm translate-y-4 group-hover:translate-y-0 transition-transform duration-500 ease-in-out">{image.alt}</p>
                                     </div>
@@ -308,11 +270,11 @@ const SuccessStories = () => {
 
 const JoinCommunity = () => {
     const sectionRef = useRef(null);
-       const { isPopupOpen, openPopup, closePopup } = usePopup(); // Get openPopup here
+    const { isPopupOpen, openPopup, closePopup } = usePopup();
     useBlurInAnimation(sectionRef);
 
     return (
-        <section className="py-24">
+        <section className="py-12">
             <div ref={sectionRef} className="container max-w-3xl mx-auto px-6">
                 <div className="bg-gradient-to-br from-orange-950/30 to-orange-950/10 border border-orange-500/20 rounded-2xl p-8 md:p-12 text-center backdrop-blur-lg shadow-2xl shadow-orange-950/50">
                     <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Become a Community Insider</h2>
@@ -320,16 +282,9 @@ const JoinCommunity = () => {
                         Get the weekly digest of top strategies, event invites, and exclusive resources delivered to your inbox.
                     </p>
                     <div className="flex flex-col sm:flex-row justify-center items-center gap-4 max-w-lg mx-auto">
-                        {/* <input
-                            type="email"
-                            placeholder="Enter your marketing email"
-                            className="w-full px-5 py-3 rounded-full border-2 border-transparent bg-black/30 text-white placeholder-orange-200/40 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition"
-                        /> */}
                         <button className="group w-[230px] flex items-center justify-center px-4 py-3 font-semibold text-white bg-orange-600 rounded-full hover:shadow-[0_0_20px_rgba(255,112,67,0.8)] hover:scale-105 transform transition-all duration-300" onClick={openPopup}>
                             Get Access
-                            {/* <ArrowRight className="h-5 w-5 ml-2 transition-transform group-hover:translate-x-1" /> */}
                         </button>
-                         
                     </div>
                 </div>
             </div>
@@ -340,7 +295,7 @@ const JoinCommunity = () => {
 // --- MAIN APP COMPONENT --- //
 export default function App() {
     const [scriptsLoaded, setScriptsLoaded] = useState(false);
-   const { isPopupOpen, openPopup, closePopup } = usePopup(); // Get openPopup here
+    const { isPopupOpen, openPopup, closePopup } = usePopup();
     useEffect(() => {
         const loadScript = (src, id) => new Promise((resolve, reject) => {
             if (document.getElementById(id)) return resolve();
@@ -361,23 +316,16 @@ export default function App() {
         }).catch(error => console.error("Failed to load GSAP scripts:", error));
     }, []);
 
-    // if (!scriptsLoaded) {
-    //     return <div className="flex items-center justify-center h-screen bg-[#100a06] text-orange-400 font-sans">Loading Marketing Community...</div>;
-    // }
-
     return (
-        // CHANGE 4: Added overflow-x-hidden to prevent horizontal scrollbars
         <div className="bg-[#100a06] text-orange-100/90 font-sans antialiased overflow-x-hidden">
             <AnimatedBackground />
             <Header />
             <main>
                 <Hero />
-                {/* <UpcomingEvents /> */}
                 <Gallery />
-                {/* <SuccessStories /> */}
                 <JoinCommunity />
             </main>
-             <PopupForm isOpen={isPopupOpen} onClose={closePopup} />
+            <PopupForm isOpen={isPopupOpen} onClose={closePopup} />
             <Footer />
         </div>
     );

@@ -171,7 +171,7 @@ const HeroSection = () => {
                             <span className="bg-gradient-to-r from-orange-400 to-yellow-400 bg-clip-text text-transparent"> Digital Learnings</span>
                         </motion.h1>
                         <motion.p variants={itemVariants} className="max-w-3xl text-lg text-gray-300">
-                            Inymart Academy, the top digital marketing training institute in Trichy, transforms careers in just 12 weeks with our industry-leading digital marketing course in Trichy.
+                            Inymart Academy, the top digital marketing training institute in Trichy, transforms careers in just 12 weeks with our industry-leading digital marketing course.
                         </motion.p>
                         <VideoPlayIcon />
                     </motion.div>

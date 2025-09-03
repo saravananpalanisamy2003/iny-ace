@@ -20,70 +20,70 @@ const testimonials = [
     id: 1,
     name: "Asmath",
     role: "SEO Executive",
-    avatar: asmath, // Using existing image
+    avatar: asmath,
     text: "When I joined Inymart Academy, I didn’t even know what SEO was. The trainers guided me step-by-step, gave me real projects to work on, and within 4 months, I landed my first job as an SEO Specialist. Now, I handle clients from India and abroad with confidence.",
   },
   {
     id: 2,
     name: "Aravind",
     role: "Social Media Analyst",
-    avatar: aravind, // Matching existing image
+    avatar: aravind,
     text: "I was working in retail, but I always wanted to do something creative. Inymart’s Digital Marketing Course opened my eyes to social media marketing. Today, I’m managing Instagram and Facebook campaigns for a leading fashion brand, and I'm loving every bit of it.",
   },
   {
     id: 3,
     name: "Dinesh Kumar",
     role: "Social Media Analyst",
-    avatar: dinesh, // Using existing image
+    avatar: dinesh,
     text: "I had an interest in numbers but didn’t know how to use it in a career. Inymart taught me how to run Meta Ads effectively. Now, I work in a Bangalore startup, managing lakhs worth of ad budgets every month.",
   },
   {
     id: 4,
     name: "Aaron",
     role: "Content Marketing Executive",
-    avatar: aron, // Using existing image
+    avatar: aron,
     text: "I always loved writing but didn’t know how to turn it into a career. Inymart helped me understand content marketing and storytelling. Today, I’m a Content Marketing Executive at a media company, creating campaigns that people remember.",
   },
   {
     id: 5,
     name: "Aiwen",
     role: "SEO Specialist",
-    avatar: aiwen, // Using existing image
+    avatar: aiwen,
     text: "My dream was to work in e-commerce. The trainers at Inymart gave me hands-on training in product listing optimization, ad campaigns, and analytics. I’m now working with an online fashion store and helping them boost sales every month.",
   },
   {
     id: 6,
     name: "Sakthi",
     role: "Digital Marketing Analyst",
-    avatar: sakthi, // Using existing image
+    avatar: sakthi,
     text: "I wanted to start my career in digital marketing but wasn’t sure where to begin. Inymart’s training gave me complete practical knowledge in SEO, social media, and paid ads. Now, I’m working as a Digital Marketing Executive, managing campaigns and helping my company grow its online presence every day.",
   },
   {
     id: 7,
     name: "Asmiya",
     role: "SEO Specialist",
-    avatar: asmiya, // Using existing image
+    avatar: asmiya,
     text: "My dream was to build a career in digital marketing. The trainers at Inymart gave me hands-on training in keyword research, on-page SEO, technical optimization, and analytics. I’m now working as an SEO Specialist for a company, helping them improve their search rankings and drive more organic traffic every month.",
   },
   {
     id: 8,
     name: "Mercy",
     role: "Digital Marketing Executive",
-    avatar: mercy, // Matching existing image
+    avatar: mercy,
     text: "My dream was to build a career in digital marketing. The trainers at Inymart gave me hands-on training in SEO, social media management, paid ads, and analytics. I’m now working as a Digital Marketing Executive, running campaigns across multiple platforms and helping my company grow its online presence every month.",
   },
   {
     id: 9,
     name: "Afzal",
     role: "Digital Marketing Analyst",
-    avatar: afzal, // Using existing image
+    avatar: afzal,
     text: "I was a B.Com graduate with no tech background. Inymart gave me practical training in SEO, PPC, and analytics. Today, I’m a Digital Marketing Analyst at an MNC in Coimbatore, and I feel proud of my growth.",
   },
   {
     id: 10,
     name: "Sharukhan",
     role: "SEO Executive",
-    avatar: sharukh, // Using existing image
+    avatar: sharukh,
     text: "I was a B.Com graduate with no technical background. Inymart gave me practical training in keyword research, on-page SEO, and analytics. Today, I’m working as an SEO Executive in a reputed company, helping them improve their website rankings and organic traffic, and I feel proud of my growth.",
   },
 ];
@@ -135,9 +135,23 @@ function MarqueeColumn({ testimonials, duration, delay }) {
 
 export default function TestimonialsSection() {
   const col1 = testimonials.filter((_, i) => i % 3 === 0);
-  const { isPopupOpen, openPopup, closePopup } = usePopup(); // Get openPopup here
+  const { isPopupOpen, openPopup, closePopup } = usePopup();
   const col2 = testimonials.filter((_, i) => i % 3 === 1);
   const col3 = testimonials.filter((_, i) => i % 3 === 2);
+
+  // Animation variants for the flip effect
+  const avatarVariants = {
+    hidden: { opacity: 0, rotateY: 90 }, // Start with no opacity and rotated 90 degrees on Y-axis
+    visible: (i) => ({
+      opacity: 1,
+      rotateY: 0, // Rotate to 0 degrees (normal position)
+      transition: {
+        delay: i * 0.2, // Staggered delay for each avatar
+        duration: 0.8,
+        ease: "easeOut",
+      },
+    }),
+  };
 
   return (
     <section className="relative py-10 px-4 sm:px-8 bg-black text-white overflow-hidden">
@@ -158,39 +172,51 @@ export default function TestimonialsSection() {
         </div>
       </div>
       <div className="text-center pt-[40px] bg-[black]">
-          {/* Avatars Row */}
-          <div className="flex justify-center -space-x-4 mb-6">
-            <img className="w-16 h-16 rounded-full border-2 border-black object-cover" src={afzal} alt="user" />
-            <img className="w-16 h-16 rounded-full border-2 border-black object-cover" src={asmath} alt="user" />
-            <img className="w-16 h-16 rounded-full border-2 border-black object-cover" src={sakthi} alt="user" />
-            <img className="w-16 h-16 rounded-full border-2 border-black object-cover" src={asmiya} alt="user" />
-            <img className="w-16 h-16 rounded-full border-2 border-black object-cover" src={sharukh} alt="user" />
-            <img className="w-16 h-16 rounded-full border-2 border-black object-cover" src={dinesh} alt="user" />
-            <img className="w-16 h-16 rounded-full border-2 border-black object-cover" src={aron} alt="user" />
-            <img className="w-16 h-16 rounded-full border-2 border-black object-cover" src={aravind} alt="user" />
-            <img className="w-16 h-16 rounded-full border-2 border-black object-cover" src={afzal} alt="user" />
-          </div>
-
-          {/* Highlight Text */}
-          <h2 className="text-xl md:text-2xl font-bold">
-            <span className="bg-gradient-to-r from-red-500 via-orange-500 to-yellow-400 bg-clip-text text-transparent">
-              25,000+ Students
-            </span><span className="text-white pl-3">
-            building their careers with Inymart Academy</span>
-          </h2>
-
-          {/* Description */}
-          <p className="text-gray-400 max-w-2xl mx-auto mb-6 text-sm md:text-base">
-            Our students trust Inymart Academy for practical learning and hands-on projects.
-            We empower them with skills to achieve career growth in the digital era.
-          </p>
-
-          {/* CTA */}
-          <button className="px-6 py-3 bg-gradient-to-r from-orange-500 via-red-500 to-yellow-400 text-white font-semibold rounded-full shadow-lg hover:scale-105 transition" onClick={openPopup}>
-            Begin Your Journey with Us
-          </button>
-           <PopupForm isOpen={isPopupOpen} onClose={closePopup} />
+        {/* Avatars Row with Flip Animation */}
+        <div className="flex justify-center -space-x-4 mb-6">
+          {[
+            { src: afzal, alt: "Afzal" },
+            { src: asmath, alt: "Asmath" },
+            { src: sakthi, alt: "Sakthi" },
+            { src: asmiya, alt: "Asmiya" },
+            { src: sharukh, alt: "Sharukhan" },
+            { src: dinesh, alt: "Dinesh" },
+            { src: aron, alt: "Aron" },
+            { src: aravind, alt: "Aravind" },
+          ].map((avatar, index) => (
+            <motion.img
+              key={index}
+              src={avatar.src}
+              alt={avatar.alt}
+              className="w-14 h-14 rounded-full border-2 border-black object-cover"
+              variants={avatarVariants}
+              initial="hidden"
+              animate="visible"
+              custom={index} // Pass index for staggered animation
+            />
+          ))}
         </div>
+
+        {/* Highlight Text */}
+        <h2 className="text-xl md:text-xl max-w-3xl mx-auto font-bold">
+          <span className="bg-gradient-to-r from-red-500 via-orange-500 to-yellow-400 bg-clip-text text-transparent">
+            Over 10,000+ students
+          </span><span className="text-white pl-1">
+            are building their careers with Inymart Academy</span>
+        </h2>
+
+        {/* Description */}
+        <p className="text-gray-400 max-w-2xl mx-auto mb-6 text-sm md:text-base">
+          Our students trust Inymart Academy for practical learning and hands-on projects.
+          We empower them with skills to achieve career growth in the digital era.
+        </p>
+
+        {/* CTA */}
+        <button className="px-6 py-3 bg-gradient-to-r from-orange-500 via-red-500 to-yellow-400 text-white font-semibold rounded-full shadow-lg hover:scale-105 transition" onClick={openPopup}>
+          Begin Your Journey with Us
+        </button>
+        <PopupForm isOpen={isPopupOpen} onClose={closePopup} />
+      </div>
     </section>
   );
 }

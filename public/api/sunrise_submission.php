@@ -92,9 +92,9 @@ try {
 
     // Email Content (use htmlspecialchars for security)
     $mail->isHTML(true);
-    $mail->Subject = "New Demo Submission - " . htmlspecialchars($name);
+    $mail->Subject = "New Demo Request - " . htmlspecialchars($name);
     $mail->Body    = "
-        <h3>New Sunrise Offer Submission</h3>
+        <h3>New Demo Submission</h3>
         <p><b>Name:</b> " . htmlspecialchars($name) . "</p>
         <p><b>Location:</b> " . htmlspecialchars($location) . "</p>
         <p><b>Mobile:</b> " . htmlspecialchars($mobile) . "</p>

@@ -29,7 +29,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { hasError: boole
 const mentors = [
   {
     name: 'Manoj Jeevagan',
-    role: 'CEO & Pplacement Mentor',
+    role: 'CEO & Placement Mentor',
     rating: 4.9,
     experience: '12+ Years Experience',
     avatar: ceo,

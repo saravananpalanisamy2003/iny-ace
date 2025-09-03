@@ -6,7 +6,7 @@ import { usePopup, PopupForm } from '../pages/PopupSolution';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Header from '../Header';
 import Footer from '../Footer';
-import IMG4 from '../../assets/IMG11.jpeg';
+import IMG4 from '../../assets/IMG17.jpeg';
 import IMG5 from '../../assets/IMG13.jpeg';
 import IMG6 from '../../assets/IMG2.jpg';
 import IMG7 from '../../assets/IMG3.jpeg';

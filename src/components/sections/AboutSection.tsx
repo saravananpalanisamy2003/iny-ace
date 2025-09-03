@@ -61,20 +61,20 @@ const DiversitySection = () => {
           {/* Left side - Image and Lottie animation behind it */}
           <div className="relative flex justify-center items-center h-full min-h-[300px] lg:min-h-[450px]" ref={rocketRef}> {/* Increased min-height for larger image, full height to contain Lottie */}
             {/* Lottie Animation behind the image */}
-            <div className="absolute inset-0 z-0 opacity-30"> {/* Higher opacity for better visibility behind the image */}
+            <div className="absolute inset-0 rotate-[45deg] bottom-0 right-0 z-0 opacity-20"> {/* Higher opacity for better visibility behind the image */}
               <Player
                 autoplay
                 loop
                 src="/Social Icons Marketing.json" // Make sure this path is correct
-                style={{ height: '100%', width: '100%', scale: '1.1' }} // Slightly increase scale for background
+                style={{ height: '100%', width: '100%', scale: '1.6' }} // Slightly increase scale for background
               />
             </div>
             {/* The about image */}
             <img 
               src={about} 
               alt="About Inymart Academy" 
-              className="relative z-10 w-full h-auto object-contain p-4 lg:p-0" // relative z-10 to keep image above Lottie, object-contain to fit
-              style={{ maxWidth: '600px', maxHeight: '600px' }} // Explicit max size for the image
+              className="relative z-10 w-full h-[630px]  object-cover p-4 lg:p-0" // relative z-10 to keep image above Lottie, object-contain to fit
+              style={{ maxWidth: '600px', maxHeight: '800px', }} // Explicit max size for the image
             />
           </div>
 
@@ -92,7 +92,7 @@ const DiversitySection = () => {
             </h2>
 
             <p className="fade-text text-md text-gray-300 text-justify font-semibold leading-relaxed">
-              With over 8 years of experience, Inymart Academy stands as a top choice
+              With over 10 years of experience, Inymart Academy stands as a top choice
               for the digital marketing course in Tamil Nadu. We turn jobless aspirations
               into thriving careers with our expertly crafted digital marketing training.
             </p>

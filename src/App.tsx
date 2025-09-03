@@ -34,7 +34,7 @@ function HomePage() {
         <TeamSection />
         <TestimonialsSection />
         <AboutSection />
-        <CertificationsSection />
+        {/* <CertificationsSection /> */}
         <CoursesSection />
         <ContactSection />
         <HeroFAQ/>

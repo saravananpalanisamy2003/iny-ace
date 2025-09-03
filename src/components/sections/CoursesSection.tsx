@@ -84,12 +84,14 @@ const InymartAdvantages = () => {
         // Animate Man Image
         if(manEl) {
             gsap.fromTo(manEl,
-                { opacity: 0, y: 50 },
+                { opacity: 0, y: 50, scale: 0.9, rotate: -5 },
                 {
                     opacity: 1,
                     y: 0,
-                    duration: 1.2,
-                    ease: 'power3.out',
+                    scale: 1,
+                    rotate: 0,
+                    duration: 1.5,
+                    ease: 'elastic.out(1, 0.3)',
                     scrollTrigger: {
                         trigger: manEl,
                         start: 'top 95%',
@@ -99,8 +101,8 @@ const InymartAdvantages = () => {
         }
         
         // Animate Lightbulb
-        if(lightbulbEl) {
-            gsap.fromTo(lightbulbEl,
+        if(lightbulbRef) {
+            gsap.fromTo(lightbulbRef.current,
                 { opacity: 0, y: 50, scale: 0.5 },
                 {
                     opacity: 1,
@@ -110,7 +112,7 @@ const InymartAdvantages = () => {
                     delay: 0.8,
                     ease: 'elastic.out(1, 0.5)',
                     scrollTrigger: {
-                        trigger: manEl,
+                        trigger: manRef.current,
                         start: 'top 80%',
                     }
                 }
@@ -165,7 +167,7 @@ const InymartAdvantages = () => {
   ];
 
   return (
-    <div className="bg-gradient-to-b from-[#14100C] to-[#25170A] py-10  lg:py-10 px-4 sm:px-6 lg:px-8 overflow-hidden relative">
+    <div className="bg-gradient-to-b from-[#14100C] to-[#25170A] py-10 lg:py-10 px-4 sm:px-6 lg:px-8 overflow-hidden relative">
         {/* Background glowing orbs */}
         <div className="absolute top-0 left-0 -translate-x-1/4 w-96 h-96 bg-orange-500/10 rounded-full filter blur-3xl"></div>
         <div className="absolute bottom-0 right-0 translate-x-1/4 w-96 h-96 bg-red-500/10 rounded-full filter blur-3xl"></div>
@@ -200,9 +202,9 @@ const InymartAdvantages = () => {
                   onError={(e) => { e.target.onerror = null; e.target.src='https://placehold.co/400x600/14100C/FFFFFF?text=Inymart'; }}
                 />
               </div>
-              {/* <div ref={lightbulbRef} className="absolute top-0 lg:top-1/4 right-1/4 z-20 text-amber-300 text-6xl">
+              <div ref={lightbulbRef} className="absolute top-0 lg:top-1/4 right-1/4 z-20 text-amber-300 text-6xl">
                  <Lightbulb size={60} className="drop-shadow-[0_0_15px_rgba(252,211,77,0.8)]"/>
-              </div> */}
+              </div>
           </div>
 
           {/* Right Column */}

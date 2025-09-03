@@ -389,8 +389,8 @@ function sendEmailWithAttachment($to, $subject, $message, $filePath, $fileName, 
         $mail->Port       = 587;
 
         // Recipients
-        $mail->setFrom('inymart@gmail.com', 'Inymart Student Application Form'); // Must match Username
-        $mail->addAddress('digitalmarketing@inymart.in');
+        $mail->setFrom('digitalmarketing@inymart.in', 'Inymart Student Application Form'); // Must match Username
+        
          $mail->addAddress('inymart@gmail.com');
         $mail->addAddress($to);
 

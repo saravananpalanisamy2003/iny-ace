@@ -26,7 +26,7 @@ const Header = () => {
     { name: 'Social Media Marketing', href: '/social-media-marketing-course-in-trichy' },
     { name: 'Workshop', href: '/workshop' },
     { name: 'Internship', href: '/internship' },
-    { name: 'Agentic AI', href: '/agentic-ai', featured: true, description: 'AI-Powered Marketing Revolution' }
+    // { name: 'Agentic AI', href: '/agentic-ai', featured: true, description: 'AI-Powered Marketing Revolution' }
   ];
 
   // Unified menu items array for both desktop and mobile

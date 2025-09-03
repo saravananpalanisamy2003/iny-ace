@@ -36,7 +36,7 @@ const SunriseOfferPopup: React.FC<SunriseOfferPopupProps> = ({ onClose }) => {
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(form),
+      body: JSON.stringify(formData),
     });
     const result = await response.json();
     console.log('Response:', result);
@@ -97,13 +97,21 @@ const SunriseOfferPopup: React.FC<SunriseOfferPopupProps> = ({ onClose }) => {
         </button>
 
         {/* Left Side: Image */}
-        <div className="hidden md:block md:w-5/12 flex-shrink-0">
-          <img 
-            src={popupImage} 
-            alt="Digital Marketing Mentor"
-            className="w-full h-full object-cover"
-          />
-        </div>
+        <div className="hidden md:block md:w-5/12 flex-shrink-0 overflow-hidden">
+  <motion.img
+    src={popupImage}
+    alt="Digital Marketing Mentor"
+    className="w-full h-full object-cover"
+    variants={{
+      hidden: { opacity: 0, x: -100 },
+      visible: { opacity: 1, x: 0, transition: { duration: 1, ease: 'easeOut' } },
+      exit: { opacity: 0, x: 100, transition: { duration: 0.8, ease: 'easeIn' } },
+    }}
+    initial="hidden"
+    animate="visible"
+    exit="exit"
+  />
+</div>
 
         {/* Right Side: Content */}
         <div className="w-full md:w-7/12 p-8 sm:p-12 flex flex-col justify-center overflow-hidden">
@@ -117,7 +125,7 @@ const SunriseOfferPopup: React.FC<SunriseOfferPopupProps> = ({ onClose }) => {
                 exit="exit"
               >
                 <h3 className="text-lg font-semibold text-white tracking-wider relative inline-block self-start" style={{ textShadow: '0 0 8px rgba(251, 190, 36, 0.26)' }}>
-                  No Experience, No Problem
+                  Develop Skills, Get a Job
                   <span className="absolute bottom-[-8px] left-0 w-2/3 h-[2px] bg-amber-400"></span>
                 </h3>
                 <h2 className="text-3xl lg:text-4xl font-bold mt-8 bg-gradient-to-r from-amber-400 via-orange-500 to-red-500 bg-clip-text text-transparent">
