@@ -125,7 +125,7 @@ const SunriseOfferPopup: React.FC<SunriseOfferPopupProps> = ({ onClose }) => {
                 exit="exit"
               >
                 <h3 className="text-lg font-semibold text-white tracking-wider relative inline-block self-start" style={{ textShadow: '0 0 8px rgba(251, 190, 36, 0.26)' }}>
-                  Develop Skills, Get a Job
+                  Develop Skills, Get a Job?
                   <span className="absolute bottom-[-8px] left-0 w-2/3 h-[2px] bg-amber-400"></span>
                 </h3>
                 <h2 className="text-3xl lg:text-4xl font-bold mt-8 bg-gradient-to-r from-amber-400 via-orange-500 to-red-500 bg-clip-text text-transparent">
@@ -168,7 +168,7 @@ const SunriseOfferPopup: React.FC<SunriseOfferPopupProps> = ({ onClose }) => {
                 <h2 className="text-3xl font-bold mb-2 bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">
                   Book Your Free Demo
                 </h2>
-                <p className="text-gray-400 mb-6">Fill in your details and we'll contact you shortly.</p>
+                <p className="text-gray-400 mb-6">Fill out your details, and we'll buzz you on your mobile soon!</p>
                 <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                   {/* UPDATED: Form fields */}
                   <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
