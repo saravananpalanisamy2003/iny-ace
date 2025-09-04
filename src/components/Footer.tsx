@@ -35,7 +35,7 @@ const Footer = () => {
               <img src={inymart} alt="Inymart Academy Logo" className="w-full h-auto" />
             </div>
             <p className="text-gray-300 leading-relaxed text-sm md:text-base">
-              With over 10 years of proven excellence, Trichy’s most trusted digital marketing training institute is here to transform your career. Learn in Tamil and get 100% placement support.
+              With over 10+ years of proven excellence, Trichy’s most trusted digital marketing training institute is here to transform your career. Learn in Tamil and get 100% placement support.
             </p>
             <div className="flex space-x-4">
               <a href="https://www.facebook.com/inymart" target="_blank" rel="noopener noreferrer" aria-label="Facebook">

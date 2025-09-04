@@ -31,7 +31,7 @@ const mentors = [
     name: 'Manoj Jeevagan',
     role: 'CEO & Placement Mentor',
     rating: 4.9,
-    experience: '12+ Years Experience',
+    // experience: '12+ Years Experience',
     avatar: ceo,
     specialization: "Instagram & Facebook Marketing"
   },
@@ -39,7 +39,7 @@ const mentors = [
     name: 'Madhuvandhini C',
     role: 'HR & Student Coordinator',
     rating: 4.8,
-    experience: '8+ Years Experience',
+    // experience: '8+ Years Experience',
     avatar: madhu,
     specialization: "Instagram & Facebook Marketing"
   },
@@ -47,7 +47,7 @@ const mentors = [
     name: 'Shanthini A',
     role: 'Digital Marketing Mentor & Executive',
     rating: 4.95,
-    experience: '5+ Years Experience',
+    // experience: '5+ Years Experience',
     avatar: shan,
     specialization: "Instagram & Facebook Marketing"
   },
@@ -55,7 +55,7 @@ const mentors = [
     name: 'Deen Mohammad J',
     role: 'Head of Digital Marketing',
     rating: 4.85,
-    experience: '5+ Years Experience',
+    // experience: '5+ Years Experience',
     avatar: deen,
     specialization: "Technical Lead"
   },

@@ -73,7 +73,7 @@ const DiversitySection = () => {
             <img 
               src={about} 
               alt="About Inymart Academy" 
-              className="relative z-10 w-full h-[630px]  object-cover p-4 lg:p-0" // relative z-10 to keep image above Lottie, object-contain to fit
+              className="relative z-10 w-full h-[630px] rounded-sm object-cover p-4 lg:p-0" // relative z-10 to keep image above Lottie, object-contain to fit
               style={{ maxWidth: '600px', maxHeight: '800px', }} // Explicit max size for the image
             />
           </div>
@@ -92,7 +92,7 @@ const DiversitySection = () => {
             </h2>
 
             <p className="fade-text text-md text-gray-300 text-justify font-semibold leading-relaxed">
-              With over 10 years of experience, Inymart Academy stands as a top choice
+              With over 10+ years of experience, Inymart Academy stands as a top choice
               for the digital marketing course in Tamil Nadu. We turn jobless aspirations
               into thriving careers with our expertly crafted digital marketing training.
             </p>
