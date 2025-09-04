@@ -86,15 +86,15 @@ try {
     $mail->Port       = 587;
 
     // From & To
-    $mail->setFrom("digitalmarketing@inymart.in", "Course Demo Form");
-    $mail->addAddress("inymart@gmail.com");
+    $mail->setFrom("inymart@gmail.com", "Website Demo Form");
+    $mail->addAddress("digitalmarketing@inymart.in");
     $mail->addReplyTo($email, $name);
 
     // Email Content (use htmlspecialchars for security)
     $mail->isHTML(true);
     $mail->Subject = "New Demo Request - " . htmlspecialchars($name);
     $mail->Body    = "
-        <h3>New Demo Submission</h3>
+        <h3>New Demo Request</h3>
         <p><b>Name:</b> " . htmlspecialchars($name) . "</p>
         <p><b>Location:</b> " . htmlspecialchars($location) . "</p>
         <p><b>Mobile:</b> " . htmlspecialchars($mobile) . "</p>

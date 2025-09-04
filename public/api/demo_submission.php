@@ -95,14 +95,14 @@ try {
 
     // Recipients
     // The 'setFrom' address MUST match the authenticated 'Username'
-    $mail->setFrom('digitalmarketing@inymart.in', 'Inymart Contact Form');
-    $mail->addAddress('inymart@gmail.com');
+    $mail->setFrom('inymart@gmail.com', 'Inymart Demo Form');
+    $mail->addAddress('digitalmarketing@inymart.in');
     $mail->addReplyTo($email, $fullName);
 
 
     // Content
     $mail->isHTML(true);
-    $mail->Subject = 'New Demo Submission: ' . $fullName;
+    $mail->Subject = 'New Demo Request: ' . $fullName;
     $mail->Body    = "
         <h3>New Demo Booking Submission</h3>
         <p><strong>Reason:</strong> {$reason}</p>
