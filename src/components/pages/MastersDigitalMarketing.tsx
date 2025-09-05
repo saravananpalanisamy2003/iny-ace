@@ -91,6 +91,8 @@ const VideoPlayIcon = ({ youtubeUrl = 'https://www.youtube.com/embed/wntFLhj5iyc
 
   const handleCloseClick = () => {
     setIsVideoOpen(false);
+
+
   };
 
   return (
@@ -317,9 +319,9 @@ function DiplomaDigitalMarketing() {
     { q: "How long is the digital marketing course in Trichy at Inymart Academy?", a: "Our courses range from 3 to 6 months, with flexible online, offline, and weekend classes to suit your schedule at our Trichy training center." },
     { q: "Does Inymart Academy provide placement support for its digital marketing course in Trichy?", a: "Yes, as a leading digital marketing training institute in Trichy, we offer 100% placement assistance, including resume building, interview prep, and connections to job opportunities." },
     { q: "How does Inymart Academy ensure practical training in its digital marketing course in Trichy?", a: "We emphasize hands-on learning with live projects, case studies, and tools like Google Ads, SEMrush, and Canva, preparing you for real-world digital marketing roles." },
-    { q: "What is the fee for the digital marketing course in Trichy at Inymart Academy?", a: "Our courses are affordably priced with flexible payment options. Contact us via https://inymartacademy.com/new or visit our Trichy office for detailed fee information." },
+    { q: "What is the fee for the digital marketing course in Trichy at Inymart Academy?", a: "Our courses are affordably priced with flexible payment options. Contact us via https://inymartacademy.com or visit our Trichy office for detailed fee information." },
     { q: "Can I take the digital marketing course in Trichy online or offline?", a: "Inymart Academy offers both online and offline digital marketing courses in Trichy, with interactive sessions to ensure effective learning in either format." },
-    { q: "How can I enroll in Inymart Academy’s digital marketing course in Trichy?", a: "Visit https://inymartacademy.com/new, fill out the inquiry form, or stop by our office at No.17, C3, 3rd Floor, Ayodhya Complex, Thennur High Rd, Trichy, to book a demo or enroll." },
+    { q: "How can I enroll in Inymart Academy’s digital marketing course in Trichy?", a: "Visit https://inymartacademy.com, fill out the inquiry form, or stop by our office at No.17, C3, 3rd Floor, Ayodhya Complex, Thennur High Rd, Trichy, to book a demo or enroll." },
   ];
 
   return (
@@ -357,6 +359,7 @@ function DiplomaDigitalMarketing() {
                   setIsVideoOpen={setIsVideoOpen}
                 />
               </div>
+              
               {!isVideoOpen && (
                 <>
                   <div className="absolute md:bottom-[-20px] bottom-0 lg:bottom-6 left-4 bg-[#f7d785]/100 backdrop-blur-md p-2 rounded-xl border border-black/50 shadow-lg">
