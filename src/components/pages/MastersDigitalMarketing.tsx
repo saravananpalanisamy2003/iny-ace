@@ -269,7 +269,7 @@ function DiplomaDigitalMarketing() {
   ];
 
   const stats = [
-    { icon: Users, value: 25000, suffix: '+', label: 'Students Trained' },
+    { icon: Users, value: 10000, suffix: '+', label: 'Students Trained' },
     { icon: Award, value: 100, suffix: '%', label: 'Placement Assistance' },
     { icon: TrendingUp, value: 12, suffix: '%', label: 'Weeks' },
     { icon: Star, value: 100, suffix: '%', label: 'Student Satisfaction' },
