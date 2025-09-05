@@ -166,7 +166,7 @@ const HeroSection = () => {
                         >
                             No.1 Digital Marketing Training Institute in Trichy
                         </motion.h6>
-                        <motion.h1 variants={itemVariants} className="text-3xl md:text-4xl font-bold tracking-tight">
+                        <motion.h1 variants={itemVariants} className="text-3xl md:text-5xl font-bold tracking-tight">
                             Inymart Institute of
                             <span className="bg-gradient-to-r from-orange-400 to-yellow-400 bg-clip-text text-transparent"> Digital Learnings</span>
                         </motion.h1>
