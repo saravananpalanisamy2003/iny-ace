@@ -73,8 +73,8 @@ const DiversitySection = () => {
             <img 
               src={about} 
               alt="About Inymart Academy" 
-              className="relative z-10 w-full h-[630px] rounded-sm object-cover p-4 lg:p-0" // relative z-10 to keep image above Lottie, object-contain to fit
-              style={{ maxWidth: '600px', maxHeight: '800px', }} // Explicit max size for the image
+              className="relative z-10 w-full h-[630px] rounded-lg object-cover p-4 lg:p-0" // relative z-10 to keep image above Lottie, object-contain to fit
+              style={{ maxWidth: '600px', maxHeight: '650px', }} // Explicit max size for the image
             />
           </div>
 

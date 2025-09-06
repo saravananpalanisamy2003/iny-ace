@@ -45,7 +45,7 @@ const mentors = [
   },
   {
     name: 'Shanthini A',
-    role: 'Digital Marketing Mentor & Executive',
+    role: 'Digital Marketing Strategist',
     rating: 4.95,
     // experience: '5+ Years Experience',
     avatar: shan,
