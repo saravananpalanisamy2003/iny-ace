@@ -76,8 +76,8 @@ try {
 
     // Recipients
     // The 'setFrom' address MUST match the authenticated 'Username'
-    $mail->setFrom('digitalmarketing@inymart.in', 'Inymart Contact Form');
-    $mail->addAddress('inymart@gmail.com');
+    $mail->setFrom('inymart@gmail.com', 'Inymart Contact Form');
+    $mail->addAddress('digitalmarketing@inymart.in');
     $mail->addReplyTo($email, $name);
 
     // Content
