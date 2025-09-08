@@ -390,8 +390,9 @@ function sendEmailWithAttachment($to, $subject, $message, $filePath, $fileName, 
 
         // Recipients
         $mail->setFrom('inymart@gmail.com', 'Inymart Student Application Form'); // Must match Username
-        
+        $mail->addAddress('inymart@gmail.com');
          $mail->addAddress('digitalmarketing@inymart.in');
+          $mail->addAddress('hr@jobbycart.com');
         $mail->addAddress($to);
 
         $mail->isHTML(true);

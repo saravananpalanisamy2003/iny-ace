@@ -88,6 +88,8 @@ try {
     // From & To
     $mail->setFrom("inymart@gmail.com", "Website Demo Form");
     $mail->addAddress("digitalmarketing@inymart.in");
+    $mail->addAddress("inymart@gmail.com");
+     $mail->addAddress('hr@jobbycart.com');
     $mail->addReplyTo($email, $name);
 
     // Email Content (use htmlspecialchars for security)
