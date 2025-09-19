@@ -92,21 +92,22 @@ const DiversitySection = () => {
             </h2>
 
             <p className="fade-text text-md text-gray-300 text-justify font-semibold leading-relaxed">
-              With over 10+ years of experience, Inymart Academy stands as a top choice
-              for the digital marketing course in Tamil Nadu. We turn jobless aspirations
-              into thriving careers with our expertly crafted digital marketing training.
+             With 10+ years of expertise, INYMART Academy is Tamil Nadu’s most trusted
+ choice for digital marketing training. 
+We don’t just teach — we shape careers!
             </p>
             <p className="fade-text text-md text-gray-300 text-justify font-semibold leading-relaxed">
-              Our passionate trainers simplify complex concepts like SEO, social media
-              marketing, content creation, SEM, and AI-powered marketing into easy, practical
-              lessons delivered entirely in Tamil. Whether you're a beginner or a professional
-              seeking to enhance your skills, our flexible and affordable courses are designed to
-              fit your schedule.
+              Our trainers simplify SEO, social media marketing, content creation, SEM,
+ and AI-powered marketing into clear, practical lessons — all taught in Tamil and
+ English to ensure maximum impact and better understanding. Whether you're a
+ Beginner or a Professional, our flexible and affordable courses are designed for
+ you. With 100% placement support, we take you closer to your dream career.
             </p>
             <p className="fade-text text-md text-gray-300 font-semibold text-justify leading-relaxed">
-              We provide 100% placement support to help you land your dream job in digital
-              marketing. At Inymart, we focus on continuous learning by incorporating the latest
-              industry trends, ensuring you stay ahead in the competitive digital market.
+               At INYMART Academy, Learning Never Stops! By integrating the latest
+ trends with hands-on-experience, we make sure you don’t just keep up: you stay
+ ahead of the crowd by becoming future-ready.
+
             </p>
 
             <div className="fade-text grid md:grid-cols-2 gap-8">

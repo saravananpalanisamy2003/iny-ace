@@ -1,25 +1,14 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom'; // Import useNavigate
+import { Link, useNavigate } from 'react-router-dom'; // Import Link and useNavigate
 import { Facebook, Instagram, Youtube, Linkedin, Phone, Mail, MapPin, Clock } from 'lucide-react';
 import inymart from '../assets/inymart.png'; // Ensure this path is correct
 
 const Footer = () => {
   const navigate = useNavigate(); // Hook for navigation
 
-  const scrollToSection = (sectionId: string, route?: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    } else if (route) {
-      // Navigate to the route and scroll to the section after a short delay
-      navigate(route);
-      setTimeout(() => {
-        const targetElement = document.getElementById(sectionId);
-        if (targetElement) {
-          targetElement.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 100); // Delay to allow route change and DOM update
-    }
+  // Function to navigate to a new page and a specific section
+  const navigateToSection = (route: string) => {
+    navigate(route);
   };
 
   return (
@@ -35,7 +24,7 @@ const Footer = () => {
               <img src={inymart} alt="Inymart Academy Logo" className="w-full h-auto" />
             </div>
             <p className="text-gray-300 leading-relaxed text-sm md:text-base">
-              With over 10+ years of proven excellence, Trichy’s most trusted digital marketing training institute is here to transform your career. Learn in Tamil and get 100% placement support.
+              With over 10+ years of proven excellence, Trichy's most trusted digital marketing training institute is here to transform your career. Learn in Tamil and get 100% placement support.
             </p>
             <div className="flex space-x-4">
               <a href="https://www.facebook.com/inymart" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
@@ -65,9 +54,10 @@ const Footer = () => {
           <div>
             <h3 className="text-xl font-semibold mb-6 text-orange-400">Quick Links</h3>
             <ul className="space-y-4">
+              {/* ... (Your other quick links remain the same) ... */}
               <li>
                 <button
-                  onClick={() => scrollToSection('digital-marketing-course-in-trichy', '/digital-marketing-course-in-trichy')}
+                  onClick={() => navigateToSection('/digital-marketing-course-in-trichy')}
                   className="text-gray-300 hover:text-orange-400 transition-colors text-sm md:text-base"
                 >
                   Master's in Digital Marketing
@@ -75,7 +65,7 @@ const Footer = () => {
               </li>
               <li>
                 <button
-                  onClick={() => scrollToSection('social-media-marketing-course-in-trichy', '/social-media-marketing-course-in-trichy')}
+                  onClick={() => navigateToSection('/social-media-marketing-course-in-trichy')}
                   className="text-gray-300 hover:text-orange-400 transition-colors text-sm md:text-base"
                 >
                   Diploma in Social Media Marketing
@@ -83,7 +73,7 @@ const Footer = () => {
               </li>
               <li>
                 <button
-                  onClick={() => scrollToSection('workshop', '/workshop')}
+                  onClick={() => navigateToSection('/workshop')}
                   className="text-gray-300 hover:text-orange-400 transition-colors text-sm md:text-base"
                 >
                   Workshop
@@ -91,7 +81,7 @@ const Footer = () => {
               </li>
               <li>
                 <button
-                  onClick={() => scrollToSection('internship', '/internship')}
+                  onClick={() => navigateToSection('/internship')}
                   className="text-gray-300 hover:text-orange-400 transition-colors text-sm md:text-base"
                 >
                   Internship
@@ -99,7 +89,7 @@ const Footer = () => {
               </li>
               <li>
                 <button
-                  onClick={() => scrollToSection('community', '/community')}
+                  onClick={() => navigateToSection('/community')}
                   className="text-gray-300 hover:text-orange-400 transition-colors text-sm md:text-base"
                 >
                   Community
@@ -107,7 +97,7 @@ const Footer = () => {
               </li>
               <li>
                 <button
-                  onClick={() => scrollToSection('contact', '/contact')}
+                  onClick={() => navigateToSection('/contact')}
                   className="text-gray-300 hover:text-orange-400 transition-colors text-sm md:text-base"
                 >
                   Contact
@@ -148,10 +138,17 @@ const Footer = () => {
 
         {/* Bottom Bar with Gradient Separator */}
         <div className="border-t border-gradient-to-r from-orange-500/20 to-transparent mt-12 pt-6 text-center">
-          <p className="text-gray-400 text-sm md:text-base">
-            © {new Date().getFullYear()} Inymart Academy. All Rights Reserved. | 
-            <span className="text-orange-400"> Best Digital Marketing Course in Trichy, Tamil Nadu</span>
-          </p>
+<p className="text-gray-400 text-sm md:text-base">
+  © {new Date().getFullYear()} Inymart Academy. All Rights Reserved. | 
+            
+  <Link
+    to="/madurai"
+    className="text-orange-400 cursor-pointer hover:underline transition-all duration-300 ml-1"
+  >
+    Digital Marketing Course in Madurai
+  </Link>
+</p>
+
         </div>
       </div>
     </footer>

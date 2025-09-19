@@ -11,10 +11,45 @@ import IMG12 from '../../assets/IMG18.jpeg'
 import IMG13 from '../../assets/IMG19.jpeg'
 import IMG14 from '../../assets/IMG2.jpg'
 import IMG15 from '../../assets/IMG12.jpeg'
-
+import whatsappIcon from '../../assets/whatsapp.png';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 
 gsap.registerPlugin(ScrollTrigger);
+const WhatsAppIcon = () => {
+  const shouldReduceMotion = useReducedMotion();
 
+  const handleWhatsAppClick = () => {
+    window.open('https://wa.me/918056553322', '_blank');
+  };
+
+  const iconVariants = {
+    idle: { scale: 1 },
+    hover: { scale: shouldReduceMotion ? 1 : 1.2 },
+    pulse: {
+      scale: shouldReduceMotion ? 1 : [1, 1.15, 1],
+      transition: { duration: 1.5, repeat: Infinity, ease: 'easeInOut' },
+    },
+  };
+
+  return (
+    <motion.div
+      className="fixed bottom-6 right-6 z-[100] cursor-pointer"
+      variants={iconVariants}
+      initial="idle"
+      animate="pulse"
+      whileHover="hover"
+      onClick={handleWhatsAppClick}
+      title="Chat with us on WhatsApp"
+    >
+      <motion.div
+        className="absolute inset-0 bg-green-300/80 rounded-full"
+        animate={{ scale: shouldReduceMotion ? 1 : [1, 1.3, 1], opacity: [0.5, 0, 0.5] }}
+        transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+      />
+      <img src={whatsappIcon} alt="WhatsApp" className="relative w-14 h-14 rounded-full shadow-lg" />
+    </motion.div>
+  );
+};
 // Background with a warm, glowing sunrise/lava feel
 const SunriseBackground = () => (
     <div className="absolute inset-0 z-0 overflow-hidden bg-[#1a110a]">
@@ -224,6 +259,8 @@ export default function Workshop() {
             </main>
  <PopupForm isOpen={isPopupOpen} onClose={closePopup} />
             <Footer />
+              {/* Add WhatsApp Icon */}
+      <WhatsAppIcon />
         </div>
     );
 }

@@ -19,6 +19,8 @@ import ai2 from '../../assets/ai2.jpg';
 import ai3 from '../../assets/ai3.jpg';
 import ai4 from '../../assets/ai4.jpg';
 import ai5 from '../../assets/ai5.jpg';
+import whatsappIcon from '../../assets/whatsapp.png';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -68,7 +70,41 @@ export default function SocialMediaTrichy() {
 
   // Replace the existing 'gameChangerFeatures' array with this one
   // Replace the existing 'gameChangerFeatures' array with this one
+const WhatsAppIcon = () => {
+  const shouldReduceMotion = useReducedMotion();
 
+  const handleWhatsAppClick = () => {
+    window.open('https://wa.me/918056553322', '_blank');
+  };
+
+  const iconVariants = {
+    idle: { scale: 1 },
+    hover: { scale: shouldReduceMotion ? 1 : 1.2 },
+    pulse: {
+      scale: shouldReduceMotion ? 1 : [1, 1.15, 1],
+      transition: { duration: 1.5, repeat: Infinity, ease: 'easeInOut' },
+    },
+  };
+
+  return (
+    <motion.div
+      className="fixed bottom-6 right-6 z-[100] cursor-pointer"
+      variants={iconVariants}
+      initial="idle"
+      animate="pulse"
+      whileHover="hover"
+      onClick={handleWhatsAppClick}
+      title="Chat with us on WhatsApp"
+    >
+      <motion.div
+        className="absolute inset-0 bg-green-300/80 rounded-full"
+        animate={{ scale: shouldReduceMotion ? 1 : [1, 1.3, 1], opacity: [0.5, 0, 0.5] }}
+        transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+      />
+      <img src={whatsappIcon} alt="WhatsApp" className="relative w-14 h-14 rounded-full shadow-lg" />
+    </motion.div>
+  );
+};
 
 const gameChangerFeatures = [
   { 
@@ -155,10 +191,10 @@ const gameChangerFeatures = [
           </div>
           <div className="animate-in">
             <h2 className="text-4xl font-bold mb-6">
-              Your <span className="text-orange-500">Secret Weapon</span> in Trichy's Competitive Market
+              Your <span className="text-orange-500">Secret Weapon</span> in India's Competitive Market
             </h2>
             <p className="text-lg text-orange-100/80 max-w-2xl">
-              In Trichy's competitive landscape—from bustling retail shops in Thillai Nagar to emerging startups in Srirangam—social media isn't optional; it's your key to success. But generic courses won't cut it. Ours stands out by focusing on tangible, local, entrepreneurial wins.
+              In Trichy's competitive landscape—from bustling retail shops in Chennai to emerging startups in Trichy media isn't optional; it's your key to success. But generic courses won't cut it. Ours stands out by focusing on tangible, local, entrepreneurial wins.
             </p>
           </div>
         </div>
@@ -221,7 +257,7 @@ const gameChangerFeatures = [
             Join a Network of <span className="text-orange-500">Winners</span>
           </h2>
           <p className="text-xl text-orange-100/80 leading-relaxed animate-in">
-            Join over <span ref={counterRef} className="text-5xl font-extrabold bg-gradient-to-r from-amber-400 via-orange-500 to-red-500 bg-clip-text text-transparent">200</span> Trichy entrepreneurs who've doubled their online sales post-course.
+            Join over <span ref={counterRef} className="text-5xl font-extrabold bg-gradient-to-r from-amber-400 via-orange-500 to-red-500 bg-clip-text text-transparent">200+</span>+ Trichy entrepreneurs who've doubled their online sales post-course.
           </p>
         </div>
       </section>
@@ -244,6 +280,8 @@ const gameChangerFeatures = [
 
       <Footer />
       <PopupForm isOpen={isPopupOpen} onClose={closePopup} />
+      {/* Add WhatsApp Icon */}
+      <WhatsAppIcon />
     </div>
   );
 }

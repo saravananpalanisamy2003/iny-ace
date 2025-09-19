@@ -37,7 +37,7 @@ const mentors = [
   },
   {
     name: 'Madhuvandhini C',
-    role: 'HR & Student Coordinator',
+    role: 'Student Coordinator',
     rating: 4.8,
     // experience: '8+ Years Experience',
     avatar: madhu,

@@ -1,16 +1,16 @@
+
 import React, { useState } from 'react';
-import { User, HelpCircle, Phone, Mail, MessageSquare, Send, Loader2, CheckCircle, XCircle } from 'lucide-react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { User, HelpCircle, Phone, Mail, MessageSquare, Send, CheckCircle, X } from 'lucide-react';
 import Header from '../Header';
 import Footer from '../Footer';
 import contact_image from '../../assets/contact.jpg';
-// Using a placeholder for the image to make the component self-contained
 const contactImage = contact_image;
-
-// Mock Header and Footer components for demonstration purposes
-
+import whatsappIcon from '../../assets/whatsapp.png';
 
 
 const ContactPage = () => {
+  const shouldReduceMotion = useReducedMotion();
   const [formData, setFormData] = useState({
     name: '',
     reason: '',
@@ -18,10 +18,9 @@ const ContactPage = () => {
     email: '',
     message: '',
   });
-
-  // --- IMPROVEMENT: State for submission status ---
-  const [status, setStatus] = useState('idle'); // 'idle', 'submitting', 'success', 'error'
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [responseMessage, setResponseMessage] = useState('');
+  const [showSuccessPopup, setShowSuccessPopup] = useState(false);
 
   const reasons = [
     'General Inquiry',
@@ -30,8 +29,42 @@ const ContactPage = () => {
     'Support',
     'Partnership Request',
   ];
+const WhatsAppIcon = () => {
+  const shouldReduceMotion = useReducedMotion();
 
-  const handleChange = (e) => {
+  const handleWhatsAppClick = () => {
+    window.open('https://wa.me/918056553322', '_blank');
+  };
+
+  const iconVariants = {
+    idle: { scale: 1 },
+    hover: { scale: shouldReduceMotion ? 1 : 1.2 },
+    pulse: {
+      scale: shouldReduceMotion ? 1 : [1, 1.15, 1],
+      transition: { duration: 1.5, repeat: Infinity, ease: 'easeInOut' },
+    },
+  };
+
+  return (
+    <motion.div
+      className="fixed bottom-6 right-6 z-[100] cursor-pointer"
+      variants={iconVariants}
+      initial="idle"
+      animate="pulse"
+      whileHover="hover"
+      onClick={handleWhatsAppClick}
+      title="Chat with us on WhatsApp"
+    >
+      <motion.div
+        className="absolute inset-0 bg-green-300/80 rounded-full"
+        animate={{ scale: shouldReduceMotion ? 1 : [1, 1.3, 1], opacity: [0.5, 0, 0.5] }}
+        transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+      />
+      <img src={whatsappIcon} alt="WhatsApp" className="relative w-14 h-14 rounded-full shadow-lg" />
+    </motion.div>
+  );
+};
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
@@ -39,7 +72,7 @@ const ContactPage = () => {
     }));
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus('submitting');
     setResponseMessage('');
@@ -56,21 +89,55 @@ const ContactPage = () => {
       const result = await response.json();
 
       if (!response.ok || !result.success) {
-        // Handle errors from the server (e.g., validation errors, server issues)
         throw new Error(result.message || 'An unknown server error occurred.');
       }
-      
-      // --- IMPROVEMENT: Handle success state ---
+
       setStatus('success');
       setResponseMessage(result.message);
-      setFormData({ name: '', reason: '', mobile: '', email: '', message: '' }); // Clear form
+      setFormData({ name: '', reason: '', mobile: '', email: '', message: '' });
+      setShowSuccessPopup(true);
 
+      // Auto-close success popup after 3 seconds
+      setTimeout(() => {
+        setShowSuccessPopup(false);
+        setStatus('idle');
+      }, 3000);
     } catch (error) {
-      // --- IMPROVEMENT: Handle network or other errors ---
       console.error('Submission error:', error);
       setStatus('error');
-      setResponseMessage(error.message || 'An error occurred. Please try again later.');
+      setResponseMessage(error instanceof Error ? error.message : 'An error occurred. Please try again later.');
     }
+  };
+
+  // Animation variants for submit button
+  const buttonVariants = {
+    idle: { scale: 1 },
+    submitting: {
+      scale: shouldReduceMotion ? 1 : [1, 1.05, 1],
+      transition: { repeat: Infinity, duration: 0.6, ease: 'easeInOut' },
+    },
+  };
+
+  // Animation variants for success popup
+  const successVariants = {
+    hidden: { opacity: 0, scale: shouldReduceMotion ? 1 : 0.8, y: shouldReduceMotion ? 0 : 50 },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      y: 0,
+      transition: {
+        duration: shouldReduceMotion ? 0 : 0.5,
+        ease: 'easeOut',
+        when: 'beforeChildren',
+        staggerChildren: 0.2,
+      },
+    },
+    exit: { opacity: 0, scale: shouldReduceMotion ? 1 : 0.8, y: shouldReduceMotion ? 0 : -50, transition: { duration: 0.3 } },
+  };
+
+  const childVariants = {
+    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: shouldReduceMotion ? 0 : 0.4 } },
   };
 
   return (
@@ -153,26 +220,31 @@ const ContactPage = () => {
                   required
                 />
               </div>
-              
-              {/* --- IMPROVEMENT: Display Success/Error Messages --- */}
-              {responseMessage && (
-                 <div className={`flex items-center gap-3 p-3 rounded-lg text-sm ${
-                    status === 'success' ? 'bg-green-900/50 text-green-300' : 'bg-red-900/50 text-red-300'
-                 }`}>
-                    {status === 'success' ? <CheckCircle size={20}/> : <XCircle size={20}/>}
-                    <span>{responseMessage}</span>
-                 </div>
+              {status === 'error' && responseMessage && (
+                <div className="flex items-center gap-3 p-3 rounded-lg text-sm bg-red-900/50 text-red-300">
+                  <XCircle size={20} />
+                  <span>{responseMessage}</span>
+                </div>
               )}
-
               <div className="pt-3">
-                <button
+                <motion.button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-orange-500 to-red-600 text-white font-semibold py-3 rounded-lg hover:from-orange-600 hover:to-red-700 transition-all duration-300 shadow-lg shadow-orange-500/30 transform hover:scale-105 disabled:opacity-60 disabled:cursor-not-allowed"
+                  variants={buttonVariants}
+                  animate={status === 'submitting' ? 'submitting' : 'idle'}
+                  className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-orange-500 to-red-600 text-white font-semibold py-3 rounded-lg hover:from-orange-600 hover:to-red-700 transition-all duration-300 shadow-lg shadow-orange-500/30 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {status === 'submitting' ? (
                     <>
-                      <Loader2 size={20} className="animate-spin" />
+                      <motion.svg
+                        className="w-5 h-5 mr-2 text-white"
+                        animate={{ rotate: shouldReduceMotion ? 0 : 360 }}
+                        transition={{ repeat: Infinity, duration: 1, ease: 'linear' }}
+                        viewBox="0 0 24 24"
+                      >
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                      </motion.svg>
                       Sending...
                     </>
                   ) : (
@@ -181,11 +253,75 @@ const ContactPage = () => {
                       Send Message
                     </>
                   )}
-                </button>
+                </motion.button>
               </div>
             </form>
           </div>
         </div>
+        <AnimatePresence>
+          {showSuccessPopup && (
+            <motion.div
+              className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-[1000]"
+              variants={{
+                hidden: { opacity: 0 },
+                visible: { opacity: 1, transition: { duration: 0.3 } },
+                exit: { opacity: 0, transition: { duration: 0.3 } },
+              }}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+            >
+              <motion.div
+                className="bg-gray-900 p-8 rounded-xl shadow-2xl w-full max-w-md text-center border border-orange-500/30"
+                variants={successVariants}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <button
+                  onClick={() => {
+                    setShowSuccessPopup(false);
+                    setStatus('idle');
+                  }}
+                  className="absolute top-4 right-4 text-gray-400 hover:text-white text-xl font-bold"
+                >
+                  <X size={24} />
+                </button>
+                <motion.div
+                  initial={{ scale: 0, rotate: shouldReduceMotion ? 0 : -180 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ duration: shouldReduceMotion ? 0 : 0.5, ease: 'easeOut' }}
+                >
+                  <CheckCircle className="text-green-500 w-16 h-16 mx-auto mb-4" />
+                </motion.div>
+                <motion.h2
+                  variants={childVariants}
+                  className="text-2xl font-bold text-white mb-2"
+                >
+                  Thank You!
+                </motion.h2>
+                <motion.p
+                  variants={childVariants}
+                  className="text-gray-300 text-sm leading-relaxed"
+                >
+                  {responseMessage || 'Your message has been sent successfully. Our team will get in touch with you soon.'}
+                </motion.p>
+                <motion.div variants={childVariants} className="mt-4">
+                  <button
+                    onClick={() => {
+                      setShowSuccessPopup(false);
+                      setStatus('idle');
+                    }}
+                    className="px-6 py-2 bg-green-600 text-white font-semibold rounded-md hover:bg-green-700 transition-all duration-300"
+                  >
+                    Close
+                  </button>
+                </motion.div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
         <section className="max-w-6xl mx-auto mt-16 md:mt-20">
           <h2 className="text-3xl font-bold text-center text-white mb-8">
             Our Location
@@ -205,6 +341,8 @@ const ContactPage = () => {
         </section>
       </main>
       <Footer />
+       {/* Add WhatsApp Icon */}
+      <WhatsAppIcon />
     </div>
   );
 };

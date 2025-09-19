@@ -14,10 +14,12 @@ import DiplomaDigitalMarketing from './components/pages/DiplomaDigitalMarketing'
 import Workshop from './components/pages/Workshop';
 import Internship from './components/pages/Internship';
 import AgenticAI from './components/pages/AgenticAI';
+import Thanjavur from './components/pages/Thanjavur.tsx';
 import About from './components/pages/About';
 import HeroFAQ from './components/HeroFAQ';
 import Contact from './components/pages/Contact';
 import Blog from './components/pages/Blog';
+import Madurai from './components/pages/Madurai';
 import Testimonials from './components/pages/Testimonials';
 import { PopupProvider, PopupForm, usePopup } from './components/pages/PopupSolution';
 
@@ -54,7 +56,8 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/blog" element={<Blog />} />
-          
+          <Route path="/madurai" element={<Madurai />} />
+          <Route path="/thanjavur" element={<Thanjavur />} />
           <Route path="/student-application" element={<StudentForm />} />
           <Route path="/community" element={<Testimonials />} />
           <Route path="/digital-marketing-course-in-trichy" element={<MastersDigitalMarketing />} />

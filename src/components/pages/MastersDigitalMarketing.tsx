@@ -1,15 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, MapPin, Clock, Users, Award, BookOpen, Target, Briefcase, Zap, Layers, Rocket, Star, Cpu, TrendingUp, ChevronDown, Play, X, ShieldCheck, Video, UserCheck } from 'lucide-react';
-import { usePopup, PopupForm } from '../pages/PopupSolution';
+import { usePopup, PopupForm, PopupProvider } from './PopupSolution'; // Adjusted import path to match your structure
 import IMG1 from '../../assets/IMG1.jpg';
+import whatsappIcon from '../../assets/whatsapp.png';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import IMG2 from '../../assets/inymart-thumnail_11zon.png';
 import IMG3 from '../../assets/IMG9.jpeg';
 import LOGO1 from '../../assets/icons/1.png';
 import LOGO2 from '../../assets/icons/2.png';
 import LOGO3 from '../../assets/icons/3.png';
+
 import LOGO4 from '../../assets/icons/4.png';
 import LOGO5 from '../../assets/icons/5.png';
 import LOGO6 from '../../assets/icons/6.png';
@@ -63,7 +66,7 @@ const Marquee = ({ children, duration = 40, direction = 'left' }) => {
         className="flex whitespace-nowrap gap-8"
         variants={marqueeVariants}
         animate="animate"
-        style={{ minWidth: '200%' }} // Ensure content is wide enough for seamless looping
+        style={{ minWidth: '200%' }}
       >
         <div className="flex gap-8 mr-8">{children}</div>
         <div className="flex gap-8">{children}</div>
@@ -91,8 +94,6 @@ const VideoPlayIcon = ({ youtubeUrl = 'https://www.youtube.com/embed/wntFLhj5iyc
 
   const handleCloseClick = () => {
     setIsVideoOpen(false);
-
-
   };
 
   return (
@@ -181,7 +182,41 @@ const VideoPlayIcon = ({ youtubeUrl = 'https://www.youtube.com/embed/wntFLhj5iyc
     </div>
   );
 };
+const WhatsAppIcon = () => {
+  const shouldReduceMotion = useReducedMotion();
 
+  const handleWhatsAppClick = () => {
+    window.open('https://wa.me/918056553322', '_blank');
+  };
+
+  const iconVariants = {
+    idle: { scale: 1 },
+    hover: { scale: shouldReduceMotion ? 1 : 1.2 },
+    pulse: {
+      scale: shouldReduceMotion ? 1 : [1, 1.15, 1],
+      transition: { duration: 1.5, repeat: Infinity, ease: 'easeInOut' },
+    },
+  };
+
+  return (
+    <motion.div
+      className="fixed bottom-6 right-6 z-[100] cursor-pointer"
+      variants={iconVariants}
+      initial="idle"
+      animate="pulse"
+      whileHover="hover"
+      onClick={handleWhatsAppClick}
+      title="Chat with us on WhatsApp"
+    >
+      <motion.div
+        className="absolute inset-0 bg-green-300/80 rounded-full"
+        animate={{ scale: shouldReduceMotion ? 1 : [1, 1.3, 1], opacity: [0.5, 0, 0.5] }}
+        transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+      />
+      <img src={whatsappIcon} alt="WhatsApp" className="relative w-14 h-14 rounded-full shadow-lg" />
+    </motion.div>
+  );
+};
 // Animated Number Component
 const AnimatedNumber = ({ value, precision = 0 }) => {
   const ref = useRef(null);
@@ -222,7 +257,9 @@ function DiplomaDigitalMarketing() {
   const { isPopupOpen, openPopup, closePopup } = usePopup();
   const [openFaq, setOpenFaq] = useState(null);
   const [isVideoOpen, setIsVideoOpen] = useState(false);
+  const [formType, setFormType] = useState('demo'); // Track form type
   const sectionRefs = useRef([]);
+
   const addToRefs = (el) => {
     if (el && !sectionRefs.current.includes(el)) {
       sectionRefs.current.push(el);
@@ -273,7 +310,7 @@ function DiplomaDigitalMarketing() {
   const stats = [
     { icon: Users, value: 10000, suffix: '+', label: 'Students Trained' },
     { icon: Award, value: 100, suffix: '%', label: 'Placement Assistance' },
-    { icon: TrendingUp, value: 12, suffix: '%', label: 'Weeks' },
+    { icon: TrendingUp, value: 12, suffix: '', label: 'Weeks' },
     { icon: Star, value: 100, suffix: '%', label: 'Student Satisfaction' },
   ];
 
@@ -312,17 +349,23 @@ function DiplomaDigitalMarketing() {
   const bottomRowLogos = toolLogos.slice(Math.ceil(toolLogos.length / 2));
 
   const faqs = [
-    { q: "What is included in Inymart Academy’s digital marketing course in Trichy?", a: "Our digital marketing course in Trichy covers SEO, SEM, social media marketing, email marketing, Google Analytics, content creation, and AI-driven tools, ensuring a comprehensive, career-focused curriculum." },
-    { q: "Why choose Inymart Academy as the best digital marketing training institute in Trichy?", a: "With a 4.9/5 rating from 215 reviews, 35+ batches trained, and 100% placement assistance, Inymart Academy offers expert-led training and hands-on projects at our Trichy location (Ayodhya Complex, Thennur High Rd)." },
+    { q: "What kind of core concepts does the digital marketing course cover?", a: "Our digital marketing course in Trichy covers SEO, SEM, social media marketing, email marketing, Google Analytics, content creation, and AI-driven tools, ensuring a comprehensive, career-focused curriculum." },
+    { q: "What topics does the Social Media Marketing Course by Inymart Academy cover?", a: "e cover everything from content planning and hashtag strategies to Instagram campaigns, Reels, and performance analytics providing hands-on training to gain social media expertise." },
     { q: "Who can enroll in the digital marketing course in Trichy at Inymart Academy?", a: "Our course is open to students, professionals, entrepreneurs, and beginners in Trichy. No prior experience is required, making it ideal for anyone looking to master digital marketing." },
-    { q: "What certifications are offered with Inymart Academy’s digital marketing course in Trichy?", a: "You’ll receive an Inymart Academy certification upon completion, plus guidance to earn globally recognized certifications from Google, HubSpot, Microsoft, and SEMrush." },
-    { q: "How long is the digital marketing course in Trichy at Inymart Academy?", a: "Our courses range from 3 to 6 months, with flexible online, offline, and weekend classes to suit your schedule at our Trichy training center." },
-    { q: "Does Inymart Academy provide placement support for its digital marketing course in Trichy?", a: "Yes, as a leading digital marketing training institute in Trichy, we offer 100% placement assistance, including resume building, interview prep, and connections to job opportunities." },
+    { q: "Will I be certified after completion of the course?", a: " You will receive a certification from our Academy along with expert guidance to earn globally recognized certification badges from Google, HubSpot, Microsoft and SEMrush You will receive a certification from our Academy along with expert guidance to earn globally recognized certification badges from Google,HubSpot, Microsoft and SEMrush" },
+    { q: "What is the time frame required for completion of the course?", a: "Our courses range from 3 to 6 months, with flexible online, offline, and weekend classes to suit your schedule at our Trichy training center." },
+    { q: "Is it true that Inymart Academy ensures 100% placement assistance?", a: "Yes, as a leading digital marketing training institute in Trichy, we offer 100% placement assistance, including resume building, interview prep, and connections to job opportunities." },
     { q: "How does Inymart Academy ensure practical training in its digital marketing course in Trichy?", a: "We emphasize hands-on learning with live projects, case studies, and tools like Google Ads, SEMrush, and Canva, preparing you for real-world digital marketing roles." },
-    { q: "What is the fee for the digital marketing course in Trichy at Inymart Academy?", a: "Our courses are affordably priced with flexible payment options. Contact us via https://inymartacademy.com or visit our Trichy office for detailed fee information." },
-    { q: "Can I take the digital marketing course in Trichy online or offline?", a: "Inymart Academy offers both online and offline digital marketing courses in Trichy, with interactive sessions to ensure effective learning in either format." },
-    { q: "How can I enroll in Inymart Academy’s digital marketing course in Trichy?", a: "Visit https://inymartacademy.com, fill out the inquiry form, or stop by our office at No.17, C3, 3rd Floor, Ayodhya Complex, Thennur High Rd, Trichy, to book a demo or enroll." },
+    { q: "How expensive is the fee structure for the digital marketing course at Inymart Academy?", a: "Our courses are affordably priced with flexible payment options. For further queries, visit https://inymartacademy.com or contact our head office" },
+    { q: "Are online classes available at Inymart Academy?", a: "Yes, We offer both online and offline digital marketing courses in Trichy with interactive sessions to ensure effective learning " },
+    { q: "How can I enroll in a digital marketing course at Inymart Academy?", a: "You can book a free demo class or enroll online through https://inymartacademy.com or visit our head office at No.17, C3, Third Floor, Ayodhya Complex, Thennur High Road, Trichy. "},
+    { q: " Who can benefit from Inymart Academy's digital marketing training?", a: "Anyone can! Our courses are designed for students, job seekers, business owners and professionalslooking to master digital marketing skills and advance their careers in today's growing digital landscape."},
   ];
+
+  const handleOpenPopup = (type) => {
+    setFormType(type);
+    openPopup();
+  };
 
   return (
     <div className="min-h-screen bg-black text-white overflow-x-hidden">
@@ -405,15 +448,15 @@ function DiplomaDigitalMarketing() {
               <div className="flex flex-col sm:flex-row gap-4 mt-8">
                 <button
                   className="flex items-center justify-center gap-3 bg-gradient-to-r from-[#ff7a00] to-[#ff3a00] text-white px-8 py-3 rounded-full shadow-lg hover:scale-105 transition-transform duration-300"
-                  onClick={openPopup}
+                  onClick={() => handleOpenPopup('demo')}
                 >
                   Book your free demo class <ArrowRight className="w-5 h-5" />
                 </button>
                 <button
                   className="flex items-center justify-center gap-3 border-2 border-orange-700 text-orange-100 px-8 py-3 rounded-full hover:bg-white/10 transition-colors duration-300"
-                  onClick={openPopup}
+                  onClick={() => handleOpenPopup('syllabus')}
                 >
-                  Book Free Counseling
+                  Download Syllabus
                 </button>
               </div>
             </div>
@@ -486,12 +529,12 @@ function DiplomaDigitalMarketing() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
-              { icon: Layers, title: 'Holistic Skill-Building', desc: 'From SEO secrets to viral social media hacks—master it all in one immersive journey.' },
-              { icon: Award, title: 'Certifications That Count', desc: 'Dual badges from industry giants, plus our exclusive Trichy Digital Pro certification.' },
-              { icon: Rocket, title: 'Fast-Track to Success', desc: 'Become job-ready in 4 months with a powerful portfolio that wows recruiters from day one.' },
-              { icon: Clock, title: 'Flexible Freedom', desc: 'Access 50+ on-demand modules for anytime learning, ideal for Tamilnadu\'s busy bees.' },
-              { icon: Briefcase, title: 'Freelance Freedom Kit', desc: 'Get equipped with powerful tools for automation and proven client-winning strategies.' },
-              { icon: Star, title: 'Rave Reviews from Real People', desc: '4.9+ stars from 800+ Trichy voices who say our practical training is unmatched.' }
+              { icon: Layers, title: 'Building Skills that Last', desc: ' From SEO secrets to social media hacks - Master it all in one remarkable journey' },
+              { icon: Award, title: 'Get Certified. Get Hired!', desc: 'Dual badges from Industry Giants along with our exclusive Trichy. Digital Pro Certification' },
+              { icon: Rocket, title: 'Become Future-Ready', desc: 'Become job-ready in 4 months with a powerful portfolio that leaves recruiters in awe.' },
+              { icon: Clock, title: 'Learning made Flexible ', desc: 'Access 50+ on-demand modules with flexibility for learning anytime and anywhere' },
+              { icon: Briefcase, title: 'Win Clients with Ease', desc: 'Get equipped with powerful automation tools and client winning tactics that drive results.' },
+              { icon: Star, title: ' The Real Reviews', desc: ' Rated 5 stars by 800+ learners in Trichy, our training continues to yield real result.' }
             ].map((card, i) => (
               <div key={i} className="bg-gradient-to-br from-gray-900 to-black p-6 rounded-xl border border-yellow-700/70 hover:border-red-500/100 shadow-2xl transition-all duration-300 hover:-translate-y-2 animate-in">
                 <card.icon className="w-10 h-10 text-orange-400 mb-4" />
@@ -505,7 +548,7 @@ function DiplomaDigitalMarketing() {
               1,000+ Trichy Careers Ignited – Yours Could Be Next!
             </h3>
             <button
-              onClick={openPopup}
+              onClick={() => handleOpenPopup('demo')}
               className="bg-gradient-to-r from-[#ff7a00] to-[#ff3a00] text-white px-10 py-4 rounded-full font-semibold hover:scale-105 transition-transform shadow-lg hover:shadow-orange-500/40 text-lg"
             >
               Claim Your Spot and Ignite Your Potential
@@ -600,7 +643,7 @@ function DiplomaDigitalMarketing() {
                 <div className="space-y-4">
                   <h3 className="text-3xl font-bold text-white">{career.title}</h3>
                   <p className="text-lg text-orange-100/80 leading-relaxed">{career.desc}</p>
-                  <button className="text-orange-400 font-semibold inline-flex items-center gap-2 group" onClick={openPopup}>
+                  <button className="text-orange-400 font-semibold inline-flex items-center gap-2 group" onClick={() => handleOpenPopup('demo')}>
                     Learn More <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </button>
                 </div>
@@ -658,10 +701,16 @@ function DiplomaDigitalMarketing() {
             Join 1,000+ successful graduates. With flexible payment options and our placement promise, your success story is waiting to be written.
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center animate-in">
-            <button className="bg-gradient-to-r from-[#ff7a00] to-[#ff3a00] text-white px-10 py-4 rounded-full font-semibold hover:scale-105 transition-transform shadow-lg hover:shadow-orange-500/40 text-lg" onClick={openPopup}>
+            <button
+              className="bg-gradient-to-r from-[#ff7a00] to-[#ff3a00] text-white px-10 py-4 rounded-full font-semibold hover:scale-105 transition-transform shadow-lg hover:shadow-orange-500/40 text-lg"
+              onClick={() => handleOpenPopup('demo')}
+            >
               Book Your Free Demo Class
             </button>
-            <button className="border-2 border-orange-400 text-orange-100 px-10 py-4 rounded-full font-semibold hover:bg-orange-400 hover:text-black transition-all duration-300 text-lg" onClick={openPopup}>
+            <button
+              className="border-2 border-orange-400 text-orange-100 px-10 py-4 rounded-full font-semibold hover:bg-orange-400 hover:text-black transition-all duration-300 text-lg"
+              onClick={() => handleOpenPopup('syllabus')}
+            >
               Download Syllabus
             </button>
           </div>
@@ -669,11 +718,17 @@ function DiplomaDigitalMarketing() {
       </section>
 
       <Footer />
-      <PopupForm isOpen={isPopupOpen} onClose={closePopup} />
+      <PopupForm isOpen={isPopupOpen} onClose={closePopup} formType={formType} />
+      {/* Add WhatsApp Icon */}
+      <WhatsAppIcon />
     </div>
   );
 }
 
 export default function App() {
-  return <DiplomaDigitalMarketing />;
+  return (
+    <PopupProvider>
+      <DiplomaDigitalMarketing />
+    </PopupProvider>
+  );
 }

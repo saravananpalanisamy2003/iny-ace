@@ -20,6 +20,8 @@ import community14 from '../../assets/IMG14_.jpeg';
 import community15 from '../../assets/IMG15_.jpeg';
 import community16 from '../../assets/IMG16_.jpeg';
 import community17 from '../../assets/IMG17_.jpeg';
+import whatsappIcon from '../../assets/whatsapp.png';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 
 // --- MOCK DATA (Unchanged) --- //
 const galleryImages = [
@@ -38,7 +40,41 @@ const galleryImages = [
     { id: 13, src: community16, alt: '' },
     { id: 14, src: community17, alt: '' }
 ];
+const WhatsAppIcon = () => {
+  const shouldReduceMotion = useReducedMotion();
 
+  const handleWhatsAppClick = () => {
+    window.open('https://wa.me/918056553322', '_blank');
+  };
+
+  const iconVariants = {
+    idle: { scale: 1 },
+    hover: { scale: shouldReduceMotion ? 1 : 1.2 },
+    pulse: {
+      scale: shouldReduceMotion ? 1 : [1, 1.15, 1],
+      transition: { duration: 1.5, repeat: Infinity, ease: 'easeInOut' },
+    },
+  };
+
+  return (
+    <motion.div
+      className="fixed bottom-6 right-6 z-[100] cursor-pointer"
+      variants={iconVariants}
+      initial="idle"
+      animate="pulse"
+      whileHover="hover"
+      onClick={handleWhatsAppClick}
+      title="Chat with us on WhatsApp"
+    >
+      <motion.div
+        className="absolute inset-0 bg-green-300/80 rounded-full"
+        animate={{ scale: shouldReduceMotion ? 1 : [1, 1.3, 1], opacity: [0.5, 0, 0.5] }}
+        transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+      />
+      <img src={whatsappIcon} alt="WhatsApp" className="relative w-14 h-14 rounded-full shadow-lg" />
+    </motion.div>
+  );
+};
 const successStories = [
     {
         name: 'Sunrise Brew Co.',
@@ -327,6 +363,8 @@ export default function App() {
             </main>
             <PopupForm isOpen={isPopupOpen} onClose={closePopup} />
             <Footer />
+            {/* Add WhatsApp Icon */}
+      <WhatsAppIcon />
         </div>
     );
 }

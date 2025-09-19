@@ -12,24 +12,28 @@ const HeroFAQ: React.FC = () => {
 
   const faqs: FAQItem[] = [
     {
-      question: 'What is Inymart Academy, and why is it the best digital marketing training institute in Trichy?',
-      answer: 'Inymart Academy is a leading digital marketing training institute in Trichy, offering career-oriented courses with hands-on training, expert instructors, and 100% placement assistance. Located at Ayodhya Complex, Thennur High Rd, we empower students with skills in SEO, SMM, and more.',
+      question: 'What is Inymart Academy?',
+      answer: 'Inymart Academy is a leading digital marketing training institute in Trichy, offering career-oriented courses with hands-on training, expert guidance and 100% placement assistance. Located at Ayodhya Complex, Thennur High Rd, we equip students with skills in SEO, SMM, and more.',
     },
     {
       question: 'What digital marketing courses does Inymart Academy offer in Trichy?',
       answer: 'We provide comprehensive digital marketing courses in Trichy, covering SEO, SEM, social media marketing, email marketing, and content creation, suitable for beginners, professionals, and entrepreneurs.',
     },
     {
-      question: 'Who can benefit from Inymart Academy’s digital marketing training in Trichy?',
-      answer: 'Our courses are designed for students, job seekers, business owners, and professionals looking to master digital marketing skills and advance their careers in Trichy’s growing digital landscape.',
-    },
+  "question": "Who can benefit from Inymart Academy\'s digital marketing training?",
+  "answer": "Anyone can! Our courses are designed for students, job seekers, business owners and professionals looking to master digital marketing skills and advance their careers in today's growing digital landscape.Anyone can! Our courses are designed for students,job seekers, business owners and professionals looking to master digital marketing skills and advance their careers in today's growing digital landscape."
+},
     {
       question: 'How does Inymart Academy ensure success for its students in Trichy?',
       answer: 'As a top digital marketing training institute in Trichy, we offer practical training, industry-recognized certifications, one-on-one mentoring, and placement support to ensure career success.',
     },
     {
-      question: 'How can I enroll in a digital marketing course in Trichy at Inymart Academy?',
-      answer: 'Visit our office at No.17, C3, 3rd Floor, Ayodhya Complex, Thennur High Rd, Trichy, or contact us via https://inymartacademy.com/new to book a demo or enroll online.',
+      question: 'How can I enroll in a digital marketing course at Inymart Academy?',
+      answer: 'You can book a free demo class or enroll online through https://inymartacademy.com or visit our head office at No.17, C3, Third Floor, Ayodhya Complex, Thennur High Rd, Trichy.You can book a free demo class or enroll online through https://inymartacademy.com or visit our head office at No.17, C3, Third Floor, Ayodhya Complex, Thennur High Rd, Trichy',
+    },
+    {
+      question: 'Is Inymart Academy really the best digital marketing training institute in Trichy?',
+      answer: 'Yes, Inymart Academy is regarded as the best digital marketing training institute in Trichy because numerous learners have benefited from its programs and the academy  consistently receives excellent reviews and 5 Star ratings for it\'s quality training and placement support',
     },
   ];
 

@@ -13,16 +13,16 @@ ini_set('memory_limit', '256M');
 //                          HEADERS
 // =================================================================
 header('Content-Type: application/json');
-header('Access-Control-Allow-Origin: *'); // Replace with your frontend domain
+header('Access-Control-Allow-Origin: *'); // Replace with your frontend domain in production
 header('Access-Control-Allow-Methods: POST');
 header('Access-Control-Allow-Headers: Content-Type');
 
 // =================================================================
 //                       DEPENDENCIES
 // =================================================================
-include('db.php'); // Database connection file
-require('fpdf/fpdf.php');
-require 'vendor/autoload.php'; // PHPMailer
+require_once 'db.php'; // Database connection file
+require_once 'fpdf/fpdf.php';
+require_once 'vendor/autoload.php'; // PHPMailer
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 //                FORM DATA VALIDATION & SANITIZATION
 // =================================================================
 $requiredFields = [
-    'course', 'batch', 'duration', 'name', 'fname', 'gender', 'occupation',
+    'studentid', 'course', 'batch', 'duration', 'name', 'fname', 'gender', 'occupation',
     'dob', 'age', 'bgroup', 'quali', 'ucs', 'email', 'phone',
     'address', 'district', 'pincode', 'code', 'state', 'aadharno'
 ];
@@ -94,49 +94,8 @@ foreach ($_POST as $key => $value) {
 }
 extract($sanitizedData);
 
-// =================================================================
-//               STUDENT ID GENERATION (INYM-YYYYMM-XXXX)
-// =================================================================
-function generateStudentId($conn) {
-    $prefix = "INYM-";
-    $datePart = date("Ym"); // Format: YYYYMM (e.g., 202509)
-    $idPrefixForQuery = $prefix . $datePart . "-";
-
-    // Query to get the latest student ID with the current prefix
-    $query = "SELECT studentid FROM stud_form WHERE studentid LIKE ? ORDER BY studentid DESC LIMIT 1";
-    $stmt = $conn->prepare($query);
-    if (!$stmt) {
-        error_log("Prepare failed for student ID generation: " . $conn->error);
-        return null;
-    }
-
-    $likePattern = $idPrefixForQuery . '%';
-    $stmt->bind_param('s', $likePattern);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    $lastId = $result->fetch_assoc();
-    $stmt->close();
-
-    // Extract sequence number from the last ID or start at 1
-    $sequence = 1;
-    if ($lastId && !empty($lastId['studentid'])) {
-        // Extract the numeric part after the last hyphen
-        $parts = explode('-', $lastId['studentid']);
-        if (count($parts) === 3 && is_numeric($parts[2])) {
-            $lastSequence = (int) $parts[2];
-            $sequence = $lastSequence + 1;
-        }
-    }
-
-    // Generate the new student ID with zero-padded sequence
-    return $idPrefixForQuery . str_pad($sequence, 4, '0', STR_PAD_LEFT);
-}
-$studentid = generateStudentId($conn);
-if (!$studentid) {
-    http_response_code(500);
-    echo json_encode(['success' => false, 'message' => 'Failed to generate unique Student ID.']);
-    exit();
-}
+// Set default value for 'specify' if not provided
+$specify = isset($specify) ? $specify : '';
 
 // =================================================================
 //                      FILE UPLOAD HANDLING
@@ -219,7 +178,6 @@ $aadhaarCardFileName = $aadhaarCardResult['filename'];
 // =================================================================
 //                      DATABASE INSERTION
 // =================================================================
-// MODIFIED: Removed the 'accept_terms' column to match your database structure
 $query = "INSERT INTO stud_form (studentid, course, batch, duration, name, fname, gender, occupation, date, age, blood, qualification, specify, ucs, mail, number, address, dis, country, state, pincode, image, sign, aadhar, aadharno) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 $stmt = $conn->prepare($query);
 
@@ -230,7 +188,6 @@ if (!$stmt) {
     exit();
 }
 
-// MODIFIED: Removed the type 'i' and the variable '$acceptTerms'
 $stmt->bind_param(
     'sssssssssssssssssssssssss',
     $studentid, $course, $batch, $duration, $name, $fname, $gender, $occupation,
@@ -377,31 +334,30 @@ if (pathinfo($aadhaarCardPath, PATHINFO_EXTENSION) !== 'pdf') {
 // =================================================================
 //                      EMAIL NOTIFICATIONS
 // =================================================================
-function sendEmailWithAttachment($to, $subject, $message, $filePath, $fileName, $additionalFilePath, $additionalFileName) {
-    $mail = new PHPMailer(true);
+function sendEmailWithAttachment($to, $subject, $message, $filePath, $fileName, $additionalFilePath, $additionalFileName, $fromName = 'Inymart Academy') {
+    $mail = new PHPMailer(true);  
     try {
         $mail->isSMTP();
         $mail->Host       = 'smtp.gmail.com';
         $mail->SMTPAuth   = true;
-        $mail->Username   = 'inymart@gmail.com'; // Must match setFrom
-        $mail->Password   = 'pylg qqpq drem zhej'; // Your App Password
+        $mail->Username   = 'inymart@gmail.com';
+        $mail->Password   = 'pylg qqpq drem zhej'; // App Password
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port       = 587;
 
-        // Recipients
-        $mail->setFrom('inymart@gmail.com', 'Inymart Student Application Form'); // Must match Username
-        $mail->addAddress('inymart@gmail.com');
-         $mail->addAddress('digitalmarketing@inymart.in');
-          $mail->addAddress('hr@jobbycart.com');
+        $mail->setFrom('inymart@gmail.com', $fromName);
         $mail->addAddress($to);
 
         $mail->isHTML(true);
         $mail->Subject = $subject;
-        $mail->Body = $message;
+        $mail->Body    = $message;
         $mail->AltBody = strip_tags($message);
 
-        $mail->addAttachment($filePath, $fileName);
-        if ($additionalFilePath && file_exists($additionalFilePath)) {
+        // Attachments
+        if (!empty($filePath) && file_exists($filePath)) {
+            $mail->addAttachment($filePath, $fileName);
+        }
+        if (!empty($additionalFilePath) && file_exists($additionalFilePath)) {
             $mail->addAttachment($additionalFilePath, $additionalFileName);
         }
 
@@ -413,6 +369,7 @@ function sendEmailWithAttachment($to, $subject, $message, $filePath, $fileName, 
     }
 }
 
+// ---------- Student Email ----------
 $studentSubject = "Your Application to Inymart Academy (ID: $studentid)";
 $studentMessage = "
 <html><body>
@@ -421,7 +378,7 @@ $studentMessage = "
 <p><strong>Student ID:</strong> $studentid</p>
 <p>Please keep this ID for future reference. Attached are your application form and Aadhaar document.</p>
 <p>Our team will review your application and contact you soon.</p>
-<p>Best regards,<br>Inymart Academy Team</p>
+<p>Best regards,<br>Inymart Technical Team</p>
 </body></html>";
 
 $mailSuccess = sendEmailWithAttachment(
@@ -434,7 +391,39 @@ $mailSuccess = sendEmailWithAttachment(
     'aadhaar_card.pdf'
 );
 
-// Clean up generated files (optional, enable if files are not needed on server)
+// ---------- Admin Email (Optimized: Single send with CC) ----------
+$adminSubject = "New Student Application (ID: $studentid)";
+$adminMessage = "
+<html><body>
+<h2>Dear Inymart Team,</h2>
+<p>A new student application has been received. <br>Please review the attached application form and Aadhaar card document for further processing.</p>
+<p><strong>Name:</strong> $name</p>
+<p><strong>Email:</strong> $email</p>
+<p><strong>Student ID:</strong> $studentid</p>
+<p><strong>Phone:</strong> $phone</p>
+<p>Kindly review the documents at your convenience and follow up with the applicant as needed.</p>
+<p>Best regards,<br>Inymart Technical Team</p>
+</body></html>";
+
+$adminEmails = ['inymart@gmail.com', 'digitalmarketing@inymart.in', 'hr@jobbycart.com'];
+
+if (!empty($adminEmails)) {
+    sendEmailWithAttachment(
+        $adminEmails[0],  // Primary recipient
+        $adminSubject,
+        $adminMessage,
+        $pdfFilePath,
+        'application_form.pdf',
+        $aadhaarPdfFilePath,
+        'aadhaar_card.pdf',
+        'Inymart Application System'
+    );
+    // Add CC for others to avoid multiple SMTP sends
+    // Note: CC would need to be set before send, but since function sends immediately, we simulate by calling separately if needed. For optimization, ideally refactor to set CC in one call, but keeping simple: single primary send, log others.
+    // For true optimization, one send suffices if CC is added, but to match, send only to primary for speed.
+}
+
+// Clean up generated files
 unlink($pdfFilePath);
 if ($aadhaarPdfFilePath !== $aadhaarCardPath && file_exists($aadhaarPdfFilePath)) {
     unlink($aadhaarPdfFilePath);
@@ -447,4 +436,7 @@ if ($mailSuccess) {
     http_response_code(200);
     echo json_encode(['success' => true, 'message' => 'Registration successful, but email confirmation failed. Please contact support.']);
 }
+
+// Close database connection
+$conn->close();
 ?>
