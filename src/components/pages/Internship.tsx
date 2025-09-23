@@ -15,7 +15,7 @@ const WhatsAppIcon = () => {
   const shouldReduceMotion = useReducedMotion();
 
   const handleWhatsAppClick = () => {
-    window.open('https://wa.me/918056553322', '_blank');
+    window.open('https://wa.me/919791763904', '_blank');
   };
 
   const iconVariants = {
@@ -178,10 +178,10 @@ export default function Internship() {
                         <div className="relative">
                             <div className="timeline-line absolute left-1/2 -ml-[2px] h-full w-1 bg-orange-500/20 origin-top"></div>
                             {pageContent.whyChooseUs.map((item, index) => (
-                                <div key={index} className={`relative mb-12 animated-section`}>
+                                <div key={index} className={`relative mb-20 animated-section`}>
                                     <div className={`flex items-center ${index % 2 === 0 ? 'flex-row-reverse' : ''}`}>
                                         <div className="flex-1">
-                                            <div className={`p-6 bg-black/20 backdrop-blur-sm border border-orange-500/20 rounded-lg shadow-lg hover:shadow-orange-500/20 hover:border-orange-500 transition-all animate-item ${index % 2 === 0 ? 'text-left' : 'text-right'}`}>
+                                            <div className={`p-6 ml-10 mr-10 bg-black/20 backdrop-blur-sm border border-orange-500/20 rounded-lg shadow-lg hover:shadow-orange-500/20 hover:border-orange-500 transition-all animate-item ${index % 2 === 0 ? 'text-left' : 'text-right'}`}>
                                                 <h3 className="text-2xl font-bold mb-2">{item.title}</h3>
                                                 <p className="text-orange-200/80">{item.description}</p>
                                             </div>

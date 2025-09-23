@@ -6,11 +6,11 @@ import Header from '../Header';
 import Footer from '../Footer';
 import IMG10 from '../../assets/IMG16.jpeg' 
 import { usePopup, PopupForm } from '../pages/PopupSolution';
-import IMG11 from '../../assets/IMG17.jpeg'
+import IMG11 from '../../assets/bg4.jpg'
 import IMG12 from '../../assets/IMG18.jpeg'
 import IMG13 from '../../assets/IMG19.jpeg'
 import IMG14 from '../../assets/IMG2.jpg'
-import IMG15 from '../../assets/IMG12.jpeg'
+import IMG15 from '../../assets/bg3.jpg'
 import whatsappIcon from '../../assets/whatsapp.png';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 
@@ -19,7 +19,7 @@ const WhatsAppIcon = () => {
   const shouldReduceMotion = useReducedMotion();
 
   const handleWhatsAppClick = () => {
-    window.open('https://wa.me/918056553322', '_blank');
+    window.open('https://wa.me/919791763904', '_blank');
   };
 
   const iconVariants = {

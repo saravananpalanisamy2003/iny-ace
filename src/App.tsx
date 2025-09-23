@@ -15,7 +15,7 @@ import Workshop from './components/pages/Workshop';
 import Internship from './components/pages/Internship';
 import AgenticAI from './components/pages/AgenticAI';
 import Thanjavur from './components/pages/Thanjavur.tsx';
-import About from './components/pages/About';
+
 import HeroFAQ from './components/HeroFAQ';
 import Contact from './components/pages/Contact';
 import Blog from './components/pages/Blog';
@@ -53,7 +53,6 @@ function App() {
       <Router basename='/'>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/madurai" element={<Madurai />} />

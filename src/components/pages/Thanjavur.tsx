@@ -1,8 +1,9 @@
 import React, { useEffect, useRef } from 'react';
-import { FaPlayCircle, FaStar, FaGoogle, FaArrowRight, FaUserTie, FaPencilRuler, FaChartLine, FaBullhorn, FaPhoneAlt, FaAward, FaRobot, FaLanguage, FaGlobe, FaClock } from 'react-icons/fa';
+import { FaPlayCircle, FaStar, FaGoogle, FaArrowRight, FaUserTie, FaPencilRuler, FaChartLine, FaBullhorn, FaPhoneAlt, FaAward, FaRobot, FaLanguage, FaGlobe, FaClock, FaLaptopCode } from 'react-icons/fa';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import madhu from '../../assets/hr.png';
+import hero from '../../assets/location-hero.jpg';
 import ceo from '../../assets/ceo.png';
 import shan from '../../assets/shan.png';
 import deen from '../../assets/deen.png';
@@ -479,7 +480,7 @@ const InymartAcademy = () => {
             </div>
             <div className="w-full lg:w-1/2 relative flex justify-center items-center">
               <div className="relative w-full md:right-[-50px] max-w-lg aspect-square  rounded-[80px] rotate-45  border border-orange-200/50">
-                <img src="https://images.pexels.com/photos/5490276/pexels-photo-5490276.jpeg" alt="Young professional working on digital marketing" className="absolute w-full h-full object-cover rounded-3xl -rotate-45 border border-white/20" />
+                <img src={hero} alt="Young professional working on digital marketing" className="absolute w-full h-full object-cover rounded-3xl -rotate-45 border border-white/20" />
               </div>
               <div className="absolute top-1/2 left-0 w-48 h-20 bg-white/95 rounded-2xl shadow-xl -translate-x-1/4 -translate-y-1/2 p-4 text-center border border-orange-200/50">
                 <p className="font-bold text-3xl text-orange-600">100%</p>
@@ -518,9 +519,9 @@ const InymartAcademy = () => {
                 </p>
                 <div className="space-y-6 max-w-md mx-auto lg:mx-0">
                   {[
-                    { icon: <FaStar />, title: '100% Placement Assistance', text: 'Support until you land your dream job.' },
-                    { icon: <span>🌐</span>, title: 'Learn in Tamil', text: 'Master digital marketing in your native language for better understanding.' },
-                    { icon: <span>🤝</span>, title: 'Trusted by 2000+ Alumni', text: 'Join a thriving community of successful graduates.' },
+                    { icon: <FaStar className="text-2xl"  />, title: '100% Placement Assistance', text: 'Support until you land your dream job.' },
+                    { icon: <FaRobot  className="text-2xl" />, title: 'Learn in Tamil', text: 'Master digital marketing in your native language for better understanding.' },
+                    { icon: <FaLaptopCode  className="text-2xl" />, title: 'Trusted by 2000+ Alumni', text: 'Join a thriving community of successful graduates.' },
                   ].map((item, index) => (
                     <div key={index} className="card bg-white/95 backdrop-blur-sm p-6 rounded-xl shadow-md border border-orange-300/60 flex items-start hover:shadow-lg transition-shadow duration-300">
                       <div className="bg-gradient-to-br from-orange-500 to-amber-600 p-3 rounded-full mr-4 text-white shadow-md flex-shrink-0">
@@ -538,9 +539,9 @@ const InymartAcademy = () => {
                 <div className="relative w-full">
                   <div className="relative w-full aspect-square bg-gradient-to-br from-orange-400/50 to-amber-500/50 rounded-[40px] rotate-0 shadow-md overflow-hidden border border-orange-300/60">
                     <img
-                      src="https://images.pexels.com/photos/3184455/pexels-photo-3184455.jpeg"
+                      src="https://images.pexels.com/photos/6476808/pexels-photo-6476808.jpeg"
                       alt="Student learning online"
-                      className="absolute w-full h-full object-cover rounded-[40px] -rotate-3 scale-105 border border-white/10"
+                      className="absolute w-full h-full object-cover rounded-[40px]  scale-105 border border-white/10"
                     />
                   </div>
                 </div>

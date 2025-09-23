@@ -33,7 +33,7 @@ const WhatsAppIcon = () => {
   const shouldReduceMotion = useReducedMotion();
 
   const handleWhatsAppClick = () => {
-    window.open('https://wa.me/918056553322', '_blank');
+    window.open('https://wa.me/919791763904', '_blank');
   };
 
   const iconVariants = {

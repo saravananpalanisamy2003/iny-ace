@@ -38,7 +38,7 @@ import LOGO25 from '../../assets/icons/25.png';
 import LOGO26 from '../../assets/icons/26.png';
 import LOGO27 from '../../assets/icons/27.png';
 import LOGO28 from '../../assets/icons/28.png';
-import IMG4 from '../../assets/bg7.jpg';
+import IMG4 from '../../assets/bg1.jpg';
 import Footer from '../Footer';
 import Header from '../Header';
 
@@ -186,7 +186,7 @@ const WhatsAppIcon = () => {
   const shouldReduceMotion = useReducedMotion();
 
   const handleWhatsAppClick = () => {
-    window.open('https://wa.me/918056553322', '_blank');
+    window.open('https://wa.me/919791763904', '_blank');
   };
 
   const iconVariants = {
@@ -350,12 +350,12 @@ function DiplomaDigitalMarketing() {
 
   const faqs = [
     { q: "What kind of core concepts does the digital marketing course cover?", a: "Our digital marketing course in Trichy covers SEO, SEM, social media marketing, email marketing, Google Analytics, content creation, and AI-driven tools, ensuring a comprehensive, career-focused curriculum." },
-    { q: "What topics does the Social Media Marketing Course by Inymart Academy cover?", a: "e cover everything from content planning and hashtag strategies to Instagram campaigns, Reels, and performance analytics providing hands-on training to gain social media expertise." },
+    { q: "What makes Inymart Academy's digital marketing courses stand out from other institutes?", a: " We offer extensive training through expert-led sessions, hands-on-experience and 100% guarenteed placement support helping learners build both skills and a career. We offer extensive training through expert-led sessions,hands-on-experience and 100% guarenteed placement support helping learners build both skills and a career" },
     { q: "Who can enroll in the digital marketing course in Trichy at Inymart Academy?", a: "Our course is open to students, professionals, entrepreneurs, and beginners in Trichy. No prior experience is required, making it ideal for anyone looking to master digital marketing." },
     { q: "Will I be certified after completion of the course?", a: " You will receive a certification from our Academy along with expert guidance to earn globally recognized certification badges from Google, HubSpot, Microsoft and SEMrush You will receive a certification from our Academy along with expert guidance to earn globally recognized certification badges from Google,HubSpot, Microsoft and SEMrush" },
     { q: "What is the time frame required for completion of the course?", a: "Our courses range from 3 to 6 months, with flexible online, offline, and weekend classes to suit your schedule at our Trichy training center." },
     { q: "Is it true that Inymart Academy ensures 100% placement assistance?", a: "Yes, as a leading digital marketing training institute in Trichy, we offer 100% placement assistance, including resume building, interview prep, and connections to job opportunities." },
-    { q: "How does Inymart Academy ensure practical training in its digital marketing course in Trichy?", a: "We emphasize hands-on learning with live projects, case studies, and tools like Google Ads, SEMrush, and Canva, preparing you for real-world digital marketing roles." },
+    { q: " Is the course only about understanding the concepts or actually applying them?", a: "We emphasize hands-on learning with live projects, case studies, and tools like Google Ads, SEMrush, and Canva, preparing you for real-world digital marketing roles." },
     { q: "How expensive is the fee structure for the digital marketing course at Inymart Academy?", a: "Our courses are affordably priced with flexible payment options. For further queries, visit https://inymartacademy.com or contact our head office" },
     { q: "Are online classes available at Inymart Academy?", a: "Yes, We offer both online and offline digital marketing courses in Trichy with interactive sessions to ensure effective learning " },
     { q: "How can I enroll in a digital marketing course at Inymart Academy?", a: "You can book a free demo class or enroll online through https://inymartacademy.com or visit our head office at No.17, C3, Third Floor, Ayodhya Complex, Thennur High Road, Trichy. "},
@@ -366,6 +366,44 @@ function DiplomaDigitalMarketing() {
     setFormType(type);
     openPopup();
   };
+
+  const careerData = [
+    {
+      focus: 'Search and Paid Media',
+      roles: ['SEO Specialist', 'SEM Specialist', 'PPC Specialist'],
+      description: 'Optimizing Websites, Running paid campaigns',
+    },
+    {
+      focus: 'Social Media and Content',
+      roles: ['Social Media Manager', 'Content Strategist', 'Copywriter', 'Influencer Marketing Manager'],
+      description: 'Creating and managing content, campaigns, and engagement',
+    },
+    {
+      focus: 'Email & CRM',
+      roles: ['Email Marketing Specialist', 'Marketing Automation Specialist', 'CRM Manager'],
+      description: 'Managing email campaigns, automation and customer relationships',
+    },
+    {
+      focus: 'Analytics and Data',
+      roles: ['Digital Marketing Analyst', 'Web Analyst', 'CRO Specialist'],
+      description: 'Tracking data, analyzing performance, improving conversions',
+    },
+    {
+      focus: 'Paid Advertising',
+      roles: ['Paid Media Strategist', 'Affiliate Marketing Manager'],
+      description: 'Driving traffic, user acquisition and revenue growth',
+    },
+    {
+      focus: 'Strategy and Management',
+      roles: ['Digital Marketing Manager', 'Brand Manager', 'E-Commerce Marketing Manager', 'Product Marketing Manager'],
+      description: 'Monitoring and Improving Campaigns, Strategies and DigitalBrand Presence',
+    },
+    {
+      focus: 'Specialised Roles',
+      roles: ['AI Marketing Specialist', 'Video Marketing Specialist', 'Voice and Visual Search Specialist', 'UX/ UI Marketing Specialist', 'App Marketing Manager'],
+      description: 'Specialised digital roles using emerging tools and platforms',
+    },
+  ];
 
   return (
     <div className="min-h-screen bg-black text-white overflow-x-hidden">
@@ -574,7 +612,7 @@ function DiplomaDigitalMarketing() {
               { icon: TrendingUp, title: 'PPC & SEM', desc: 'Run profitable ad campaigns with confidence.' },
               { icon: Briefcase, title: 'Career Development', desc: 'Portfolio building, interviews, and job placement.' }
             ].map((module, i) => (
-              <div key={i} className={`flex md:items-center mb-12 animate-in ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
+              <div key={i} className={`flex md:items-center mb-14 lg:mb-[150px] animate-in ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
                 <div className="hidden md:flex w-1/2">
                   <div className={`w-full flex ${i % 2 === 0 ? 'justify-end pr-8' : 'justify-start pl-8'}`}>
                     <div className="bg-black/30 border border-white/50 backdrop-blur-sm p-6 rounded-lg w-full max-w-sm">
@@ -627,28 +665,45 @@ function DiplomaDigitalMarketing() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-white mb-4">Your Future Career Awaits</h2>
-            <p className="text-xl text-orange-100/80 max-w-3xl mx-auto">Step into high-demand roles and launch a career that's both fulfilling and future-proof.</p>
+            <p className="text-xl text-orange-100/80 max-w-3xl mx-auto">Step into high-demand roles and launch a career that's both fulfilling and future-proof. Each focus area in our course prepares you for specific professional roles in digital marketing.</p>
           </div>
-          <div className="space-y-16">
-            {[
-              { img: "https://images.pexels.com/photos/6476254/pexels-photo-6476254.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2", title: "SEO & SEM Specialist", desc: "Become the expert that businesses rely on to get discovered online. Master the art and science of ranking on search engines and managing paid campaigns." },
-              { img: "https://images.pexels.com/photos/265087/pexels-photo-265087.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2", title: "Social Media & Content Marketer", desc: "Craft compelling stories and build vibrant online communities. Learn to create content that not only engages but also converts followers into loyal customers." },
-              { img: "https://images.pexels.com/photos/5905709/pexels-photo-5905709.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2", title: "Digital Marketing Manager", desc: "Lead the charge by developing and executing comprehensive digital strategies. This role is your opportunity to oversee entire campaigns and drive business growth." }
-            ].map((career, i) => (
-              <div key={i} className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center animate-in ${i % 2 !== 0 ? 'lg:grid-flow-col-dense' : ''}`}>
-                <div className={`relative ${i % 2 !== 0 ? 'lg:col-start-2' : ''}`}>
-                  <div className="absolute -inset-3 bg-gradient-to-r from-orange-800 to-red-800 rounded-2xl blur-xl opacity-25"></div>
-                  <img src={career.img} alt={career.title} className="relative rounded-2xl w-full shadow-lg" />
-                </div>
-                <div className="space-y-4">
-                  <h3 className="text-3xl font-bold text-white">{career.title}</h3>
-                  <p className="text-lg text-orange-100/80 leading-relaxed">{career.desc}</p>
-                  <button className="text-orange-400 font-semibold inline-flex items-center gap-2 group" onClick={() => handleOpenPopup('demo')}>
-                    Learn More <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                  </button>
-                </div>
+          <div className="overflow-x-auto">
+            <div className="min-w-[800px] bg-gradient-to-br from-gray-900 to-black rounded-2xl shadow-2xl border border-orange-500/20 overflow-hidden">
+              {/* Table Header */}
+              <div className="grid grid-cols-12 bg-black/50 backdrop-blur-sm p-4 border-b border-orange-500/30">
+                <div className="col-span-4 text-lg font-bold text-orange-400 flex items-center">FOCUS</div>
+                <div className="col-span-4 text-lg font-bold text-orange-400 flex items-center">ROLES</div>
+                <div className="col-span-4 text-lg font-bold text-orange-400 flex items-center">JOB DESCRIPTION</div>
               </div>
-            ))}
+              {/* Table Rows */}
+              {careerData.map((item, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  viewport={{ once: true }}
+                  className={`grid grid-cols-12 p-6 border-b border-white/10 last:border-b-0 hover:bg-orange-900/10 transition-colors duration-300 animate-in ${index % 2 === 0 ? 'bg-gray-800/20' : 'bg-gray-900/20'}`}
+                >
+                  <div className="col-span-4 flex items-center">
+                    <div className="relative flex items-center">
+                      <div className="absolute left-0 w-0 h-0 border-t-[20px] border-t-transparent border-l-[30px] border-l-orange-500 border-b-[20px] border-b-transparent"></div>
+                      <span className="pl-10 text-white font-semibold bg-orange-500/20 py-2 px-4 rounded-r-full">{item.focus}</span>
+                    </div>
+                  </div>
+                  <div className="col-span-4 flex flex-col justify-center">
+                    <ul className="list-disc pl-5 space-y-1 text-orange-100/90">
+                      {item.roles.map((role, rIndex) => (
+                        <li key={rIndex} className="text-sm md:text-base">{role}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="col-span-4 flex items-center text-orange-100/80 text-sm md:text-base">
+                    {item.description}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

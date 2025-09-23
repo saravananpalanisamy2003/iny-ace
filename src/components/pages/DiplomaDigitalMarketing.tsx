@@ -7,10 +7,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Header from '../Header';
 import Footer from '../Footer';
 import IMG4 from '../../assets/IMG17.jpeg';
-import IMG5 from '../../assets/IMG13.jpeg';
+import IMG5 from '../../assets/bg6.jpg';
 import IMG6 from '../../assets/IMG2.jpg';
 import IMG7 from '../../assets/IMG3.jpeg';
-import SocialFAQ from './socialFAQ';
+import SocialFAQ from './SocialFAQ';
 import IMG8 from '../../assets/IMG9.jpeg';
 import IMG9 from '../../assets/IMG8.jpeg';
 import IMG10 from '../../assets/IMG7.jpeg';
@@ -74,7 +74,7 @@ const WhatsAppIcon = () => {
   const shouldReduceMotion = useReducedMotion();
 
   const handleWhatsAppClick = () => {
-    window.open('https://wa.me/918056553322', '_blank');
+    window.open('https://wa.me/919791763904', '_blank');
   };
 
   const iconVariants = {
@@ -167,7 +167,7 @@ const gameChangerFeatures = [
                   Social Media Course in Trichy
                 </span>
               </h1>
-              <p className="text-lg text-orange-100/80 max-w-2xl mx-auto lg:mx-0 mb-8">
+              <p className="text-lg text-orange-100/80 max-w-2xl mx-auto text-justify lg:mx-0 mb-8">
                 Are you a Trichy business owner struggling to turn social media likes into loyal customers? Or an entrepreneur tired of wasting ad budgets on generic campaigns that don't deliver ROI? Imagine dominating your local markets with laser-focused strategies that skyrocket your leads by 3x in just 45 days. Our Social Media Course in Trichy is designed exclusively for go-getters like you, blending hands-on tactics with AI tools to build unbreakable online empires. No fluff, just results. Enroll now and transform your business!
               </p>
               <button className="bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white px-10 py-4 rounded-full font-bold transition-all duration-300 shadow-2xl hover:shadow-orange-500/40 transform hover:scale-105 text-xl inline-flex items-center gap-3" onClick={openPopup}>

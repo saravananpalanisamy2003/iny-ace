@@ -12,44 +12,44 @@ const SocialFAQ: React.FC = () => {
 
   const faqs: FAQItem[] = [
     {
-      question: 'What is the Social Media Marketing Course offered by Inymart Academy in Trichy?',
-      answer: 'Our Social Media Marketing Course in Trichy covers Facebook, Instagram, LinkedIn, and Twitter strategies, content creation, paid ads, and analytics, delivered by experts at our digital marketing training institute in Trichy.',
+      question: 'Does Inymart Academy offer courses in Social Media Marketing?',
+      answer: 'Yes, Our Social Media Marketing Course in Trichy covers Facebook, Instagram, LinkedIn, and Twitter strategies, content creation, paid ads, and analytics, delivered by experts at our digital marketing training institute in Trichy.',
     },
     {
-      question: 'Why choose Inymart Academy for a Social Media Marketing Course in Trichy?',
-      answer: 'With a 4.9/5 rating from 215 reviews and 35+ batches trained, Inymart Academy offers hands-on social media training and 100% placement support at our Trichy location (Ayodhya Complex, Thennur High Rd).',
+      question: 'Will the Social Media Marketing Course actually be worth my time and energy?',
+      answer: 'With 5 star ratings from over 200+ reviews from the learners of 35+ batches trained, Inymart Academy has a proven record of providing expert training in Social Media Marketing and ensuring 100% placement assistance. With 5 star ratings from over 200+ reviews from the learners of 35+ batches trained, Inymart Academy has a proven record of providing expert training in Social Media Marketing and ensuring 100% placement assistance.',
     },
     {
-      question: 'Who can join the Social Media Marketing Course in Trichy at Inymart Academy?',
-      answer: 'This course is ideal for students, entrepreneurs, marketers, and beginners in Trichy looking to master social media marketing, with no prior experience required.',
+      question: 'Who can benefit from Inymart Academy\'s Social Media Marketing training?',
+      answer: 'Anyone can! Our courses are designed for students, job seekers, business owners and professionals looking to master Social Media Marketing skills to amplify their reach',
     },
     {
-      question: 'What topics are covered in Inymart Academy’s Social Media Marketing Course in Trichy?',
-      answer: 'Learn content planning, hashtag strategies, ad campaigns, Instagram Reels, and performance analytics in our comprehensive Social Media Marketing Course in Trichy.',
+      question: 'What topics does the Social Media Marketing Course by Inymart Academy cover?',
+      answer: 'We cover everything from content planning and hashtag strategies to Instagram campaigns, Reels, and performance analytics providing hands-on training to gain social media expertise.',
     },
     {
-      question: 'Does Inymart Academy provide certifications for its Social Media Marketing Course in Trichy?',
-      answer: 'Yes, you’ll earn an Inymart Academy certification, plus guidance for certifications from Meta, HubSpot, and Google, enhancing your social media marketing credentials.',
+      question: 'Will I get certified if I take up this Social Media Marketing Course?',
+      answer: 'Yes! We will provide you with an Inymart Academy  Certification along with guidance to gaincertification badges from Meta, HubSpot and Google, enhancing your social media marketing credentials.',
     },
     {
       question: 'How long is the Social Media Marketing Course in Trichy at Inymart Academy?',
       answer: 'The course spans 3 to 6 months, with flexible online and offline options at our Trichy training center to suit your schedule.',
     },
     {
-      question: 'Does Inymart Academy offer placement support for its Social Media Marketing Course in Trichy?',
-      answer: 'As a leading digital marketing training institute in Trichy, we provide 100% placement assistance, including resume help and job connections for social media roles.',
+      question: 'Does Inymart Academy offer 100% placement support for real?',
+      answer: 'Yes, As a leading digital marketing training institute in Trichy, we provide 100% placement assistance, including resume help and job connections for social media roles.',
     },
     {
-      question: 'What practical skills will I gain from the Social Media Marketing Course in Trichy?',
-      answer: 'Gain hands-on experience with live campaigns, tools like Canva and Meta Business Suite, and ROI-driven strategies in our Social Media Marketing Course in Trichy.',
+      question: 'What kind of hands-on-experience and skills will I gain from this course?',
+      answer: 'We help you get real-world experience through live campaigns, hands-on training with tools like Canva and Meta Business Suite, and strategies focused on ROI.',
     },
     {
-      question: 'Can I take the Social Media Marketing Course in Trichy online or offline?',
-      answer: 'Inymart Academy offers both online and offline classes for the Social Media Marketing Course in Trichy, ensuring interactive learning in your preferred format.',
+      question: ' Are online classes available at Inymart Academy for Social Media Marketing?',
+      answer: ' Yes, We offer both online and offline digital marketing courses in Trichy with interactive sessions to ensure effective learning.',
     },
     {
-      question: 'How do I enroll in Inymart Academy’s Social Media Marketing Course in Trichy?',
-      answer: 'Visit https://inymartacademy.com/new, fill out the inquiry form, or visit our office at No.17, C3, 3rd Floor, Ayodhya Complex, Thennur High Rd, Trichy, to enroll or book a demo.',
+      question: 'How can I enroll in the Social Media Marketing Course at Inymart Academy?',
+      answer: 'You can book a free demo class or enroll online through https://inymartacademy.com or visit our head office at No.17, C3, Third Floor, Ayodhya Complex, Thennur High Rd, Trichy.',
     },
   ];
 

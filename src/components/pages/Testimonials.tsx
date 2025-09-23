@@ -20,12 +20,14 @@ import community14 from '../../assets/IMG14_.jpeg';
 import community15 from '../../assets/IMG15_.jpeg';
 import community16 from '../../assets/IMG16_.jpeg';
 import community17 from '../../assets/IMG17_.jpeg';
+import community18 from '../../assets/gallery1.jpeg';
 import whatsappIcon from '../../assets/whatsapp.png';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 
 // --- MOCK DATA (Unchanged) --- //
 const galleryImages = [
-    { id: 1, src: community10, alt: '' },
+    { id: 15, src: community10, alt: '' },
+    { id: 1, src: community18, alt: '' },
     { id: 2, src: community11, alt: '' },
     { id: 3, src: community4, alt: '' },
     { id: 4, src: community5, alt: '' },
@@ -44,7 +46,7 @@ const WhatsAppIcon = () => {
   const shouldReduceMotion = useReducedMotion();
 
   const handleWhatsAppClick = () => {
-    window.open('https://wa.me/918056553322', '_blank');
+    window.open('https://wa.me/919791763904', '_blank');
   };
 
   const iconVariants = {
@@ -257,7 +259,7 @@ const Gallery = () => {
         <section id="gallery" ref={sectionRef} className="py-24 overflow-hidden">
             <div className="container mx-auto px-6 text-center">
                 <h2 className="text-4xl font-bold text-white mb-4">Gallery</h2>
-                <p className="text-orange-200/70 text-lg mb-20">Snapshots from our vibrant community of marketers and builders.</p>
+                <p className="text-orange-200/70 text-xl mb-20">Snapshots from our vibrant community of marketers and builders.</p>
                 <div ref={gridRef} className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
                     {columns.map((col, i) => (
                         <div key={i} className="grid gap-4 md:gap-6 gallery-col" style={{ minHeight: '400px' }}>

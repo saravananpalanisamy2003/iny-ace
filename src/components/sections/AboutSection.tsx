@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { usePopup, PopupForm } from '../pages/PopupSolution';
 import { Player } from "@lottiefiles/react-lottie-player";
-import about from '../../assets/about-bg.png';
+import about from '../../assets/IMG17_.jpeg';
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
