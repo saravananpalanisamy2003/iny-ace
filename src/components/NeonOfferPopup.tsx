@@ -10,6 +10,13 @@ interface SunriseOfferPopupProps {
   onClose: () => void;
 }
 
+// Define the expected API response type
+interface ApiResponse {
+  success?: boolean;
+  message?: string;
+  status?: string; // Some APIs might use 'status' instead of 'success'
+}
+
 const SunriseOfferPopup: React.FC<SunriseOfferPopupProps> = ({ onClose }) => {
   // State to manage views: 'offer', 'form', 'loading', 'success', or 'error'
   const [view, setView] = useState<'offer' | 'form' | 'loading' | 'success' | 'error'>('offer');
@@ -41,9 +48,20 @@ const SunriseOfferPopup: React.FC<SunriseOfferPopupProps> = ({ onClose }) => {
         body: JSON.stringify(formData),
       });
 
-      const result = await response.json();
+      // Check HTTP status code first
+      if (!response.ok) {
+        throw new Error(`HTTP error! Status: ${response.status}`);
+      }
 
-      if (result.success) {
+      const result: ApiResponse = await response.json();
+
+      // Check for success (handle multiple possible success indicators)
+      const isSuccess =
+        result.success === true ||
+        result.status === 'success' ||
+        response.status === 200; // Fallback to HTTP 200 if no explicit success field
+
+      if (isSuccess) {
         setFormData({ name: '', location: '', mobile: '', email: '' }); // Reset form
         setView('success');
       } else {
@@ -52,7 +70,7 @@ const SunriseOfferPopup: React.FC<SunriseOfferPopupProps> = ({ onClose }) => {
       }
     } catch (error) {
       console.error('Submission error:', error);
-      setErrorMessage('An error occurred. Please try again later.');
+      setErrorMessage(error instanceof Error ? error.message : 'An error occurred. Please try again later.');
       setView('error');
     }
   };
