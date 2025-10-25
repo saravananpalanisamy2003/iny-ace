@@ -1,23 +1,22 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom'; // Import Link and useNavigate
+import { useNavigate } from 'react-router-dom';
 import { Facebook, Instagram, Youtube, Linkedin, Phone, Mail, MapPin, Clock } from 'lucide-react';
-import inymart from '../assets/inymart.png'; // Ensure this path is correct
+import inymart from '../assets/inymart.png';
 
 const Footer = () => {
-  const navigate = useNavigate(); // Hook for navigation
+  const navigate = useNavigate();
 
-  // Function to navigate to a new page and a specific section
   const navigateToSection = (route: string) => {
     navigate(route);
   };
 
   return (
-    <footer className="bg-gradient-to-b from-[#1a0e0e] to-[#0d0606] text-white relative">
-      <div className="max-w-7xl mx-auto px-4 py-10">
-        {/* Glowing Outline Effect */}
-        <div className="absolute inset-0 border-4 border-transparent rounded-lg shadow-[0_0_20px_rgba(255,87,34,0.6),0_0_10px_rgba(255,165,0,0.4)]"></div>
-        
-        <div className="grid md:grid-cols-3 lg:grid-cols-3 gap-12 relative z-10">
+    <footer className="bg-gradient-to-b from-[#1a0e0e] to-[#0d0606] text-white relative overflow-hidden">
+      {/* Glowing Top Border Only */}
+      <div className="absolute top-0 left-0 w-full h-[2px] bg-orange-500 shadow-[0_0_15px_2px_rgba(255,87,34,0.8)]"></div>
+
+      <div className="max-w-7xl mx-auto px-4 py-10 relative z-10">
+        <div className="grid md:grid-cols-3 lg:grid-cols-3 gap-12">
           {/* Column 1: Logo, Description & Socials */}
           <div className="space-y-6">
             <div className="flex items-center space-x-4 w-36">
@@ -28,22 +27,22 @@ const Footer = () => {
             </p>
             <div className="flex space-x-4">
               <a href="https://www.facebook.com/inymart" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                <div className="w-10 h-10 bg-slate-700 rounded-full flex items-center justify-center hover:bg-orange-500 transition-colors cursor-pointer transform hover:scale-110 duration-300">
+                <div className="w-10 h-10 bg-slate-700 rounded-full flex items-center justify-center hover:bg-orange-500 transition-all transform hover:scale-110 duration-300">
                   <Facebook className="w-5 h-5" />
                 </div>
               </a>
               <a href="https://www.instagram.com/inymart_academy?igsh=NGo3YnluZmFldTFh" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                <div className="w-10 h-10 bg-slate-700 rounded-full flex items-center justify-center hover:bg-orange-500 transition-colors cursor-pointer transform hover:scale-110 duration-300">
+                <div className="w-10 h-10 bg-slate-700 rounded-full flex items-center justify-center hover:bg-orange-500 transition-all transform hover:scale-110 duration-300">
                   <Instagram className="w-5 h-5" />
                 </div>
               </a>
               <a href="https://www.youtube.com/@inymartinstituteofdigitall5852" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-                <div className="w-10 h-10 bg-slate-700 rounded-full flex items-center justify-center hover:bg-orange-500 transition-colors cursor-pointer transform hover:scale-110 duration-300">
+                <div className="w-10 h-10 bg-slate-700 rounded-full flex items-center justify-center hover:bg-orange-500 transition-all transform hover:scale-110 duration-300">
                   <Youtube className="w-5 h-5" />
                 </div>
               </a>
               <a href="https://www.linkedin.com/company/inymart-institute-of-digital-learnings/?viewAsMember=true" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                <div className="w-10 h-10 bg-slate-700 rounded-full flex items-center justify-center hover:bg-orange-500 transition-colors cursor-pointer transform hover:scale-110 duration-300">
+                <div className="w-10 h-10 bg-slate-700 rounded-full flex items-center justify-center hover:bg-orange-500 transition-all transform hover:scale-110 duration-300">
                   <Linkedin className="w-5 h-5" />
                 </div>
               </a>
@@ -54,7 +53,6 @@ const Footer = () => {
           <div>
             <h3 className="text-xl font-semibold mb-6 text-orange-400">Quick Links</h3>
             <ul className="space-y-4">
-              {/* ... (Your other quick links remain the same) ... */}
               <li>
                 <button
                   onClick={() => navigateToSection('/digital-marketing-course-in-trichy')}
@@ -136,19 +134,19 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Bottom Bar with Gradient Separator */}
-        <div className="border-t border-gradient-to-r from-orange-500/20 to-transparent mt-12 pt-6 text-center">
-<p className="text-gray-400 text-sm md:text-base">
-  © {new Date().getFullYear()} Inymart Academy. All Rights Reserved. | 
-            
-  <Link
-    to="/madurai"
-    className="text-orange-400 cursor-pointer hover:underline transition-all duration-300 ml-1"
-  >
-    Digital Marketing Course in Madurai
-  </Link>
-</p>
-
+        {/* Bottom Bar */}
+        <div className="border-t border-orange-500/20 mt-12 pt-6 text-center">
+          <p className="text-gray-400 text-sm md:text-base">
+            © {new Date().getFullYear()} Inymart Academy. All Rights Reserved. |
+            <a
+              href="https://inymartacademy.com/madurai"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-orange-400 cursor-pointer hover:underline transition-all duration-300 ml-1"
+            >
+              Digital Marketing Course in Madurai
+            </a>
+          </p>
         </div>
       </div>
     </footer>

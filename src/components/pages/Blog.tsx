@@ -1,588 +1,659 @@
-import React, { useEffect, useRef } from 'react';
-import { FaPlayCircle, FaStar, FaGoogle, FaArrowRight, FaUserTie, FaPencilRuler, FaChartLine, FaBullhorn, FaPhoneAlt, FaAward } from 'react-icons/fa';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import madhu from '../../assets/hr.png';
-import ceo from '../../assets/ceo.png';
-import shan from '../../assets/shan.png';
-import deen from '../../assets/deen.png';
+import React from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Sparkles, BarChart3, TrendingUp, Briefcase, DollarSign, Zap, CheckCircle, XCircle, Users, BookOpen, Clock, Lightbulb, MapPin, Mail, Phone, Sun, Code, MessageSquare, Shield, Globe, TrendingDown } from 'lucide-react';
+import Footer from '../Footer';
+import Header from '../Header';
+import Blogbg from '../../assets/blog-bg.png';
+// Color constants
+const DM_DARK_BG = '#0A0A12';
+const DM_TEXT_LIGHT = '#F5F5F7';
+const DM_LAVA_START = '#e23c00ff';
+const DM_GOLDEN_END = '#d09c01ff';
+const DM_CARD_BG = 'rgba(28, 28, 42, 0.8)';
+const DM_ACCENT_GLOW = 'rgba(255, 193, 7, 0.25)';
+const DM_LAVA_GLOW = 'rgba(255, 69, 0, 0.25)';
+const DM_CODE_BG = 'rgba(40, 40, 60, 0.7)';
 
-// Register the ScrollTrigger plugin
-gsap.registerPlugin(ScrollTrigger);
+// LavaText Component
+const LavaText: React.FC<{ children: React.ReactNode, className?: string }> = ({ children, className = '' }) => (
+    <span
+        style={{ backgroundImage: `linear-gradient(135deg, ${DM_LAVA_START}, ${DM_GOLDEN_END})` }}
+        className={`text-transparent bg-clip-text font-extrabold ${className}`}
+    >
+        {children}
+    </span>
+);
 
-// Testimonial Slider Component (Right to Left - Smooth Infinite, Full-Width with Overlays)
-const TestimonialSliderRightToLeft = ({ testimonials }) => {
-  const scrollRef = useRef(null);
-  const doubledTestimonials = [...testimonials, ...testimonials];
+// LavaButton Component
+const LavaButton: React.FC<{ children: React.ReactNode, className?: string, href: string, isOutline?: boolean }> = ({ children, className = '', href, isOutline = false }) => (
+    <motion.a
+        href={href}
+        style={{
+            background: isOutline ? 'transparent' : `linear-gradient(135deg, ${DM_LAVA_START} 0%, ${DM_GOLDEN_END} 100%)`,
+            color: isOutline ? DM_GOLDEN_END : DM_DARK_BG,
+            boxShadow: isOutline ? `0 0 10px ${DM_ACCENT_GLOW}` : `0 4px 20px ${DM_LAVA_GLOW}`,
+            border: `2px solid ${isOutline ? DM_ACCENT_GLOW : 'transparent'}`,
+        }}
+        className={`inline-flex items-center justify-center px-8 py-3 font-semibold text-lg rounded-xl transition-all duration-300 ${className}`}
+        whileHover={{
+            scale: 1.05,
+            boxShadow: `0 6px 25px ${DM_LAVA_GLOW}, 0 0 30px ${DM_ACCENT_GLOW}`,
+        }}
+        whileTap={{ scale: 0.95 }}
+    >
+        {children}
+    </motion.a>
+);
 
-  useEffect(() => {
-    const panels = gsap.utils.toArray(scrollRef.current?.children || []);
-    if (panels.length === 0) return;
+// SidebarSection Component
+const SidebarSection: React.FC<{ title: string, children: React.ReactNode, className?: string }> = ({ title, children, className = '' }) => (
+    <motion.div
+        style={{
+            background: `rgba(28, 28, 42, 0.6)`,
+            boxShadow: `0 4px 30px rgba(0,0,0,0.5), 0 0 10px ${DM_ACCENT_GLOW} inset`,
+            border: `1px solid ${DM_ACCENT_GLOW}`,
+            backdropFilter: 'blur(12px)',
+        }}
+        className={`p-6 lg:p-8 rounded-2xl mb-8 ${className}`}
+        initial={{ opacity: 0, scale: 0.98 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6, ease: 'easeOut' }}
+    >
+        <h3 style={{ color: DM_GOLDEN_END, borderBottom: `2px solid ${DM_LAVA_GLOW}` }} className="text-xl lg:text-2xl font-semibold pb-3 mb-6 tracking-wide">
+            {title}
+        </h3>
+        {children}
+    </motion.div>
+);
 
-    // Dynamically calculate the width of one set of testimonials
-    let setWidth = 0;
-    for (let i = 0; i < testimonials.length; i++) {
-      setWidth += panels[i].offsetWidth + 24; // 24px from space-x-6
-    }
-    setWidth -= 24; // Remove last gap
+// ContentCard Component
+const ContentCard: React.FC<{ children: React.ReactNode, className?: string, isHighlight?: boolean }> = ({ children, className = '', isHighlight = false }) => (
+    <motion.div
+        style={{
+            background: `rgba(28, 28, 42, 0.6)`,
+            boxShadow: isHighlight ? `0 0 30px ${DM_LAVA_GLOW}` : `0 4px 15px rgba(0,0,0,0.5)`,
+            border: isHighlight ? `2px solid ${DM_LAVA_START}` : `1px solid ${DM_LAVA_GLOW}`,
+            backdropFilter: 'blur(12px)',
+        }}
+        className={`p-8 rounded-xl transition-all duration-300 ${className}`}
+        whileHover={{ scale: 1.02, boxShadow: `0 6px 25px rgba(0,0,0,0.6), 0 0 30px ${DM_LAVA_GLOW}` }}
+    >
+        {children}
+    </motion.div>
+);
 
-    gsap.to(panels, {
-      x: -setWidth,
-      ease: 'none',
-      duration: 40,
-      repeat: -1,
-      modifiers: {
-        x: (x) => `${gsap.utils.wrap(-setWidth, 0, parseFloat(x))}px`,
-      },
-    });
-  }, [testimonials]);
+// AnimatedSection Component
+const AnimatedSection: React.FC<{ children: React.ReactNode, delay?: number, id: string, className?: string }> = ({ children, delay = 0, id, className = '' }) => (
+    <motion.div
+        id={id}
+        className={className}
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.8, delay, ease: [0.4, 0, 0.2, 1] }}
+    >
+        {children}
+    </motion.div>
+);
 
-  return (
-    <div className="relative w-full overflow-hidden py-8">
-      <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-orange-50 via-orange-100/50 to-transparent pointer-events-none z-10"></div>
-      <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-orange-50 via-orange-100/50 to-transparent pointer-events-none z-10"></div>
-      <div ref={scrollRef} className="flex space-x-6 px-8">
-        {doubledTestimonials.map((t, index) => (
-          <div key={index} className="flex-shrink-0 w-[350px] md:w-[450px] h-[250px] bg-white/95 backdrop-blur-sm rounded-lg p-6 shadow-lg text-gray-800 flex flex-col justify-center items-start border border-orange-300/60">
-            <div className="flex text-amber-500 mb-2">
-              {[...Array(5)].map((_, i) => <FaStar key={i} />)}
-            </div>
-            <p className="text-base italic mb-3 leading-relaxed">"{t.quote}"</p>
-            <p className="font-semibold text-sm text-orange-700">— {t.name}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
+// Data for Sidebar
+const recentPosts = [
+    { title: 'The Power of Storytelling: How to Make Your Brand\'s Voice...', date: 'Oct 13, 2025', icon: '📖' },
+    { title: 'Mastering Content Calendars: A Guide to Consistent Strat...', date: 'Oct 12, 2025', icon: '📅' },
+    { title: 'Social Media Trends for 2025: What to Watch and How to...', date: 'Oct 21, 2025', icon: '📱' },
+    { title: 'Creating a Visual Identity: Tips for Aesthetic & Brand Consi...', date: 'Oct 19, 2025', icon: '🎨' },
+];
 
-// Testimonial Slider Component (Left to Right - Smooth Infinite, Full-Width with Overlays)
-const TestimonialSliderLeftToRight = ({ testimonials }) => {
-  const scrollRef = useRef(null);
-  const doubledTestimonials = [...testimonials.reverse(), ...testimonials.reverse()];
+// Data for Career Levels
+const careerLevels = [
+    {
+        level: 'Entry-Level (0-2 years)',
+        roles: 'Executive, SEO Analyst, Content Writer, SMM Coordinator',
+        icon: <TrendingDown className="w-8 h-8" />,
+        color: 'text-gray-400',
+    },
+    {
+        level: 'Mid-Level (2-5 years)',
+        roles: 'SEO Manager, PPC Specialist, Social Media Manager',
+        icon: <TrendingUp className="w-8 h-8" />,
+        color: 'text-yellow-500',
+    },
+    {
+        level: 'Senior-Level (5+ years)',
+        roles: 'Digital Marketing Manager, Head of Growth, CMO',
+        icon: <Zap className="w-8 h-8" />,
+        color: 'text-red-500',
+    },
+    {
+        level: 'Freelance Opportunities',
+        roles: 'Consultant, Specialist (High Monthly Income)',
+        icon: <Globe className="w-8 h-8" />,
+        color: 'text-green-500',
+    },
+];
 
-  useEffect(() => {
-    const panels = gsap.utils.toArray(scrollRef.current?.children || []);
-    if (panels.length === 0) return;
+// Main Component
+const DigitalMarketingBlogPage: React.FC = () => {
+    return (
+        <div style={{ backgroundColor: DM_DARK_BG, color: DM_TEXT_LIGHT }} className="min-h-screen antialiased relative overflow-hidden">
+            {/* Subtle Background Patterns */}
+            <div className="absolute inset-0 z-0 opacity-10" style={{ background: `radial-gradient(circle at top left, ${DM_LAVA_START}1A 0%, transparent 30%)` }}></div>
+            <div className="absolute inset-0 z-0 opacity-40" style={{ background: `radial-gradient(circle at bottom right, ${DM_GOLDEN_END}1A 0%, transparent 30%)` }}></div>
 
-    let setWidth = 0;
-    for (let i = 0; i < testimonials.length; i++) {
-      setWidth += panels[i].offsetWidth + 24;
-    }
-    setWidth -= 24;
-
-    gsap.to(panels, {
-      x: setWidth,
-      ease: 'none',
-      duration: 40,
-      repeat: -1,
-      modifiers: {
-        x: (x) => `${gsap.utils.wrap(0, setWidth, parseFloat(x))}px`,
-      },
-    });
-  }, [testimonials]);
-
-  return (
-    <div className="relative w-full overflow-hidden py-8">
-      <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-orange-50 via-orange-100/50 to-transparent pointer-events-none z-10"></div>
-      <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-orange-50 via-orange-100/50 to-transparent pointer-events-none z-10"></div>
-      <div ref={scrollRef} className="flex space-x-6 px-8">
-        {doubledTestimonials.map((t, index) => (
-          <div key={index} className="flex-shrink-0 w-[350px] md:w-[450px] h-[250px] bg-white/95 backdrop-blur-sm rounded-lg p-6 shadow-lg text-gray-800 flex flex-col justify-center items-start border border-orange-300/60">
-            <div className="flex text-amber-500 mb-2">
-              {[...Array(5)].map((_, i) => <FaStar key={i} />)}
-            </div>
-            <p className="text-base italic mb-3 leading-relaxed">"{t.quote}"</p>
-            <p className="font-semibold text-sm text-orange-700">— {t.name}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-// Main InymartAcademy Component
-const InymartAcademy = () => {
-  const heroRef = useRef(null);
-  const whyChooseRef = useRef(null);
-  const teamRef = useRef(null);
-  const careerRef = useRef(null);
-  const learningRef = useRef(null);
-  const benefitsRef = useRef(null);
-  const certRef = useRef(null);
-  const enrollRef = useRef(null);
-  const offerRef = useRef(null);
-
-  // GSAP Animations for Each Section
-  useEffect(() => {
-    // Offer Header Animation: Subtle pulse and slide
-    gsap.fromTo(
-      offerRef.current?.children,
-      { opacity: 0, y: -20 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 1,
-        ease: 'power3.out',
-      }
-    );
-    gsap.to(offerRef.current?.querySelector('.offer-text'), {
-      scale: 1.05,
-      duration: 2,
-      repeat: -1,
-      yoyo: true,
-      ease: 'power2.inOut',
-    });
-
-    // Hero Section: Fade and slide content
-    gsap.fromTo(
-      heroRef.current.children,
-      { opacity: 0, y: 50 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 1,
-        stagger: 0.2,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: 'top 80%',
-        },
-      }
-    );
-
-    // Why Choose Us: Cards slide in from sides
-    gsap.fromTo(
-      whyChooseRef.current.querySelectorAll('.card'),
-      { opacity: 0, x: (index) => (index % 2 === 0 ? -100 : 100) },
-      {
-        opacity: 1,
-        x: 0,
-        duration: 0.8,
-        stagger: 0.3,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: whyChooseRef.current,
-          start: 'top 75%',
-        },
-      }
-    );
-
-    // Team: Cards scale and fade in
-    gsap.fromTo(
-      teamRef.current.querySelectorAll('.team-card'),
-      { opacity: 0, scale: 0.8 },
-      {
-        opacity: 1,
-        scale: 1,
-        duration: 0.6,
-        stagger: 0.2,
-        ease: 'back.out(1.7)',
-        scrollTrigger: {
-          trigger: teamRef.current,
-          start: 'top 75%',
-        },
-      }
-    );
-
-    // Career Paths: Cards slide up
-    gsap.fromTo(
-      careerRef.current.querySelectorAll('.career-card'),
-      { opacity: 0, y: 50 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        stagger: 0.2,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: careerRef.current,
-          start: 'top 75%',
-        },
-      }
-    );
-
-    // Learning Journey: Timeline items fade and slide alternately
-    gsap.fromTo(
-      learningRef.current.querySelectorAll('.journey-item'),
-      { opacity: 0, x: (index) => (index % 2 === 0 ? 100 : -100) },
-      {
-        opacity: 1,
-        x: 0,
-        duration: 0.8,
-        stagger: 0.3,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: learningRef.current,
-          start: 'top 75%',
-        },
-      }
-    );
-
-    // Course Benefits: Cards pop in
-    gsap.fromTo(
-      benefitsRef.current.querySelectorAll('.benefit-card'),
-      { opacity: 0, scale: 0.9 },
-      {
-        opacity: 1,
-        scale: 1,
-        duration: 0.6,
-        stagger: 0.2,
-        ease: 'back.out(1.7)',
-        scrollTrigger: {
-          trigger: benefitsRef.current,
-          start: 'top 75%',
-        },
-      }
-    );
-
-    // Certifications: Badges slide in from sides
-    gsap.fromTo(
-      certRef.current.querySelectorAll('.cert-card'),
-      { opacity: 0, x: (index) => (index % 2 === 0 ? -100 : 100) },
-      {
-        opacity: 1,
-        x: 0,
-        duration: 0.8,
-        stagger: 0.2,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: certRef.current,
-          start: 'top 75%',
-        },
-      }
-    );
-
-    // Enroll: Content fades and scales
-    gsap.fromTo(
-      enrollRef.current.children,
-      { opacity: 0, scale: 0.95 },
-      {
-        opacity: 1,
-        scale: 1,
-        duration: 0.8,
-        stagger: 0.2,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: enrollRef.current,
-          start: 'top 80%',
-        },
-      }
-    );
-  }, []);
-
-  const testimonials = [
-    { name: 'Aysha Begam', quote: "Inymart's online training and internships landed me a job—great for beginners!" },
-    { name: 'Idhaya Rani', quote: "Expert guidance and support made this course a top choice." },
-    { name: 'Karthik', quote: "Clear online lessons and patient help were outstanding." },
-    { name: 'Bhuvena Divya', quote: "Best online digital marketing course—hands-on and practical!" },
-    { name: 'UPENDRAN K J', quote: "Gained confidence with Manoj and Deen's virtual seminars." },
-    { name: 'Priya S', quote: "Practical projects boosted my skills!" },
-    { name: 'Ramesh Kumar', quote: "The Gen AI integration transformed my understanding of SEO—highly recommend!" },
-    { name: 'Sita Devi', quote: "Flexible online schedule fit perfectly with my job; placement team was amazing." },
-    { name: 'Vijay M', quote: "From zero to pro in digital marketing—thanks to the interactive modules." },
-    { name: 'Lakshmi N', quote: "Certifications opened doors I didn't know existed. Worth every penny!" },
-    { name: 'Arun S', quote: "Real-world projects with AI tools prepared me for the industry perfectly." },
-    { name: 'Meera R', quote: "Supportive trainers and community made learning enjoyable and effective." },
-  ];
-
-  const team = [
-    { name: 'Manoj Jeevagan', role: 'CEO of Inymart', bio: 'A visionary leader with over a decade of experience in digital marketing, leading placement training.', imageUrl: ceo },
-    { name: 'Madhuvandhini C', role: 'Admin Executive', bio: 'Ensures seamless online support for students and staff.', imageUrl: madhu },
-    { name: 'Shanthini A', role: 'Digital Marketing Trainer', bio: 'Simplifies Gen AI with engaging virtual sessions.', imageUrl: shan },
-    { name: 'Deen Mohamed J', role: 'Digital Marketing Executive', bio: 'Shares practical AI insights online.', imageUrl: deen },
-  ];
-
-  const careerPaths = [
-    { title: 'Digital Marketing Manager', icon: <FaUserTie />, description: 'Lead strategies and teams to achieve marketing goals.', image: 'https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg' },
-    { title: 'Content Marketing Specialist', icon: <FaPencilRuler />, description: 'Craft compelling content that engages audiences.', image: 'https://images.pexels.com/photos/3184412/pexels-photo-3184412.jpeg' },
-    { title: 'SEO Analyst', icon: <FaChartLine />, description: 'Optimize websites to rank higher on search engines.', image: 'https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg' },
-    { title: 'Social Media Manager', icon: <FaBullhorn />, description: 'Build online communities on platforms like Facebook.', image: 'https://images.pexels.com/photos/3184478/pexels-photo-3184478.jpeg' },
-  ];
-
-  const learningJourney = [
-    { title: 'Digital Marketing Basics', description: 'Grasp fundamentals and Gen AI role.', image: 'https://images.pexels.com/photos/2047905/pexels-photo-2047905.jpeg' },
-    { title: 'SEO & SEM', description: 'Master keywords and Google Ads with AI.', image: 'https://images.pexels.com/photos/699459/pexels-photo-699459.jpeg' },
-    { title: 'Social Media', description: 'Manage campaigns on Facebook and Instagram.', image: 'https://images.pexels.com/photos/5490276/pexels-photo-5490276.jpeg' },
-    { title: 'Email & Affiliate Marketing', description: 'Learn automation and commission strategies.', image: 'https://images.pexels.com/photos/6483621/pexels-photo-6483621.jpeg' },
-  ];
-
-  const courseBenefits = [
-    { title: 'Individual Attention Classes', text: 'Small virtual batches for personalized guidance.', icon: <FaUserTie /> },
-    { title: '100% Placement Assistance', text: 'Guaranteed job support to launch your career.', icon: <FaArrowRight /> },
-    { title: 'Internship Opportunities', text: 'Gain real-world experience with top firms online.', icon: <FaChartLine /> },
-    { title: '15+ Career-Oriented Certifications', text: 'Earn credentials from Google, HubSpot, and more.', icon: <FaAward /> },
-    { title: 'Hands-On Training', text: 'Apply skills through live, interactive projects.', icon: <FaPencilRuler /> },
-    { title: '80% Practical Classes', text: 'Focus on real-life applications over theory.', icon: <FaGoogle /> },
-  ];
-
-  return (
-    <div className="font-sans text-gray-900 bg-gradient-to-b from-orange-50 to-amber-50 min-h-screen overflow-x-hidden">
-      {/* Top Header with Limited Offer - Material Design Banner */}
-      <header ref={offerRef} className="fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-orange-600 to-amber-600 text-white py-3 shadow-lg">
-        <div className="container mx-auto px-4 flex flex-col sm:flex-row items-center justify-center space-y-2 sm:space-y-0 sm:space-x-6">
-          <div className="offer-text flex items-center space-x-2 text-sm font-medium animate-pulse">
-            <FaStar className="text-yellow-300" />
-            <span>Limited Offer: 20% Off on Enrollment! Valid for Next 48 Hours</span>
-          </div>
-          <button className="px-6 py-2 bg-white text-orange-600 rounded-full font-semibold text-sm shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-105 whitespace-nowrap">
-            Claim Now
-          </button>
-        </div>
-      </header>
-
-      <div className="pt-16">
-        {/* Hero Section - Light Orange-Golden Gradient */}
-        <section ref={heroRef} className="relative py-14 md:py-14 bg-gradient-to-br from-orange-100 via-amber-100 to-yellow-100 overflow-hidden rounded-bl-[100px] rounded-br-[100px] border-b border-orange-200/50">
-          <div className="absolute inset-0 opacity-60 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
-          <div className="container mx-auto px-4 max-w-7xl relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12">
-            <div className="w-full lg:w-1/2 text-center lg:text-left">
-              <span className="text-sm font-semibold text-orange-600 uppercase tracking-wider">Smart Education</span>
-              <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight my-4">
-                <span className="bg-clip-text text-transparent bg-gradient-to-r from-orange-600 via-amber-500 to-yellow-600">Boost Your Career with</span>
-                <br />
-                Inymart Academy's Online Digital Marketing Course in Madurai
-              </h1>
-              <p className="mt-4 text-lg md:text-xl text-gray-700 max-w-2xl leading-relaxed mx-auto lg:mx-0">
-                Welcome to Inymart Academy, a leader with over 10 years of excellence in digital education, now offering an innovative online digital marketing course in Madurai powered by Generative AI (Gen AI). Designed for beginners and professionals, this program delivers top-tier training online, ensuring accessibility for Madurai learners. With 100% placement assistance, we equip you with skills to thrive in the digital world from the comfort of home.
-              </p>
-              <button className="inline-flex items-center px-8 py-4 mt-8 text-base font-bold rounded-full shadow-lg text-white bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 transition-all transform hover:scale-105 relative overflow-hidden group border border-orange-200/30 mx-auto lg:mx-0">
-                <span className="relative z-10">Book Free Demo Class</span>
-                <FaPlayCircle className="ml-3 text-2xl relative z-10" />
-                <div className="absolute inset-0 bg-gradient-to-r from-amber-500 to-orange-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              </button>
-            </div>
-            <div className="w-full lg:w-1/2 relative flex justify-center items-center">
-              <div className="relative w-full md:right-[-50px] max-w-lg aspect-square bg-gradient-to-br from-orange-400/80 to-amber-500/80 rounded-[80px] rotate-45 shadow-xl border border-orange-200/50">
-                <img src="https://images.pexels.com/photos/5490276/pexels-photo-5490276.jpeg" alt="Young professional" className="absolute w-full h-full object-cover rounded-3xl -rotate-45 border border-white/20" />
-              </div>
-              <div className="absolute top-1/2 left-0 w-48 h-20 bg-white/95 rounded-2xl shadow-xl -translate-x-1/4 -translate-y-1/2 p-4 text-center border border-orange-200/50">
-                <p className="font-bold text-3xl text-orange-600">100%</p>
-                <p className="text-sm text-gray-600">Placement Assistance</p>
-              </div>
-              <div className="absolute bottom-0 right-0 w-48 h-20 bg-white/95 rounded-2xl shadow-xl translate-x-1/4 translate-y-1/2 p-4 text-center border border-orange-200/50">
-                <p className="font-bold text-3xl text-amber-600">10+</p>
-                <p className="text-sm text-gray-600">Years of Experience</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Testimonial Slider Section - Light Orange-Golden Gradient */}
-        <section className="relative py-16 bg-gradient-to-b from-white via-white/100 to-white/100 border-y border-orange-200/30">
-          <div className="absolute inset-0 opacity-100 bg-[url('https://www.transparenttextures.com/patterns/subtle-squares.png')]"></div>
-          <div className="absolute inset-0 opacity-10 bg-white"></div>
-          <div className="w-full">
-            <div className="px-4 text-center max-w-7xl mx-auto">
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">What Our Students Say</h2>
-              <p className="text-lg text-gray-700 mb-12">Hear from those who've excelled with us.</p>
-            </div>
-            <TestimonialSliderRightToLeft testimonials={testimonials} />
-          </div>
-        </section>
-
-        {/* Why Choose Us Section - Light Orange-Golden Gradient */}
-        <section ref={whyChooseRef} className="relative py-16 bg-gradient-to-br from-orange-100/50 via-amber-100/50 to-yellow-100/50 border-b border-orange-200/30">
-          <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/wavecut.png')]"></div>
-          <div className="container mx-auto px-4 max-w-7xl">
-            <div className="flex flex-col lg:flex-row items-center gap-12">
-              <div className="w-full lg:w-1/2 mb-12 lg:mb-0 lg:pr-12 text-center lg:text-left">
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Why Choose Inymart Academy's Course in Madurai?</h2>
-                <p className="text-lg text-gray-700 mb-8 leading-relaxed max-w-lg mx-auto lg:mx-0">With a decade of proven expertise, our online course integrates Gen AI tools like AI content creation and campaign analytics, keeping you competitive in Madurai's market.</p>
-                <div className="space-y-6 max-w-md mx-auto lg:mx-0">
-                  {[
-                    { icon: <FaStar />, title: '10 Years of Excellence', text: "We've trained thousands for successful careers." },
-                    { icon: <span>🤖</span>, title: 'Gen AI Edge', text: 'Master AI-driven SEO, ads, and content strategies.' },
-                    { icon: <span>💻</span>, title: 'Online Convenience', text: 'Learn from anywhere in Madurai with flexible access.' },
-                  ].map((item, index) => (
-                    <div key={index} className="card bg-white/95 backdrop-blur-sm p-6 rounded-xl shadow-md border border-orange-300/60 flex items-start hover:shadow-lg transition-shadow duration-300">
-                      <div className="bg-gradient-to-br from-orange-500 to-amber-600 p-3 rounded-full mr-4 text-white shadow-md flex-shrink-0">
-                        {item.icon}
-                      </div>
-                      <div>
-                        <h4 className="font-bold text-xl text-gray-900 mb-2">{item.title}</h4>
-                        <p className="text-gray-700 text-sm">{item.text}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div className="w-full lg:w-1/2 flex justify-center">
-                <div className="relative w-full ">
-                  <div className="relative w-full aspect-square bg-gradient-to-br from-orange-400/50 to-amber-500/50 rounded-[40px] rotate-0 shadow-md overflow-hidden border border-orange-300/60">
-                    <img 
-                      src="https://images.pexels.com/photos/3184455/pexels-photo-3184455.jpeg" 
-                      alt="Student learning online" 
-                      className="absolute w-full h-full object-cover rounded-[40px] -rotate-3 scale-105 border border-white/10" 
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-          {/* Expert Team Section - Light Orange-Golden Gradient */}
-      <section ref={teamRef} className="relative py-16 bg-gradient-to-b from-white via-amber-100/30 to-yellow-100/20 border-b border-orange-200/30">
-        <div className="absolute inset-0 opacity-25 bg-[url('https://www.transparenttextures.com/patterns/3px-tile.png')]"></div>
-        <div className="container mx-auto px-4 max-w-7xl text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Meet Our Expert Team</h2>
-          <p className="text-lg text-gray-700 mb-12 max-w-3xl mx-auto leading-relaxed">Our faculty brings real-world expertise to your screen, ensuring high-quality learning.</p>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-            {team.map((member, index) => (
-              <div key={index} className="team-card flex flex-col items-center group">
-                <div className="relative w-full h-full flex items-center justify-center overflow-hidden">
-                  <img src={member.imageUrl} alt={member.name} className="relative w-full h-full object-cover rounded-full z-10 border-4 border-white/50 shadow-md group-hover:shadow-lg transition-shadow duration-300" />
-                  <div className="absolute w-full h-full bg-gradient-to-br from-orange-800/80 to-red-800/90 rounded-full opacity-90 group-hover:opacity-70 transition-opacity duration-300"></div>
-                </div>
-                <div className="mt-6">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-1">{member.name}</h3>
-                  <p className="text-orange-600 font-medium text-xl mb-3">{member.role}</p>
-                  {/* <p className="text-sm text-gray-700 leading-relaxed max-w-xs">{member.bio}</p> */}
-                </div>
-              </div>
-            ))}
-          </div>
-          <button className="inline-flex items-center px-8 py-4 mt-12 text-base font-bold rounded-full shadow-md text-white bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 transition-all transform hover:scale-105 border border-orange-200/30">
-            Talk with our Trainer
-            <FaArrowRight className="ml-2" />
-          </button>
-        </div>
-      </section>
-
-        {/* Career Paths Section - Light Orange-Golden Gradient */}
-        <section ref={careerRef} className="relative py-16 bg-gradient-to-br from-white via-amber-100/30 to-yellow-100/30 border-b border-orange-200/30">
-          <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/diagonal-lines.png')]"></div>
-          <div className="container mx-auto px-4 max-w-7xl text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Career Paths Ahead</h2>
-            <p className="text-lg text-gray-700 mb-12 max-w-3xl mx-auto leading-relaxed">Complete the online digital marketing course in Madurai and step into roles like:</p>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {careerPaths.map((path, index) => (
-                <div key={index} className="career-card bg-white/95 backdrop-blur-sm p-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-2 border border-orange-300/60 flex flex-col items-center text-center group">
-                  <div className="w-20 h-20 flex items-center justify-center bg-gradient-to-br from-orange-500 to-amber-600 rounded-full mb-4 shadow-inner text-white text-3xl group-hover:scale-110 transition-transform duration-300 flex-shrink-0">
-                    {path.icon}
-                  </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">{path.title}</h3>
-                  <p className="text-base text-gray-700 leading-relaxed mb-4">{path.description}</p>
-                  <img src={path.image} alt={path.title} className="w-full h-32 object-cover rounded-lg shadow-md border border-orange-300/60" />
-                </div>
-              ))}
-            </div>
-            <p className="mt-10 text-lg text-gray-800">Expect salaries from <span className="font-bold text-orange-700">1.5L to 5L per annum</span> with flexible options, backed by our placement support.</p>
-          </div>
-        </section>
-
-        {/* Learning Journey Section - Dark with Glowing Orange-Golden Accents */}
-        <section ref={learningRef} className="relative py-16 bg-gradient-to-br from-gray-900 via-orange-900 to-gray-900 overflow-hidden">
-          <div className="absolute inset-0 opacity-15 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]"></div>
-          <div className="absolute inset-0 opacity-20">
-            <div className="absolute top-20 left-10 w-64 h-64 bg-gradient-to-r from-amber-400/40 to-orange-600/40 rounded-full blur-3xl animate-pulse"></div>
-            <div className="absolute bottom-20 right-10 w-48 h-48 bg-gradient-to-l from-orange-600/40 to-amber-400/40 rounded-full blur-2xl animate-pulse delay-1000"></div>
-          </div>
-          <div className="container mx-auto px-4 max-w-7xl text-center relative z-10">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 drop-shadow-lg">Your Learning Journey</h2>
-            <p className="text-lg text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed drop-shadow-md">Our online curriculum covers:</p>
-            <div className="relative flex flex-col items-center max-w-6xl mx-auto">
-              <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-amber-400 via-orange-600 to-amber-600 rounded-full shadow-lg"></div>
-              {learningJourney.map((item, index) => (
-                <div key={index} className={`journey-item relative mb-16 w-full h-auto flex items-center ${index % 2 === 0 ? 'flex-row-reverse justify-end' : 'justify-start'}`}>
-                  <div className={`absolute w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 via-orange-600 to-amber-600 border-4 border-white/20 shadow-lg z-10 flex items-center justify-center text-white font-bold text-sm drop-shadow-xl ${index % 2 === 0 ? 'right-1/2 translate-x-1/2' : 'left-1/2 -translate-x-1/2'}`}>
-                    {index + 1}
-                  </div>
-                  <div className={`p-6 md:p-8 bg-white/10 backdrop-blur-md rounded-xl shadow-lg text-white/90 hover:shadow-2xl transition-all duration-300 w-full max-w-4xl border border-orange-500/30 ${index % 2 === 0 ? 'mr-[calc(50%+24px)]' : 'ml-[calc(50%+24px)]'}`}>
-                    <h4 className="font-bold text-2xl md:text-3xl text-amber-300 mb-2 drop-shadow-md">{item.title}</h4>
-                    <p className="text-lg mt-2 text-gray-300 leading-relaxed drop-shadow-sm">{item.description}</p>
-                    <img src={item.image} alt={item.title} className="mt-6 rounded-lg shadow-lg w-full h-64 md:h-80 object-cover border border-white/10 drop-shadow-xl" />
-                  </div>
-                </div>
-              ))}
-            </div>
-            <p className="mt-12 text-xl text-white font-medium drop-shadow-lg">Practical projects ensure <span className="text-amber-400 font-bold">job-readiness</span>.</p>
-          </div>
-        </section>
-
-        {/* Course Benefits Section - Light Orange-Golden Gradient */}
-        <section ref={benefitsRef} className="relative py-16 bg-gradient-to-br from-white via-white to-white border-b border-orange-200/30">
-          <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/subtle-dots.png')]"></div>
-          <div className="container mx-auto px-4 max-w-7xl text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Course Benefits That Stand Out</h2>
-            <p className="text-lg text-gray-700 mb-12 max-w-3xl mx-auto leading-relaxed">These benefits ensure you gain marketable skills and accelerate your career.</p>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {courseBenefits.map((benefit, index) => (
-                <div key={index} className="benefit-card bg-amber-100/30 backdrop-blur-sm p-6 md:p-8 rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-orange-300/60 flex flex-col items-center text-center group">
-                  <div className="w-16 h-16 md:w-20 md:h-20 flex items-center justify-center bg-gradient-to-br from-orange-500 to-amber-600 rounded-full mb-4 shadow-inner text-white text-2xl md:text-3xl group-hover:scale-110 transition-transform duration-300 flex-shrink-0">
-                    {benefit.icon}
-                  </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">{benefit.title}</h3>
-                  <p className="text-base text-gray-700 leading-relaxed">{benefit.text}</p>
-                </div>
-              ))}
-            </div>
-            <button className="inline-flex items-center px-10 py-5 mt-12 text-lg font-bold rounded-full shadow-xl text-white bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 transition-all transform hover:scale-105 border border-orange-300/60">
-              Ride with us
-              <FaArrowRight className="ml-3 text-2xl" />
-            </button>
-          </div>
-        </section>
-
-        {/* Certifications Section - Light Orange-Golden Gradient */}
-        <section ref={certRef} className="relative py-16 bg-gradient-to-br from-orange-100 via-amber-100 to-yellow-100">
-          <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
-          <div className="container mx-auto px-4 max-w-7xl text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Get Certified</h2>
-            <p className="text-lg text-gray-700 mb-12 max-w-3xl mx-auto leading-relaxed">Earn the Master's in Digital Marketing Certificate from Inymart Academy, plus:</p>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[
-                { icon: <FaGoogle />, text: 'Google Digital Garage', color: 'orange-700' },
-                { icon: <span>HubSpot</span>, text: 'Digital Advertising', color: 'amber-600' },
-                { icon: <span>Semrush</span>, text: 'SEO Certification', color: 'orange-700' },
-              ].map((cert, index) => (
-                <div key={index} className="cert-card bg-white/95 backdrop-blur-sm p-6 rounded-xl shadow-md flex items-center justify-center text-gray-900 font-semibold text-lg hover:shadow-lg transition-shadow duration-300 border border-orange-300/60 group">
-                  <span className={`text-${cert.color} text-3xl mr-3 group-hover:scale-110 transition-transform`}>{cert.icon}</span>
-                  {cert.text}
-                </div>
-              ))}
-            </div>
-            <p className="mt-8 text-xl text-gray-900 font-medium">+ 12 more industry-recognized certifications. These boost your professional profile.</p>
-          </div>
-        </section>
-
-        {/* Enroll Today Section - Light Orange-Golden Gradient */}
-        <section ref={enrollRef} className="relative py-16 border-y border-orange-200/30">
-          <div className="absolute inset-0 bg-gradient-to-br from-orange-100 via-amber-100 to-yellow-100"></div>
-          <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/noisy-grid.png')]"></div>
-          <div className="container mx-auto px-4 max-w-7xl relative z-10">
-            <div 
-              className="bg-cover bg-center bg-no-repeat rounded-3xl p-8 md:p-12 text-center shadow-xl border border-white/30 backdrop-blur-sm relative overflow-hidden max-w-4xl mx-auto" 
-              style={{ backgroundImage: "url('https://images.pexels.com/photos/4240586/pexels-photo-4240586.jpeg')" }}
+            {/* Top Header */}
+            <div
+                style={{
+                    background: `linear-gradient(135deg, red, red)`,
+                    color: DM_DARK_BG,
+                    borderBottom: `2px solid ${DM_ACCENT_GLOW}`,
+                }}
+                className="w-full py-4 text-center z-20 fixed top-0"
             >
-              <div className="absolute inset-0 bg-gradient-to-r from-orange-800/90 via-amber-500/80 to-orange-600/30 rounded-3xl"></div>
-              <div className="relative z-10">
-                <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 drop-shadow-lg">Ready to Transform Your Career?</h2>
-                <p className="text-xl text-white/95 mb-6 max-w-3xl mx-auto leading-relaxed drop-shadow-md">
-                  Enroll in our cutting-edge Digital Marketing Course and unlock your full potential with Generative AI-powered training and industry-recognized certifications.
-                </p>
-                <button className="inline-flex items-center px-10 py-4 text-lg font-bold rounded-full shadow-xl text-white bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 transition-all transform hover:scale-105 mb-8 border border-white/20">
-                  Enroll Now
-                  <FaArrowRight className="ml-3 text-2xl" />
-                </button>
-                <div className="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-8 text-lg">
-                  <div className="flex items-center space-x-3">
-                    <FaPhoneAlt className="text-orange-400 text-2xl" />
-                    <span className="font-semibold text-white drop-shadow-sm">+91 98765 43210</span>
-                  </div>
-                  <div className="flex items-center space-x-3">
-                    <span className="text-orange-400 text-2xl">✉</span>
-                    <span className="font-semibold text-white drop-shadow-sm">madurai@inymart.com</span>
-                  </div>
-                </div>
-              </div>
+                <h1 className="text-lg sm:text-md font-bold text-white tracking-tight">
+                    Introducing new digital marketing mastery
+                </h1>
             </div>
-          </div>
-        </section>
-      </div>
-    </div>
-  );
+
+            {/* Hero Section with Header */}
+            <motion.header
+                style={{
+                    background: `rgba(28, 28, 42, 0.03)`,
+                    backdropFilter: 'blur(12px)',
+                    minHeight: '100vh',
+                    width: '100vw',
+                    margin: 0,
+                    padding: 0,
+                }}
+                className="relative z-10 text-center flex flex-col items-center justify-center"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 1.2, ease: 'easeOut' }}
+            >
+                <div className="w-full">
+                    <Header />
+                </div>
+                <div className="max-w-7xl mx-auto px-4 sm:px-8 md:pt-60 w-full">
+                   <img
+                   style={{
+                    backgroundRepeat:`no-repeat`,
+                }}
+                        src={Blogbg}
+                        alt="Digital Marketing Hero"
+                        className="absolute z-[-1] inset-0 w-full h-full object-cover opacity-50"
+                    />
+                    <motion.h1
+                        className="text-4xl sm:text-5xl md:text-6xl  mt-6 font-semibold mb-6 tracking-tight leading-tight"
+                        initial={{ opacity: 0, y: -20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8, delay: 0.2 }}
+                    >
+                        <LavaText className="text-5xl md:text-5xl opacity-100">Complete Guide to Digital Marketing in 2025</LavaText>
+                    </motion.h1>
+                    <p className="max-w-4xl mx-auto text-lg sm:text-xl opacity-100 mb-6 leading-relaxed font-light  ">
+                        Master AI-powered personalization, SEO, content marketing, and fast-track your career with expert insights and 100% placement support.
+                    </p>
+                    <div className="flex justify-center space-x-6">
+                        <LavaButton href="#main-content">Explore Guide <Sparkles className="w-5 h-5 ml-2" /></LavaButton>
+                        <LavaButton href="#contact" isOutline={true}>Book Free Demo</LavaButton>
+                    </div>
+                   
+                </div>
+            </motion.header>
+
+            {/* Main Content Layout */}
+            <div className="max-w-7xl mx-auto px-4 sm:px-8 py-16 relative z-10">
+                <div id="main-content" className="grid grid-cols-1 lg:grid-cols-4 gap-12">
+                    {/* Main Article Column */}
+                    <main className="lg:col-span-3">
+                        {/* Quick Answer (Section 0) */}
+                        <AnimatedSection id="quick-answer" delay={0.1}>
+                            <ContentCard className="mb-12 border-l-8" style={{ borderColor: DM_LAVA_START }}>
+                                <h2 style={{ color: DM_GOLDEN_END }} className="text-3xl font-semibold mb-6 flex items-center">
+                                    <Lightbulb className="w-7 h-7 mr-3" /> Quick Answer: Your Digital Marketing Blueprint
+                                </h2>
+                                <p className="text-lg leading-relaxed opacity-90  ">
+                                    Digital marketing promotes products or brands through online channels like search engines, social media, email, and websites. In 2025, it includes SEO, content marketing, social media, PPC, and AI-powered personalization. Whether you're exploring career options or looking to upskill, this guide covers fundamentals to advanced strategies—and how quality training with placement support can fast-track your success.
+                                </p>
+                                <img
+                                    src="https://images.pexels.com/photos/3194521/pexels-photo-3194521.jpeg"
+                                    alt="Digital Marketing Overview"
+                                    className="w-full h-48 object-cover rounded-lg mt-6"
+                                />
+                            </ContentCard>
+                        </AnimatedSection>
+
+                        {/* What is Digital Marketing? (Section 1) */}
+                        <AnimatedSection id="section-0" delay={0.3}>
+                            <section className="mb-16" style={{ background: `rgba(10, 10, 18, 0.6)`, backdropFilter: 'blur(12px)', borderRadius: '1rem', padding: '2rem' }}>
+                                <h2 className="text-4xl font-semibold mb-8 flex items-center pt-4">
+                                    <BarChart3 className="w-8 h-8 mr-3" style={{ color: DM_GOLDEN_END }} /> What is Digital Marketing?
+                                </h2>
+                                <p className="mb-6 text-lg leading-relaxed opacity-90  ">
+                                    Digital marketing is the strategic use of internet-based platforms to connect with customers, build brand awareness, and drive business growth. Unlike traditional marketing that relies on print ads or TV commercials, digital marketing leverages online channels where people spend most of their time today.
+                                </p>
+                                <div className="grid md:grid-cols-2 gap-6">
+                                    <ContentCard className="p-6">
+                                        <h4 style={{ color: DM_LAVA_START }} className="text-2xl font-semibold mb-5">
+                                            Core Digital Primitives:
+                                        </h4>
+                                        <ul className="list-none space-y-4 text-lg  ">
+                                            <li className="flex items-center"><span style={{ color: DM_GOLDEN_END }} className="mr-4 text-2xl">⚡</span>Search engine visibility and optimization</li>
+                                            <li className="flex items-center"><span style={{ color: DM_GOLDEN_END }} className="mr-4 text-2xl">💡</span>Data-driven decision making</li>
+                                            <li className="flex items-center"><span style={{ color: DM_GOLDEN_END }} className="mr-4 text-2xl">💬</span>Two-way customer communication</li>
+                                            <li className="flex items-center"><span style={{ color: DM_GOLDEN_END }} className="mr-4 text-2xl">👤</span>Personalized user experiences</li>
+                                            <li className="flex items-center"><span style={{ color: DM_GOLDEN_END }} className="mr-4 text-2xl">📈</span>Measurable ROI on campaigns</li>
+                                        </ul>
+                                    </ContentCard>
+                                    <img
+                                        src="https://images.pexels.com/photos/927451/pexels-photo-927451.jpeg"
+                                        alt="Digital Marketing Channels"
+                                        className="w-full h-64 object-cover rounded-lg"
+                                    />
+                                </div>
+                            </section>
+                        </AnimatedSection>
+
+                        {/* Why Digital Marketing Matters in 2025 (Section 2) */}
+                        <AnimatedSection id="section-1" delay={0.4}>
+                            <section className="mb-16" style={{ background: `rgba(28, 28, 42, 0.6)`, backdropFilter: 'blur(12px)', borderRadius: '1rem', padding: '2rem' }}>
+                                <h2 className="text-4xl font-semibold mb-8 flex items-center pt-4">
+                                    <TrendingUp className="w-8 h-8 mr-3" style={{ color: DM_GOLDEN_END }} /> Why Digital Marketing Matters in 2025
+                                </h2>
+                                <p className="mb-8 text-lg leading-relaxed opacity-90  ">
+                                    Over 5.4 billion people are now active internet users. Your customers are online, researching products, reading reviews, and making purchase decisions through digital channels.
+                                </p>
+                                <div className="grid md:grid-cols-2 gap-6">
+                                    {[
+                                        { title: 'Cost-Effective', desc: 'Small businesses compete with giants using targeted campaigns at a fraction of traditional ad costs.', icon: <DollarSign className="w-6 h-6" style={{ color: DM_LAVA_START }} /> },
+                                        { title: 'Measurable Results', desc: 'Detailed analytics show exactly who viewed, clicked, and converted on your campaigns. Zero guesswork.', icon: <BarChart3 className="w-6 h-6" style={{ color: DM_LAVA_START }} /> },
+                                        { title: 'Precise Targeting', desc: 'Reach 25-34-year-old fitness enthusiasts in Madurai through demographic and behavior-based filters.', icon: <Users className="w-6 h-6" style={{ color: DM_LAVA_START }} /> },
+                                        { title: 'High-Demand Career', desc: 'Businesses invest 60-70% of budgets digitally, driving a constant, premium demand for skilled professionals.', icon: <Briefcase className="w-6 h-6" style={{ color: DM_LAVA_START }} /> },
+                                    ].map((point, index) => (
+                                        <ContentCard key={index} className="p-6">
+                                            <div className="flex items-center mb-3">
+                                                <div className="p-2 rounded-full" style={{ background: DM_CODE_BG }}>{point.icon}</div>
+                                                <strong style={{ color: DM_GOLDEN_END }} className="text-xl font-semibold ml-4">{point.title}</strong>
+                                            </div>
+                                            <p className="text-base opacity-90 mt-2  ">{point.desc}</p>
+                                        </ContentCard>
+                                    ))}
+                                </div>
+                                <img
+                                    src="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg"
+                                    alt="Digital Marketing Impact"
+                                    className="w-full h-48 object-cover rounded-lg mt-6"
+                                />
+                            </section>
+                        </AnimatedSection>
+
+                        {/* Types of Digital Marketing (Section 3) */}
+                        <AnimatedSection id="section-2" delay={0.5}>
+                            <section className="mb-16" style={{ background: `rgba(40, 40, 60, 0.6)`, backdropFilter: 'blur(12px)', borderRadius: '1rem', padding: '2rem' }}>
+                                <h2 className="text-4xl font-semibold mb-8 flex items-center pt-4">
+                                    <Zap className="w-8 h-8 mr-3" style={{ color: DM_GOLDEN_END }} /> Core Disciplines of Digital Marketing
+                                </h2>
+                                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                    {[
+                                        { title: 'SEO & SEM', detail: 'Optimizes websites for higher organic search rankings. Essential for storefront visibility.', image: 'https://images.pexels.com/photos/267350/pexels-photo-267350.jpeg' },
+                                        { title: 'PPC Advertising', detail: 'Paid ads for instant results. Ideal for promotions and quick product launches.', image: 'https://images.pexels.com/photos/265087/pexels-photo-265087.jpeg' },
+                                        { title: 'Social Media', detail: 'Build communities and drive influence on platforms like Instagram, LinkedIn, and YouTube.', image: 'https://images.pexels.com/photos/158826/structure-light-led-movement-158826.jpeg' },
+                                        { title: 'Content Strategy', detail: 'Creating valuable blogs, videos, and eBooks to attract, engage, and build brand trust.', image: 'https://images.pexels.com/photos/3194521/pexels-photo-3194521.jpeg' },
+                                        { title: 'Email Automation', detail: 'Targeted messages to nurture leads and drive conversions ($42 ROI per $1 spent).', image: 'https://images.pexels.com/photos/590016/pexels-photo-590016.jpeg' },
+                                        { title: 'Video & Visuals', detail: 'High-impact content for YouTube and TikTok, generating 1200% more shares.', image: 'https://images.pexels.com/photos/3082341/pexels-photo-3082341.jpeg' },
+                                    ].map((item, index) => (
+                                        <ContentCard key={index} className="p-0 overflow-hidden rounded-xl">
+                                            <img src={item.image} alt={item.title} className="w-full h-40 object-cover transition-transform duration-500 hover:scale-105" />
+                                            <div className="p-6">
+                                                <h4 style={{ color: DM_LAVA_START }} className="text-xl font-semibold mb-3">{item.title}</h4>
+                                                <p className="text-base opacity-90  ">{item.detail}</p>
+                                            </div>
+                                        </ContentCard>
+                                    ))}
+                                </div>
+                            </section>
+                        </AnimatedSection>
+
+                        {/* How to Start Your Digital Marketing Journey (Section 4) */}
+                        <AnimatedSection id="section-3" delay={0.6}>
+                            <section className="mb-16" style={{ background: `rgba(28, 28, 42, 0.6)`, backdropFilter: 'blur(12px)', borderRadius: '1rem', padding: '2rem' }}>
+                                <h2 className="text-4xl font-semibold mb-8 flex items-center pt-4">
+                                    <BookOpen className="w-8 h-8 mr-3" style={{ color: DM_GOLDEN_END }} /> How to Start Your Digital Marketing Journey
+                                </h2>
+                                <h3 style={{ color: DM_LAVA_START }} className="text-2xl font-semibold mb-6 mt-8">
+                                    Step 1: Choose Your Learning Velocity
+                                </h3>
+                                <div className="grid md:grid-cols-3 gap-6">
+                                    {[
+                                        { title: 'Self-Learning (6-12 mos)', desc: 'Cost-effective but slow, lacks mentorship, and zero job placement support.', icon: <Clock className="w-10 h-10 mx-auto" />, highlight: false },
+                                        { title: 'Online Courses (3-6 mos)', desc: 'Structured basics, but lacks crucial hands-on projects and career guidance.', icon: <BookOpen className="w-10 h-10 mx-auto" />, highlight: false },
+                                        { title: 'Pro Training + Placement (3-4 mos)', desc: 'The Fast Track: Comprehensive, live projects, mentorship, and guaranteed job placement.', icon: <Zap className="w-10 h-10 mx-auto" />, highlight: true },
+                                    ].map((item, index) => (
+                                        <ContentCard key={index} className="p-6 text-center" isHighlight={item.highlight}>
+                                            <div style={{ color: item.highlight ? DM_LAVA_START : DM_GOLDEN_END }} className="mb-3">{item.icon}</div>
+                                            <p style={{ color: item.highlight ? DM_LAVA_START : DM_GOLDEN_END }} className="font-semibold text-xl mb-3">{item.title}</p>
+                                            <p className="text-base opacity-80  ">{item.desc}</p>
+                                        </ContentCard>
+                                    ))}
+                                </div>
+                                <img
+                                    src="https://images.pexels.com/photos/3184297/pexels-photo-3184297.jpeg"
+                                    alt="Learning Pathways"
+                                    className="w-full h-48 object-cover rounded-lg mt-6"
+                                />
+                                <h3 style={{ color: DM_LAVA_START }} className="text-2xl font-semibold mb-6 mt-10">
+                                    Step 2: Master the Skill Matrix
+                                </h3>
+                                <div className="grid md:grid-cols-3 gap-6">
+                                    {[
+                                        { title: 'Technical Skills', items: ['SEO and keyword research', 'Google Analytics & data analysis', 'PPC campaign management', 'Email marketing platforms'], icon: <Code className="w-5 h-5 mr-2" /> },
+                                        { title: 'Creative Skills', items: ['Content writing & copywriting', 'Graphic design (Canva, Adobe)', 'Video editing basics', 'Visual storytelling'], icon: <MessageSquare className="w-5 h-5 mr-2" /> },
+                                        { title: 'Analytical Skills', items: ['Data interpretation', 'A/B testing', 'ROI calculation', 'Performance reporting'], icon: <BarChart3 className="w-5 h-5 mr-2" /> },
+                                    ].map((skill, index) => (
+                                        <ContentCard key={index} className="p-6">
+                                            <h4 style={{ color: DM_GOLDEN_END }} className="font-semibold text-xl mb-4 flex items-center">
+                                                {skill.icon}{skill.title}
+                                            </h4>
+                                            <ul className="list-disc list-inside space-y-2 text-base opacity-80   ml-2">
+                                                {skill.items.map((item, i) => <li key={i}>{item}</li>)}
+                                            </ul>
+                                        </ContentCard>
+                                    ))}
+                                </div>
+                                <h3 style={{ color: DM_LAVA_START }} className="text-2xl font-semibold mb-6 mt-10">
+                                    Steps 3-5: Certification, Experience, & Placement
+                                </h3>
+                                <p className="text-lg leading-relaxed opacity-90  ">
+                                    <strong style={{ color: DM_GOLDEN_END }}>Step 3: Certify:</strong> Get official Google, HubSpot, and Semrush certifications. <strong className="italic opacity-80">Remember: Certs + Experience = Job!</strong><br />
+                                    <strong style={{ color: DM_GOLDEN_END }}>Step 4: Build Experience:</strong> Manage live campaigns and create measurable results via quality training programs.<br />
+                                    <strong style={{ color: DM_GOLDEN_END }}>Step 5: Placement:</strong> Leverage resume building, mock interviews, and direct hiring connections to secure your role.
+                                </p>
+                            </section>
+                        </AnimatedSection>
+
+                        {/* Career Opportunities & Salary (Section 5) */}
+                        <AnimatedSection id="section-4" delay={0.7}>
+                            <section className="mb-16" style={{ background: `rgba(40, 40, 60, 0.6)`, backdropFilter: 'blur(12px)', borderRadius: '1rem', padding: '2rem' }}>
+                                <h2 className="text-4xl font-semibold mb-8 flex items-center pt-4">
+                                    <Briefcase className="w-8 h-8 mr-3" style={{ color: DM_GOLDEN_END }} /> Career Opportunity Matrix & Compensation
+                                </h2>
+                                <p className="mb-8 text-lg leading-relaxed opacity-90  ">
+                                    The digital economy is booming, projected to grow by 10% annually through 2030. Explore the trajectory and earning potential in this high-growth field.
+                                </p>
+                                <div className="grid lg:grid-cols-3 gap-8 mb-10">
+                                    {careerLevels.slice(0, 3).map((level, index) => (
+                                        <motion.div
+                                            key={index}
+                                            className="p-6 rounded-xl relative overflow-hidden"
+                                            style={{
+                                                background: `rgba(28, 28, 42, 0.6)`,
+                                                border: `2px solid ${level.color === 'text-red-500' ? DM_LAVA_START : DM_GOLDEN_END}`,
+                                                boxShadow: index === 2 ? `0 0 25px ${DM_LAVA_GLOW}` : `0 0 15px ${DM_ACCENT_GLOW}`,
+                                                backdropFilter: 'blur(12px)',
+                                            }}
+                                            whileHover={{ scale: 1.05 }}
+                                            transition={{ type: 'spring', stiffness: 300 }}
+                                        >
+                                            <div className="flex items-center mb-4">
+                                                <div className={`p-3 rounded-full mr-4 ${level.color}`} style={{ backgroundColor: DM_CODE_BG }}>{level.icon}</div>
+                                                <h3 className="text-2xl font-semibold"><LavaText>{level.level}</LavaText></h3>
+                                            </div>
+                                            <div className="pl-4 border-l-4" style={{ borderColor: level.color === 'text-red-500' ? DM_LAVA_START : DM_GOLDEN_END }}>
+                                                <p className="text-base opacity-80 font-medium italic mb-2  ">Key Roles:</p>
+                                                <p className="text-lg font-semibold leading-relaxed  ">{level.roles}</p>
+                                            </div>
+                                        </motion.div>
+                                    ))}
+                                    <motion.div
+                                        className="p-6 rounded-xl relative overflow-hidden lg:col-span-3"
+                                        style={{
+                                            background: `rgba(40, 40, 60, 0.6)`,
+                                            border: `2px solid ${DM_GOLDEN_END}`,
+                                            boxShadow: `0 0 15px ${DM_ACCENT_GLOW}`,
+                                            backdropFilter: 'blur(12px)',
+                                        }}
+                                        whileHover={{ scale: 1.01 }}
+                                        transition={{ type: 'spring', stiffness: 300 }}
+                                    >
+                                        <div className="flex items-center">
+                                            <div className="p-3 rounded-full mr-4 text-green-500" style={{ backgroundColor: DM_CARD_BG }}>{careerLevels[3].icon}</div>
+                                            <h3 className="text-2xl font-semibold mr-4"><LavaText>{careerLevels[3].level}:</LavaText></h3>
+                                            <p className="text-xl font-semibold  ">Earn <strong style={{ color: DM_LAVA_START }}>₹50,000 - 2,00,000+ monthly</strong> working globally.</p>
+                                        </div>
+                                    </motion.div>
+                                </div>
+                                <ContentCard className="p-8 mt-10" isHighlight={true}>
+                                    <h4 style={{ color: DM_GOLDEN_END }} className="text-3xl font-semibold mb-8 flex items-center">
+                                        Annual Salary Expectations (INR - All India)
+                                    </h4>
+                                    <div className="space-y-6">
+                                        {[
+                                            { level: 'Entry-Level', range: '₹3 - 6 Lakhs', width: '30%', color: '#3B82F6' },
+                                            { level: 'Mid-Level', range: '₹6 - 15 Lakhs', width: '60%', color: DM_GOLDEN_END },
+                                            { level: 'Senior-Level', range: '₹15 - 40+ Lakhs', width: '90%', color: DM_LAVA_START },
+                                        ].map((data, index) => (
+                                            <div key={index}>
+                                                <div className="flex justify-between items-center mb-1">
+                                                    <span className="text-lg font-semibold  ">{data.level}</span>
+                                                    <span style={{ color: data.color }} className="text-lg font-semibold">{data.range}</span>
+                                                </div>
+                                                <div className="h-4 rounded-full w-full" style={{ backgroundColor: DM_CODE_BG }}>
+                                                    <motion.div
+                                                        className="h-full rounded-full"
+                                                        style={{ backgroundColor: data.color }}
+                                                        initial={{ width: 0 }}
+                                                        whileInView={{ width: data.width }}
+                                                        transition={{ duration: 1.5, delay: 0.2 * index }}
+                                                        viewport={{ once: true }}
+                                                    ></motion.div>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                    <p className="mt-8 italic text-base opacity-80  ">
+                                        Note: Local entry salaries (Madurai/Tamil Nadu) typically start at ₹2.5 - 4 lakhs.
+                                    </p>
+                                </ContentCard>
+                            </section>
+                        </AnimatedSection>
+
+                        {/* Choosing the Right Training Institute (Section 6) */}
+                        <AnimatedSection id="section-5" delay={0.8}>
+                            <section className="mb-16" style={{ background: `rgba(28, 28, 42, 0.6)`, backdropFilter: 'blur(12px)', borderRadius: '1rem', padding: '2rem' }}>
+                                <h2 className="text-4xl font-semibold mb-8 flex items-center pt-4">
+                                    <CheckCircle className="w-8 h-8 mr-3" style={{ color: DM_GOLDEN_END }} /> Choosing Your High-Impact Training Partner
+                                </h2>
+                                <h4 style={{ color: DM_LAVA_START }} className="text-2xl font-semibold mb-6">
+                                    ✅ Key Features of Quality Programs:
+                                </h4>
+                                <div className="grid md:grid-cols-2 gap-6">
+                                    {[
+                                        { title: '100% Placement Guarantee', desc: 'Full support: resume building, mock interviews, and direct hiring connections.', icon: <Briefcase className="w-6 h-6" /> },
+                                        { title: 'Hands-On Live Projects', desc: 'Manage actual campaigns and budgets to build a portfolio of measurable results.', icon: <Code className="w-6 h-6" /> },
+                                        { title: 'Industry-Expert Trainers', desc: 'Learn from current practitioners, not just academic instructors, for real-world insights.', icon: <Users className="w-6 h-6" /> },
+                                        { title: 'AI & Future-Proof Curriculum', desc: 'Covers SEO, SEM, SMM, Analytics, and crucial AI integration in marketing.', icon: <Sparkles className="w-6 h-6" /> },
+                                    ].map((feature, index) => (
+                                        <ContentCard key={index} className="p-6 flex items-start" isHighlight={false}>
+                                            <span style={{ color: DM_LAVA_START }} className="flex-shrink-0 mr-4 mt-1">{feature.icon}</span>
+                                            <div>
+                                                <strong style={{ color: DM_GOLDEN_END }} className="font-semibold text-lg">{feature.title}</strong>
+                                                <p className="text-sm opacity-80 mt-1  ">{feature.desc}</p>
+                                            </div>
+                                        </ContentCard>
+                                    ))}
+                                </div>
+                                <img
+                                    src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg"
+                                    alt="Training Features"
+                                    className="w-full h-48 object-cover rounded-lg mt-6"
+                                />
+                                <h4 style={{ color: DM_LAVA_START }} className="text-2xl font-semibold mb-6 mt-10">
+                                    ❌ Red Flags to Avoid:
+                                </h4>
+                                <div className="grid md:grid-cols-2 gap-6 text-red-400">
+                                    <p className="text-lg flex items-start  "><XCircle className="w-6 h-6 mr-4 flex-shrink-0" />No live projects or practical training</p>
+                                    <p className="text-lg flex items-start  "><XCircle className="w-6 h-6 mr-4 flex-shrink-0" />No placement support or vague promises</p>
+                                    <p className="text-lg flex items-start  "><XCircle className="w-6 h-6 mr-4 flex-shrink-0" />Outdated curriculum or no student reviews</p>
+                                    <p className="text-lg flex items-start  "><XCircle className="w-6 h-6 mr-4 flex-shrink-0" />Trainers with no current industry experience</p>
+                                </div>
+                            </section>
+                        </AnimatedSection>
+
+                        {/* Frequently Asked Questions (Section 7) */}
+                        <AnimatedSection id="section-6" delay={0.9}>
+                            <section className="mb-16" style={{ background: `rgba(40, 40, 60, 0.6)`, backdropFilter: 'blur(12px)', borderRadius: '1rem', padding: '2rem' }}>
+                                <h2 className="text-4xl font-semibold mb-8 flex items-center pt-4">
+                                    <MessageSquare className="w-8 h-8 mr-3" style={{ color: DM_GOLDEN_END }} /> Frequently Asked Questions
+                                </h2>
+                                <AnimatePresence>
+                                    {[
+                                        { q: 'Is digital marketing hard to learn?', a: 'It is beginner-friendly, requiring curiosity and creativity over technical coding. With focused training, anyone can become proficient in 3-4 months.' },
+                                        { q: 'How long does it take to learn digital marketing?', a: 'Professional training condenses the learning curve to 3-4 months, providing structured learning, projects, and placement support for the fastest route to a job.' },
+                                        { q: 'Do I need a degree in marketing?', a: 'No! The industry values skills and measurable results over formal degrees. A strong portfolio and certifications are far more important.' },
+                                        { q: 'What is the benefit of 100% placement guarantee?', a: 'It ensures comprehensive support (resume, interviews, company connections) until you secure a job, dramatically accelerating your career launch.' },
+                                    ].map((faq, index) => (
+                                        <motion.details
+                                            key={index}
+                                            style={{ background: `rgba(28, 28, 42, 0.6)`, boxShadow: `0 4px 15px rgba(0,0,0,0.4)`, border: `1px solid ${DM_ACCENT_GLOW}`, backdropFilter: 'blur(12px)' }}
+                                            className="mb-4 p-6 rounded-xl cursor-pointer"
+                                            initial={{ opacity: 0, y: 20 }}
+                                            whileInView={{ opacity: 1, y: 0 }}
+                                            transition={{ duration: 0.5, delay: index * 0.1 }}
+                                        >
+                                            <summary className="text-lg font-semibold text-white hover:text-[${DM_GOLDEN_END}] transition duration-200">
+                                                {faq.q}
+                                            </summary>
+                                            <p className="mt-4 text-base leading-relaxed opacity-90  ">{faq.a}</p>
+                                        </motion.details>
+                                    ))}
+                                </AnimatePresence>
+                            </section>
+                        </AnimatedSection>
+
+                        {/* Key Takeaways (Section 8) */}
+                        <AnimatedSection id="key-takeaways" delay={1.0}>
+                            <section
+                                style={{
+                                    background: `rgba(28, 28, 42, 0.6)`,
+                                    boxShadow: `0 8px 30px ${DM_LAVA_GLOW}`,
+                                    border: `2px solid ${DM_LAVA_START}`,
+                                    backdropFilter: 'blur(12px)',
+                                }}
+                                className="p-10 rounded-2xl mb-16"
+                            >
+                                <h2 style={{ color: DM_LAVA_START }} className="text-3xl font-semibold mb-6 flex items-center">
+                                    <Sun className="w-8 h-8 mr-3" /> Key Takeaways
+                                </h2>
+                                <ul className="list-none space-y-4 text-lg  ">
+                                    <li className="flex items-center"><span style={{ color: DM_GOLDEN_END }} className="text-3xl mr-4">🚀</span>No technical degree or coding required</li>
+                                    <li className="flex items-center"><span style={{ color: DM_GOLDEN_END }} className="text-3xl mr-4">🚀</span>Quality training with placement fast-tracks careers</li>
+                                    <li className="flex items-center"><span style={{ color: DM_GOLDEN_END }} className="text-3xl mr-4">🚀</span>Hands-on projects outweigh theory</li>
+                                </ul>
+                                <p className="mt-8 text-xl font-semibold italic opacity-90  ">
+                                    Demand for skilled digital marketers exceeds supply. Start now to seize the opportunity.
+                                </p>
+                                <img
+                                    src="https://images.pexels.com/photos/3184296/pexels-photo-3184296.jpeg"
+                                    alt="Key Takeaways"
+                                    className="w-full h-48 object-cover rounded-lg mt-6"
+                                />
+                            </section>
+                        </AnimatedSection>
+                    </main>
+
+                    {/* Sidebar Column */}
+                    <aside className="lg:col-span-1 lg:sticky lg:top-8 lg:self-start">
+                        {/* Search Section */}
+                        <SidebarSection title="Search Guide">
+                            <div className="relative">
+                                <input
+                                    type="text"
+                                    placeholder="Search..."
+                                    style={{ background: DM_CODE_BG, border: `1px solid ${DM_ACCENT_GLOW}`, color: DM_TEXT_LIGHT }}
+                                    className="w-full p-4 pl-6 rounded-full focus:outline-none focus:ring-2 focus:ring-[${DM_GOLDEN_END}] transition duration-300 placeholder-opacity-70  "
+                                />
+                                <span style={{ color: DM_LAVA_START }} className="absolute right-4 top-1/2 transform -translate-y-1/2 cursor-pointer">
+                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
+                                    </svg>
+                                </span>
+                            </div>
+                        </SidebarSection>
+
+                        {/* Author/Expert Section */}
+                        <SidebarSection title="About Inymart Academy Expert">
+                            <div className="text-center">
+                                <div
+                                    style={{ backgroundImage: `linear-gradient(135deg, ${DM_LAVA_START}, ${DM_GOLDEN_END})` }}
+                                    className="w-32 h-32 rounded-full mx-auto mb-6 p-1 overflow-hidden"
+                                >
+                                    <div className="w-full h-full rounded-full bg-cover bg-center" style={{ backgroundImage: `url('https://images.pexels.com/photos/807598/pexels-photo-807598.jpeg')` }}></div>
+                                </div>
+                                <h4 style={{ color: DM_LAVA_START }} className="text-xl font-semibold mb-2">
+                                    Inymart Academy
+                                </h4>
+                                <p className="text-base opacity-90 mb-4   flex items-center justify-center">
+                                    <MapPin className="w-4 h-4 mr-2" style={{ color: DM_GOLDEN_END }} /> Trichy, Tamil Nadu
+                                </p>
+                                <p className="text-base leading-relaxed opacity-90  ">
+                                    Experts with 10+ years of industry experience, dedicated to securing your high-paying career.
+                                </p>
+                            </div>
+                        </SidebarSection>
+
+                        {/* Recent Posts Section */}
+                        <SidebarSection title="Recent Intelligence Feeds">
+                            <ul className="space-y-6">
+                                {recentPosts.map((post, index) => (
+                                    <li key={index} className="flex items-start group transition-all duration-300 hover:translate-x-1 hover:bg-white/5 p-2 rounded-lg">
+                                        <span className="flex-shrink-0 w-12 h-12 flex items-center justify-center text-xl bg-white/10 rounded-lg mr-4">{post.icon}</span>
+                                        <div>
+                                            <p className="text-sm opacity-60  ">{post.date}</p>
+                                            <a href="#" className="text-base font-semibold hover:text-[${DM_LAVA_START}] transition duration-200">
+                                                {post.title}
+                                            </a>
+                                        </div>
+                                    </li>
+                                ))}
+                            </ul>
+                        </SidebarSection>
+
+                        {/* Call to Action Section */}
+                        <div id="contact">
+                            <SidebarSection title="Career Activation Protocol" className="text-center" style={{ border: `2px solid ${DM_LAVA_START}` }}>
+                                <h3 style={{ color: DM_GOLDEN_END }} className="text-2xl font-semibold mb-4">
+                                    100% Placement Guaranteed!
+                                </h3>
+                                <p className="text-base opacity-90 mb-6  ">
+                                    Secure your career with our free demo class today! Limited seats available.
+                                </p>
+                                <LavaButton href="https://www.inymartacademy.com" className="w-full text-lg">Book Your Free Demo 🚀</LavaButton>
+                            </SidebarSection>
+                        </div>
+
+                        {/* Contact Information */}
+                        <SidebarSection title="Contact Node" className="text-center">
+                            <p style={{ color: DM_LAVA_START }} className="text-lg font-semibold mb-4">
+                                Inymart Academy
+                            </p>
+                            <div className="space-y-3">
+                                <p className="text-base opacity-90   flex items-center justify-center">
+                                    <MapPin className="w-4 h-4 mr-2" style={{ color: DM_GOLDEN_END }} /> Trichy, Tamil Nadu
+                                </p>
+                                <p className="text-base opacity-90   flex items-center justify-center">
+                                    <Phone className="w-4 h-4 mr-2" style={{ color: DM_GOLDEN_END }} /> +91 80565 53322
+                                </p>
+                                <p className="text-base opacity-90   flex items-center justify-center">
+                                    <Mail className="w-4 h-4 mr-2" style={{ color: DM_GOLDEN_END }} /> inymart@gmail.com
+                                </p>
+                            </div>
+                        </SidebarSection>
+                    </aside>
+                </div>
+            </div>
+            <Footer />
+        </div>
+    );
 };
 
-export default InymartAcademy;
+export default DigitalMarketingBlogPage;

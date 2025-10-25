@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, CheckCircle, ArrowLeft } from 'lucide-react';
+import { X, CheckCircle, AlertCircle, ArrowLeft } from 'lucide-react';
 
-// You can replace this with the actual image path you want to use
-import popupImage from '../assets/form-img-724x1024.jpg'; 
+// Replace with actual image path
+import popupImage from '../assets/form-img-724x1024.jpg';
 
 // Define the type for the component's props
 interface SunriseOfferPopupProps {
@@ -11,44 +11,51 @@ interface SunriseOfferPopupProps {
 }
 
 const SunriseOfferPopup: React.FC<SunriseOfferPopupProps> = ({ onClose }) => {
-  // State to manage which view is active: 'offer', 'form', or 'success'
-  const [view, setView] = useState<'offer' | 'form' | 'success'>('offer');
+  // State to manage views: 'offer', 'form', 'loading', 'success', or 'error'
+  const [view, setView] = useState<'offer' | 'form' | 'loading' | 'success' | 'error'>('offer');
+  const [errorMessage, setErrorMessage] = useState<string>('');
 
-  // State for form inputs, now including location and occupation
+  // State for form inputs
   const [formData, setFormData] = useState({
     name: '',
     location: '',
     mobile: '',
     email: '',
-    // occupation: '',
   });
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-   const handleSubmit = async (e) => {
-  e.preventDefault();
-  try {
-    const response = await fetch('/api/sunrise_submission.php', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(formData),
-    });
-    const result = await response.json();
-    console.log('Response:', result);
-    alert(result.message);
-    if (result.success) {
-      setFormData({ name: '', location: '', mobile: '', email: '' }); // Reset form
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setView('loading');
+
+    try {
+      const response = await fetch('/api/sunrise_submission.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setFormData({ name: '', location: '', mobile: '', email: '' }); // Reset form
+        setView('success');
+      } else {
+        setErrorMessage(result.message || 'Submission failed. Please try again.');
+        setView('error');
+      }
+    } catch (error) {
+      console.error('Submission error:', error);
+      setErrorMessage('An error occurred. Please try again later.');
+      setView('error');
     }
-  } catch (error) {
-    console.error('Submission error:', error);
-    alert('An error occurred. Please try again later.');
-  }
-};
+  };
 
   // --- Animation Variants ---
   const backdropVariants = {
@@ -63,7 +70,7 @@ const SunriseOfferPopup: React.FC<SunriseOfferPopupProps> = ({ onClose }) => {
       scale: 1,
       opacity: 1,
       y: 0,
-      transition: { type: 'spring', damping: 15, stiffness: 200 }
+      transition: { type: 'spring', damping: 15, stiffness: 200 },
     },
     exit: { scale: 0.8, opacity: 0, y: 50, transition: { duration: 0.3 } },
   };
@@ -72,6 +79,13 @@ const SunriseOfferPopup: React.FC<SunriseOfferPopupProps> = ({ onClose }) => {
     initial: { opacity: 0, x: 20 },
     animate: { opacity: 1, x: 0, transition: { duration: 0.4, ease: 'easeOut' } },
     exit: { opacity: 0, x: -20, transition: { duration: 0.3, ease: 'easeIn' } },
+  };
+
+  const loadingVariants = {
+    animate: {
+      rotate: 360,
+      transition: { repeat: Infinity, duration: 1, ease: 'linear' },
+    },
   };
 
   return (
@@ -98,20 +112,20 @@ const SunriseOfferPopup: React.FC<SunriseOfferPopupProps> = ({ onClose }) => {
 
         {/* Left Side: Image */}
         <div className="hidden md:block md:w-5/12 flex-shrink-0 overflow-hidden">
-  <motion.img
-    src={popupImage}
-    alt="Digital Marketing Mentor"
-    className="w-full h-full object-cover"
-    variants={{
-      hidden: { opacity: 0, x: -100 },
-      visible: { opacity: 1, x: 0, transition: { duration: 1, ease: 'easeOut' } },
-      exit: { opacity: 0, x: 100, transition: { duration: 0.8, ease: 'easeIn' } },
-    }}
-    initial="hidden"
-    animate="visible"
-    exit="exit"
-  />
-</div>
+          <motion.img
+            src={popupImage}
+            alt="Digital Marketing Mentor"
+            className="w-full h-full object-cover"
+            variants={{
+              hidden: { opacity: 0, x: -100 },
+              visible: { opacity: 1, x: 0, transition: { duration: 1, ease: 'easeOut' } },
+              exit: { opacity: 0, x: 100, transition: { duration: 0.8, ease: 'easeIn' } },
+            }}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+          />
+        </div>
 
         {/* Right Side: Content */}
         <div className="w-full md:w-7/12 p-8 sm:p-12 flex flex-col justify-center overflow-hidden">
@@ -124,27 +138,27 @@ const SunriseOfferPopup: React.FC<SunriseOfferPopupProps> = ({ onClose }) => {
                 animate="animate"
                 exit="exit"
               >
-                <h3 className="text-lg font-semibold text-white tracking-wider relative inline-block self-start" style={{ textShadow: '0 0 8px rgba(251, 190, 36, 0.26)' }}>
+                <h3
+                  className="text-lg font-semibold text-white tracking-wider relative inline-block self-start"
+                  style={{ textShadow: '0 0 8px rgba(251, 190, 36, 0.26)' }}
+                >
                   Develop Skills, Get a Job?
                   <span className="absolute bottom-[-8px] left-0 w-2/3 h-[2px] bg-amber-400"></span>
                 </h3>
                 <h2 className="text-3xl lg:text-4xl font-bold mt-8 bg-gradient-to-r from-amber-400 via-orange-500 to-red-500 bg-clip-text text-transparent">
-                  Launch your digital marketing career <span className='text-white'>Within 12 weeks.</span>
+                  Launch your digital marketing career <span className="text-white">Within 12 weeks.</span>
                 </h2>
-                
-                {/* UPDATED: Added tick icons */}
                 <div className="mt-4 space-y-3">
-                    <div className="flex items-center gap-3">
-                        <CheckCircle className="w-5 h-5 text-amber-300 flex-shrink-0" />
-                        <span className="text-gray-300 text-md leading-tight">100% placement assistance</span>
-                    </div>
-                    <div className="flex items-center gap-3">
-                        <CheckCircle className="w-5 h-5 text-amber-300 flex-shrink-0" />
-                        <span className="font-semibold text-gray-300 text-md leading-tight">Learn in Tamil</span>
-                    </div>
+                  <div className="flex items-center gap-3">
+                    <CheckCircle className="w-5 h-5 text-amber-300 flex-shrink-0" />
+                    <span className="text-gray-300 text-md leading-tight">100% placement assistance</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <CheckCircle className="w-5 h-5 text-amber-300 flex-shrink-0" />
+                    <span className="font-semibold text-gray-300 text-md leading-tight">Learn in Tamil</span>
+                  </div>
                 </div>
-
-                <button 
+                <button
                   onClick={() => setView('form')}
                   className="w-full sm:w-auto self-start mt-8 px-8 py-3 text-lg font-bold text-white bg-gradient-to-r from-orange-500 to-red-600 rounded-lg shadow-[0_0_15px_rgba(249,115,22,0.5)] hover:shadow-[0_0_25px_rgba(249,115,22,0.8)] hover:scale-105 transition-all duration-300"
                 >
@@ -162,41 +176,100 @@ const SunriseOfferPopup: React.FC<SunriseOfferPopupProps> = ({ onClose }) => {
                 exit="exit"
                 className="w-full"
               >
-                <button onClick={() => setView('offer')} className="flex items-center gap-2 text-sm text-amber-300 hover:text-amber-100 transition-colors mb-4">
-                    <ArrowLeft size={16} /> Back to Offer
+                <button
+                  onClick={() => setView('offer')}
+                  className="flex items-center gap-2 text-sm text-amber-300 hover:text-amber-100 transition-colors mb-4"
+                >
+                  <ArrowLeft size={16} /> Back to Offer
                 </button>
                 <h2 className="text-3xl font-bold mb-2 bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">
                   Book Your Free Demo
                 </h2>
                 <p className="text-gray-400 mb-6">Fill out your details, and we'll buzz you on your mobile soon!</p>
                 <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-                  {/* UPDATED: Form fields */}
-                  <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="name" className="text-sm font-semibold text-gray-300">Full Name</label>
-                      <input type="text" name="name" id="name" required value={formData.name} onChange={handleInputChange} className="mt-1 w-full bg-[#2a201a] border-2 border-orange-500/30 rounded-md p-2 text-white focus:outline-none focus:border-amber-400 transition-colors" />
+                      <label htmlFor="name" className="text-sm font-semibold text-gray-300">
+                        Full Name
+                      </label>
+                      <input
+                        type="text"
+                        name="name"
+                        id="name"
+                        required
+                        value={formData.name}
+                        onChange={handleInputChange}
+                        className="mt-1 w-full bg-[#2a201a] border-2 border-orange-500/30 rounded-md p-2 text-white focus:outline-none focus:border-amber-400 transition-colors"
+                      />
                     </div>
                     <div>
-                      <label htmlFor="location" className="text-sm font-semibold text-gray-300">Location</label>
-                      <input type="text" name="location" id="location" required value={formData.location} onChange={handleInputChange} className="mt-1 w-full bg-[#2a201a] border-2 border-orange-500/30 rounded-md p-2 text-white focus:outline-none focus:border-amber-400 transition-colors" />
+                      <label htmlFor="location" className="text-sm font-semibold text-gray-300">
+                        Location
+                      </label>
+                      <input
+                        type="text"
+                        name="location"
+                        id="location"
+                        required
+                        value={formData.location}
+                        onChange={handleInputChange}
+                        className="mt-1 w-full bg-[#2a201a] border-2 border-orange-500/30 rounded-md p-2 text-white focus:outline-none focus:border-amber-400 transition-colors"
+                      />
                     </div>
                     <div>
-                      <label htmlFor="mobile" className="text-sm font-semibold text-gray-300">Mobile No</label>
-                      <input type="tel" name="mobile" id="mobile" required value={formData.mobile} onChange={handleInputChange} className="mt-1 w-full bg-[#2a201a] border-2 border-orange-500/30 rounded-md p-2 text-white focus:outline-none focus:border-amber-400 transition-colors" />
+                      <label htmlFor="mobile" className="text-sm font-semibold text-gray-300">
+                        Mobile No
+                      </label>
+                      <input
+                        type="tel"
+                        name="mobile"
+                        id="mobile"
+                        required
+                        value={formData.mobile}
+                        onChange={handleInputChange}
+                        className="mt-1 w-full bg-[#2a201a] border-2 border-orange-500/30 rounded-md p-2 text-white focus:outline-none focus:border-amber-400 transition-colors"
+                      />
                     </div>
-                     <div>
-                      <label htmlFor="email" className="text-sm font-semibold text-gray-300">Email ID</label>
-                      <input type="email" name="email" id="email" required value={formData.email} onChange={handleInputChange} className="mt-1 w-full bg-[#2a201a] border-2 border-orange-500/30 rounded-md p-2 text-white focus:outline-none focus:border-amber-400 transition-colors" />
+                    <div>
+                      <label htmlFor="email" className="text-sm font-semibold text-gray-300">
+                        Email ID
+                      </label>
+                      <input
+                        type="email"
+                        name="email"
+                        id="email"
+                        required
+                        value={formData.email}
+                        onChange={handleInputChange}
+                        className="mt-1 w-full bg-[#2a201a] border-2 border-orange-500/30 rounded-md p-2 text-white focus:outline-none focus:border-amber-400 transition-colors"
+                      />
                     </div>
                   </div>
-                  {/* <div>
-                    <label htmlFor="occupation" className="text-sm font-semibold text-gray-300">Occupation</label>
-                    <input type="text" name="occupation" id="occupation" required value={formData.occupation} onChange={handleInputChange} className="mt-1 w-full bg-[#2a201a] border-2 border-orange-500/30 rounded-md p-2 text-white focus:outline-none focus:border-amber-400 transition-colors" />
-                  </div> */}
-                  <button type="submit" className="w-full mt-2 py-3 text-lg font-bold text-white bg-gradient-to-r from-orange-500 to-red-600 rounded-lg shadow-[0_0_15px_rgba(249,115,22,0.5)] hover:shadow-[0_0_25px_rgba(249,115,22,0.8)] hover:scale-105 transition-all duration-300">
+                  <button
+                    type="submit"
+                    className="w-full mt-2 py-3 text-lg font-bold text-white bg-gradient-to-r from-orange-500 to-red-600 rounded-lg shadow-[0_0_15px_rgba(249,115,22,0.5)] hover:shadow-[0_0_25px_rgba(249,115,22,0.8)] hover:scale-105 transition-all duration-300"
+                  >
                     Submit Details
                   </button>
                 </form>
+              </motion.div>
+            )}
+
+            {view === 'loading' && (
+              <motion.div
+                key="loading"
+                variants={contentVariants}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+                className="text-center flex flex-col items-center justify-center h-full"
+              >
+                <motion.div
+                  className="w-16 h-16 border-4 border-t-amber-400 border-orange-500/30 rounded-full"
+                  variants={loadingVariants}
+                  animate="animate"
+                />
+                <p className="text-gray-300 mt-4">Submitting your details...</p>
               </motion.div>
             )}
 
@@ -209,11 +282,56 @@ const SunriseOfferPopup: React.FC<SunriseOfferPopupProps> = ({ onClose }) => {
                 exit="exit"
                 className="text-center flex flex-col items-center justify-center h-full"
               >
-                <CheckCircle className="text-green-500 w-20 h-20 mb-4" />
+                <motion.div
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1, transition: { type: 'spring', stiffness: 200, damping: 10 } }}
+                >
+                  <CheckCircle className="text-green-500 w-20 h-20 mb-4" />
+                </motion.div>
                 <h2 className="text-3xl font-bold text-white mb-2">Thank You!</h2>
                 <p className="text-gray-300 max-w-xs">
                   Your request for a free demo has been submitted. Our team will get in touch with you soon.
                 </p>
+                <button
+                  onClick={onClose}
+                  className="mt-6 px-6 py-2 text-lg font-bold text-white bg-gradient-to-r from-orange-500 to-red-600 rounded-lg hover:scale-105 transition-all duration-300"
+                >
+                  Close
+                </button>
+              </motion.div>
+            )}
+
+            {view === 'error' && (
+              <motion.div
+                key="error"
+                variants={contentVariants}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+                className="text-center flex flex-col items-center justify-center h-full"
+              >
+                <motion.div
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1, transition: { type: 'spring', stiffness: 200, damping: 10 } }}
+                >
+                  <AlertCircle className="text-red-500 w-20 h-20 mb-4" />
+                </motion.div>
+                <h2 className="text-3xl font-bold text-white mb-2">Oops, Something Went Wrong!</h2>
+                <p className="text-gray-300 max-w-xs mb-4">{errorMessage}</p>
+                <div className="flex gap-4">
+                  <button
+                    onClick={() => setView('form')}
+                    className="px-6 py-2 text-lg font-bold text-white bg-gradient-to-r from-orange-500 to-red-600 rounded-lg hover:scale-105 transition-all duration-300"
+                  >
+                    Try Again
+                  </button>
+                  <button
+                    onClick={onClose}
+                    className="px-6 py-2 text-lg font-bold text-gray-300 border border-orange-500/30 rounded-lg hover:text-white hover:border-amber-400 transition-all duration-300"
+                  >
+                    Close
+                  </button>
+                </div>
               </motion.div>
             )}
           </AnimatePresence>

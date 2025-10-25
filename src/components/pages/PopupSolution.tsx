@@ -49,14 +49,13 @@ export const usePopup = () => {
 interface PopupFormProps {
   isOpen: boolean;
   onClose: () => void;
-  formType?: 'demo' | 'syllabus'; // Made optional to allow fallback
+  formType?: 'demo' | 'syllabus'; 
 }
 
 export const PopupForm: React.FC<PopupFormProps> = ({ isOpen, onClose, formType }) => {
-  // Fallback to 'demo' if no specific type mentioned (defensive prop handling)
+ 
   const effectiveFormType = formType ?? 'demo';
 
-  // Form state
   const [formData, setFormData] = useState({
     reason: '',
     fullName: '',
@@ -67,12 +66,12 @@ export const PopupForm: React.FC<PopupFormProps> = ({ isOpen, onClose, formType 
     message: '',
   });
 
-  // Submission status and response message
+  
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [responseMessage, setResponseMessage] = useState('');
-  const [showSuccess, setShowSuccess] = useState(false); // New state to control success alert visibility
+  const [showSuccess, setShowSuccess] = useState(false); 
 
-  // Reset form when popup opens or formType changes
+ 
   useEffect(() => {
     if (isOpen) {
       setFormData({
@@ -92,7 +91,7 @@ export const PopupForm: React.FC<PopupFormProps> = ({ isOpen, onClose, formType 
 
   if (!isOpen) return null;
 
-  // Handle input changes
+  
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData((prevData) => ({
@@ -101,9 +100,8 @@ export const PopupForm: React.FC<PopupFormProps> = ({ isOpen, onClose, formType 
     }));
   };
 
-  // Handle form submission
   const handleSubmit = async () => {
-    // Validate required fields
+    
     if (!formData.reason || !formData.fullName || !formData.location || !formData.mobileNo || !formData.email || !formData.occupation || !formData.message) {
       setStatus('error');
       setResponseMessage('Please fill in all required fields.');
@@ -114,7 +112,7 @@ export const PopupForm: React.FC<PopupFormProps> = ({ isOpen, onClose, formType 
     setResponseMessage('');
 
     try {
-      // Simulate API call (replace '/api/demo_submission.php' with your actual endpoint)
+      
       const response = await fetch('/api/demo_submission.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
