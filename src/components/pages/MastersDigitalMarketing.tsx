@@ -456,7 +456,7 @@ function DiplomaDigitalMarketing() {
                     </p>
                   </div>
                   <div className="absolute md:bottom-4 sm:bottom-[-23px] right-4 bg-black/50 backdrop-blur-md p-2 rounded-xl text-[10px] lg:text-[14px] font-semibold text-green-300 border border-green-500/30">
-                    Next Batch Starts: September 10, 2025
+                    Next Batch Starts: November 20, 2025
                   </div>
                 </>
               )}

@@ -15,7 +15,6 @@ import Workshop from './components/pages/Workshop';
 import Internship from './components/pages/Internship';
 import AgenticAI from './components/pages/AgenticAI';
 import Thanjavur from './components/pages/Thanjavur.tsx';
-
 import HeroFAQ from './components/HeroFAQ';
 import Contact from './components/pages/Contact';
 import Blog from './components/pages/Blog';
@@ -23,9 +22,8 @@ import Madurai from './components/pages/Madurai';
 import Testimonials from './components/pages/Testimonials';
 import { PopupProvider, PopupForm, usePopup } from './components/pages/PopupSolution';
 
-// Home Page Component
 function HomePage() {
-  const { isPopupOpen, closePopup } = usePopup(); // Access popup context
+  const { isPopupOpen, closePopup } = usePopup(); 
 
   return (
     <div className="min-h-screen bg-white">
@@ -55,7 +53,7 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/blog" element={<Blog />} />
-          <Route path="/madurai" element={<Madurai />} />
+          <Route path="/digital-marketing-course-in-madurai" element={<Madurai />} />
           <Route path="/thanjavur" element={<Thanjavur />} />
           <Route path="/student-application" element={<StudentForm />} />
           <Route path="/community" element={<Testimonials />} />

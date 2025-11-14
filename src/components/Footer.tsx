@@ -139,7 +139,7 @@ const Footer = () => {
           <p className="text-gray-400 text-sm md:text-base">
             © {new Date().getFullYear()} Inymart Academy. All Rights Reserved. |
             <a
-              href="https://inymartacademy.com/madurai"
+              href="https://inymartacademy.com/digital-marketing-course-in-madurai"
               target="_blank"
               rel="noopener noreferrer"
               className="text-orange-400 cursor-pointer hover:underline transition-all duration-300 ml-1"
