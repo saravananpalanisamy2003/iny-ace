@@ -61,14 +61,14 @@ const DiversitySection = () => {
           {/* Left side - Image and Lottie animation behind it */}
           <div className="relative flex justify-center items-center h-full min-h-[300px] lg:min-h-[450px]" ref={rocketRef}> {/* Increased min-height for larger image, full height to contain Lottie */}
             {/* Lottie Animation behind the image */}
-            <div className="absolute inset-0 rotate-[45deg] bottom-0 right-0 z-0 opacity-20"> {/* Higher opacity for better visibility behind the image */}
+            {/* <div className="absolute inset-0 rotate-[45deg] bottom-0 right-0 z-0 opacity-20">
               <Player
                 autoplay
                 loop
                 src="/Social Icons Marketing.json" // Make sure this path is correct
                 style={{ height: '100%', width: '100%', scale: '1.6' }} // Slightly increase scale for background
               />
-            </div>
+            </div> */}
             {/* The about image */}
             <img 
               src={about} 
