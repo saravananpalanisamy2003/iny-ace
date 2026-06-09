@@ -37,16 +37,6 @@ const logos = [
 
   
 ];
-const academyFeatured = [
-  "Google",
-  "HubSpot",
-  "Meta",
-  "Coursera",
-  "SEMRush",
-  "LinkedIn",
-  "Canva",
-  "Moz"
-];
 
 export default function InymartAcademySection() {
   return (

@@ -2,13 +2,12 @@ import React, { useEffect, useRef, useState } from 'react';
 
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight, MapPin, Clock, Users, Award, BookOpen, Target, Briefcase, Zap, Layers, Rocket, Star, Cpu, TrendingUp, ChevronDown, Play, X, ShieldCheck, Video, UserCheck } from 'lucide-react';
+import { ArrowRight, Clock, Users, Award, BookOpen, Target, Briefcase, Layers, Rocket, Star, Cpu, TrendingUp, ChevronDown, Play, X, UserCheck } from 'lucide-react';
 import { usePopup, PopupForm, PopupProvider } from './PopupSolution'; // Adjusted import path to match your structure
 import IMG1 from '../../assets/IMG1.jpg';
 import whatsappIcon from '../../assets/whatsapp.png';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import IMG2 from '../../assets/inymart-thumnail_11zon.png';
-import IMG3 from '../../assets/IMG9.jpeg';
 import LOGO1 from '../../assets/icons/1.png';
 import LOGO2 from '../../assets/icons/2.png';
 import LOGO3 from '../../assets/icons/3.png';

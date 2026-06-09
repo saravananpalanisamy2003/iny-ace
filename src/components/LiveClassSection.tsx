@@ -1,5 +1,5 @@
 import React from 'react';
-import { Star, Users, Clock } from 'lucide-react';
+import { Star } from 'lucide-react';
 
 const LiveClassSection = () => {
   return (

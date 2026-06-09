@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, Component, ReactNode } from 'react';
-import { FaStar } from 'react-icons/fa';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import deen from '../../assets/deen.png';
@@ -65,7 +64,7 @@ export default function MentorsSection() {
   const sectionRef = useRef<HTMLDivElement | null>(null);
   const headerRef = useRef<HTMLHeadingElement | null>(null);
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
-  const lottieRef = useRef<any>(null); // Still keeping this even if Lottie is commented out for structural integrity.
+  const lottieRef = useRef<{ container: HTMLElement } | null>(null); // Still keeping this even if Lottie is commented out for structural integrity.
 
   useEffect(() => {
     gsap.fromTo(
@@ -218,8 +217,8 @@ export default function MentorsSection() {
       card.addEventListener('mouseleave', handleMouseLeave);
 
       // Store handlers to remove them later
-      card.dataset.mouseEnterHandler = handleMouseEnter.toString();
-      card.dataset.mouseLeaveHandler = handleMouseLeave.toString();
+      (card as any)._mouseEnterHandler = handleMouseEnter;
+      (card as any)._mouseLeaveHandler = handleMouseLeave;
     });
 
     // Lottie animation (if used)
@@ -242,15 +241,15 @@ export default function MentorsSection() {
       );
     }
 
+    const currentCards = cardsRef.current;
+
     // Cleanup
     return () => {
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-      cardsRef.current.forEach((card) => {
-        if (card && card.dataset.mouseEnterHandler && card.dataset.mouseLeaveHandler) {
-          const mouseEnterHandler = eval(`(${card.dataset.mouseEnterHandler})`); // Safely parse back to function
-          const mouseLeaveHandler = eval(`(${card.dataset.mouseLeaveHandler})`); // Safely parse back to function
-          card.removeEventListener('mouseenter', mouseEnterHandler);
-          card.removeEventListener('mouseleave', mouseLeaveHandler);
+      currentCards.forEach((card) => {
+        if (card && (card as any)._mouseEnterHandler && (card as any)._mouseLeaveHandler) {
+          card.removeEventListener('mouseenter', (card as any)._mouseEnterHandler);
+          card.removeEventListener('mouseleave', (card as any)._mouseLeaveHandler);
         }
       });
     };

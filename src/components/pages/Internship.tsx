@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, CheckCircle, IndianRupee, Briefcase, Users, Award, Code, Mail, MessageSquare, Quote } from 'lucide-react';
+import { ArrowRight, CheckCircle, IndianRupee, Users, Award, Code, Mail } from 'lucide-react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Header from '../Header';
@@ -8,7 +8,7 @@ import Footer from '../Footer';
 import IMG10 from '../../assets/IMG14.jpeg'
 import IMG11 from '../../assets/IMG15.jpeg'
 import whatsappIcon from '../../assets/whatsapp.png';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 gsap.registerPlugin(ScrollTrigger);
 const WhatsAppIcon = () => {

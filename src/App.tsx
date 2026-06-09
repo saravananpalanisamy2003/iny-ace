@@ -4,7 +4,6 @@ import Footer from './components/Footer';
 import HeroSection from './components/HeroSection';
 import AboutSection from './components/sections/AboutSection';
 import CoursesSection from './components/sections/CoursesSection';
-import CertificationsSection from './components/sections/CertificationSection';
 import TeamSection from './components/sections/TeamSection';
 import TestimonialsSection from './components/sections/TestimonialsSection';
 import ContactSection from './components/sections/ContactSection';
@@ -17,10 +16,11 @@ import AgenticAI from './components/pages/AgenticAI';
 import Thanjavur from './components/pages/Thanjavur.tsx';
 import HeroFAQ from './components/HeroFAQ';
 import Contact from './components/pages/Contact';
-import Blog from './components/pages/Blog';
 import Madurai from './components/pages/Madurai';
 import Testimonials from './components/pages/Testimonials';
 import { PopupProvider, PopupForm, usePopup } from './components/pages/PopupSolution';
+import BlogList from './blog/pages/BlogList';
+import SmallBusinessDigitalMarketing from './blog/pages/SmallBusinessDigitalMarketing';
 
 function HomePage() {
   const { isPopupOpen, closePopup } = usePopup(); 
@@ -51,8 +51,9 @@ function App() {
       <Router basename='/'>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/blog" element={<BlogList />} />
+          <Route path="/blog/small-business-digital-marketing" element={<SmallBusinessDigitalMarketing />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/blog" element={<Blog />} />
           <Route path="/digital-marketing-course-in-madurai" element={<Madurai />} />
           <Route path="/thanjavur" element={<Thanjavur />} />
           <Route path="/student-application" element={<StudentForm />} />

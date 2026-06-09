@@ -8,19 +8,14 @@ import Header from '../Header';
 import Footer from '../Footer';
 import IMG4 from '../../assets/IMG17.jpeg';
 import IMG5 from '../../assets/bg6.jpg';
-import IMG6 from '../../assets/IMG2.jpg';
-import IMG7 from '../../assets/IMG3.jpeg';
 import SocialFAQ from './SocialFAQ';
-import IMG8 from '../../assets/IMG9.jpeg';
-import IMG9 from '../../assets/IMG8.jpeg';
-import IMG10 from '../../assets/IMG7.jpeg';
 import ai1 from '../../assets/ai1.jpg';
 import ai2 from '../../assets/ai2.jpg';
 import ai3 from '../../assets/ai3.jpg';
 import ai4 from '../../assets/ai4.jpg';
 import ai5 from '../../assets/ai5.jpg';
 import whatsappIcon from '../../assets/whatsapp.png';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 gsap.registerPlugin(ScrollTrigger);
 

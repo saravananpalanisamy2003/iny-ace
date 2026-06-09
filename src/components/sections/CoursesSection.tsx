@@ -61,7 +61,6 @@ const InymartAdvantages = () => {
     useEffect(() => {
         const titleEl = titleRef.current;
         const manEl = manRef.current;
-        const lightbulbEl = lightbulbRef.current;
 
         // Animate Title
         if(titleEl) {

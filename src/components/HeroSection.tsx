@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { MessageCircle } from 'lucide-react'; // Using MessageCircle as a WhatsApp placeholder
+// Using MessageCircle as a WhatsApp placeholder
 import Header from './Header';
 import { usePopup, PopupForm } from './pages/PopupSolution';
 import NeonOfferPopup from './NeonOfferPopup';

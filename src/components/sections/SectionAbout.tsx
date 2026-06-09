@@ -1,13 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { 
-  BookOpen, 
-  Users, 
-  Target, 
-  TrendingUp,
+import {
   CheckCircle,
-  Star,
   ArrowRight
 } from 'lucide-react';
 
@@ -104,32 +99,7 @@ const CoursesPage = () => {
     return () => ctx.revert();
   }, []);
 
-  const features = [
-    {
-      icon: BookOpen,
-      title: "Course Management",
-      description: "Comprehensive digital marketing curriculum with hands-on projects",
-      color: "bg-orange-500/20 text-orange-400"
-    },
-    {
-      icon: TrendingUp,
-      title: "Students Progress Tracking",
-      description: "Monitor your learning journey with detailed analytics and feedback",
-      color: "bg-red-500/20 text-red-400"
-    },
-    {
-      icon: Users,
-      title: "Interactive Live Class",
-      description: "Real-time interaction with expert trainers and fellow students",
-      color: "bg-yellow-500/20 text-yellow-400"
-    },
-    {
-      icon: Target,
-      title: "Quiz and Assignments",
-      description: "Regular assessments to test your digital marketing knowledge",
-      color: "bg-orange-500/20 text-orange-400"
-    }
-  ];
+
 
   const whyChoosePoints = [
     "Updated and Industry-Relevant Syllabus: Learn from digital marketing experts with real-world experience.",

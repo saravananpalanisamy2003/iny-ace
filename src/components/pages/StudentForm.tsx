@@ -94,7 +94,7 @@ const MultiStepForm: React.FC = () => {
   
   // Get the current counter for the month from localStorage
   const storageKey = `inymart_counter_${datePart}`;
-  let counter = parseInt(localStorage.getItem(storageKey) || '0', 10) + 1;
+  const counter = parseInt(localStorage.getItem(storageKey) || '0', 10) + 1;
   
   // Ensure counter is four digits
   const counterStr = String(counter).padStart(4, '0');
@@ -202,7 +202,7 @@ const MultiStepForm: React.FC = () => {
         const result = await response.json();
         toast.success(result.message, { position: 'top-center' });
         setTimeout(() => navigate('/'), 3000);
-      } catch (error) {
+      } catch {
         toast.error('Submission failed. Please try again.', { position: 'top-center' });
       } finally {
         setIsSubmitting(false);

@@ -1,8 +1,8 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import Header from '../Header';
 import { usePopup, PopupForm } from '../pages/PopupSolution';
 import Footer from '../Footer';
-import { ArrowRight, CalendarDays, Users, Star, BrainCircuit, Code, Twitter, Linkedin, Github } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import community1 from '../../assets/community1.jpeg';
 import community2 from '../../assets/community2.jpeg';
 import community3 from '../../assets/community3.jpeg';
@@ -22,7 +22,7 @@ import community16 from '../../assets/IMG16_.jpeg';
 import community17 from '../../assets/IMG17_.jpeg';
 import community18 from '../../assets/gallery1.jpeg';
 import whatsappIcon from '../../assets/whatsapp.png';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 // --- MOCK DATA (Unchanged) --- //
 const galleryImages = [
@@ -77,49 +77,9 @@ const WhatsAppIcon = () => {
     </motion.div>
   );
 };
-const successStories = [
-    {
-        name: 'Sunrise Brew Co.',
-        story: 'Partnering with this collective helped us triple our online engagement. The insights from fellow marketers were invaluable!',
-        image: 'https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb&w=200',
-    },
-    {
-        name: 'Apex Fitness Gear',
-        story: 'The collaborative projects have been a game-changer. We launched a co-branded campaign that boosted our sales by 40%.',
-        image: 'https://images.unsplash.com/photo-1547919307-1d6765242520?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb&w=200',
-    },
-    {
-        name: 'Quantum Solutions',
-        story: 'The access to bleeding-edge AI marketing tools and workshops gave us a significant competitive advantage.',
-        image: 'https://images.unsplash.com/photo-1521737451536-00a0a6f871b56?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb&w=200',
-    },
-    {
-        name: 'Eco Threads',
-        story: 'An amazing network of professionals. The peer-to-peer support system is unlike any other professional group I\'ve been a part of.',
-        image: 'https://images.unsplash.com/photo-1581403341630-a6e0b3d14257?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb&w=200',
-    },
-];
 
-const upcomingEvents = [
-    {
-        date: 'SEP 15',
-        title: 'Generative AI in Content Creation',
-        description: 'Explore how AI platforms are changing the game for visual marketing and ad copy.',
-        icon: BrainCircuit
-    },
-    {
-        date: 'OCT 05',
-        title: 'Workshop: Advanced SEO & SEM',
-        description: 'A deep dive into the latest search engine algorithms and paid advertising strategies.',
-        icon: Code
-    },
-    {
-        date: 'NOV 22',
-        title: 'The Annual Marketing Summit 2025',
-        description: 'Our annual flagship event featuring industry leaders, networking, and a look into the future of marketing.',
-        icon: Star
-    }
-];
+
+
 
 // --- REUSABLE ANIMATION HOOK --- //
 const useBlurInAnimation = (ref) => {
@@ -154,7 +114,7 @@ const AnimatedBackground = () => (
 // --- PAGE SECTION COMPONENTS --- //
 
 const Hero = () => {
-    const { isPopupOpen, openPopup, closePopup } = usePopup();
+    const { openPopup } = usePopup();
     const heroRef = useRef(null);
     const imagesRef = useRef(null);
 
@@ -238,8 +198,7 @@ const Gallery = () => {
     useEffect(() => {
         if (!window.gsap) return;
         const cols = window.gsap.utils.toArray(".gallery-col");
-        cols.forEach((col, i) => {
-            const y = i % 2 === 0 ? -50 : 50; // Reduced offset for smoother alignment
+        cols.forEach((col) => {
             window.gsap.to(col, {
                 y: 0, // Reset to 0 after initial animation
                 scrollTrigger: {
@@ -279,36 +238,11 @@ const Gallery = () => {
     );
 };
 
-const SuccessStories = () => {
-    const sectionRef = useRef(null);
-    useBlurInAnimation(sectionRef);
 
-    return (
-        <section id="stories" ref={sectionRef} className="py-24 relative">
-            <div className="container mx-auto text-center">
-                <h2 className="text-4xl font-bold text-white mb-4">Member Success Stories</h2>
-                <p className="text-orange-200/70 text-lg mb-16">Real impact stories from marketers in our community.</p>
-            </div>
-            <div className="relative w-full overflow-hidden before:absolute before:left-0 before:top-0 before:z-10 before:h-full before:w-24 before:bg-gradient-to-r before:from-[#100a06] before:to-transparent after:absolute after:right-0 after:top-0 after:z-10 after:h-full after:w-24 after:bg-gradient-to-l after:from-[#100a06] after:to-transparent">
-                <div className="flex animate-marquee hover:pause">
-                    {[...successStories, ...successStories].map((story, index) => (
-                        <div key={index} className="flex-shrink-0 w-80 md:w-96 mx-4">
-                            <div className="bg-orange-950/20 border border-orange-500/20 p-6 rounded-xl h-full flex flex-col items-center text-center backdrop-blur-md">
-                                <img src={story.image} alt={story.name} className="w-20 h-20 rounded-full mb-4 border-2 border-orange-400 object-cover" />
-                                <p className="text-orange-100/80 italic mb-4 flex-grow">"{story.story}"</p>
-                                <h3 className="font-bold text-orange-400 mt-auto">{story.name}</h3>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
-};
 
 const JoinCommunity = () => {
     const sectionRef = useRef(null);
-    const { isPopupOpen, openPopup, closePopup } = usePopup();
+    const { openPopup } = usePopup();
     useBlurInAnimation(sectionRef);
 
     return (
@@ -332,8 +266,7 @@ const JoinCommunity = () => {
 
 // --- MAIN APP COMPONENT --- //
 export default function App() {
-    const [scriptsLoaded, setScriptsLoaded] = useState(false);
-    const { isPopupOpen, openPopup, closePopup } = usePopup();
+    const { isPopupOpen, closePopup } = usePopup();
     useEffect(() => {
         const loadScript = (src, id) => new Promise((resolve, reject) => {
             if (document.getElementById(id)) return resolve();
@@ -349,7 +282,6 @@ export default function App() {
         ]).then(() => {
             if (window.gsap && window.ScrollTrigger) {
                 window.gsap.registerPlugin(window.ScrollTrigger);
-                setScriptsLoaded(true);
             }
         }).catch(error => console.error("Failed to load GSAP scripts:", error));
     }, []);

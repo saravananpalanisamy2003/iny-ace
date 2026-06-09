@@ -33,6 +33,7 @@ const Header = () => {
   const menuItems = [
     { name: 'Home', href: '/' },
     { name: 'Courses', children: courseMenuItems }, // Courses is now a main item with children
+    { name: 'Blog', href: '/blog' },
     { name: 'Community', href: '/community' },
     { name: 'Contact', href: '/contact' },
   ];
@@ -47,8 +48,8 @@ const Header = () => {
   return (
     <>
       <header
-        className={`sticky top-0 z-50 transition-all duration-300 ${
-          isScrolled ? 'bg-black/30 backdrop-blur-sm shadow-orange-900/50' : 'bg-transparent'
+        className={`absolute w-full top-0 z-[100] transition-all duration-300 ${
+          isScrolled ? 'bg-black/80 backdrop-blur-md shadow-lg shadow-black/20' : 'bg-transparent'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 py-4">

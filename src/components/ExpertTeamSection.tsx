@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Award, BookOpen, Users, Linkedin, Twitter, Mail } from 'lucide-react';
+import { Award, Users, Linkedin, Twitter, Mail } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 

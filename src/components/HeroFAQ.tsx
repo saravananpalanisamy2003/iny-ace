@@ -20,7 +20,7 @@ const HeroFAQ: React.FC = () => {
       answer: 'We provide comprehensive digital marketing courses in Trichy, covering SEO, SEM, social media marketing, email marketing, and content creation, suitable for beginners, professionals, and entrepreneurs.',
     },
     {
-  "question": "Who can benefit from Inymart Academy\'s digital marketing training?",
+  "question": "Who can benefit from Inymart Academy's digital marketing training?",
   "answer": "Anyone can! Our courses are designed for students, job seekers, business owners and professionals looking to master digital marketing skills and advance their careers in today's growing digital landscape.Anyone can! Our courses are designed for students,job seekers, business owners and professionals looking to master digital marketing skills and advance their careers in today's growing digital landscape."
 },
     {

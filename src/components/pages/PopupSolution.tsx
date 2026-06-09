@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { Check, X } from 'lucide-react'; // Ensure Check is imported for success alert
 import Pdf from '../../assets/DM syllabus.pdf'; // Assuming file is renamed without spaces for safety; adjust path if needed

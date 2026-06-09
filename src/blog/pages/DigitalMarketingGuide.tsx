@@ -1,109 +1,13 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, BarChart3, TrendingUp, Briefcase, DollarSign, Zap, CheckCircle, XCircle, Users, BookOpen, Clock, Lightbulb, MapPin, Mail, Phone, Sun, Code, MessageSquare, Shield, Globe, TrendingDown } from 'lucide-react';
+import { Sparkles, BarChart3, TrendingUp, Briefcase, DollarSign, Zap, CheckCircle, XCircle, Users, BookOpen, Clock, Lightbulb, MapPin, Mail, Phone, Sun, Code, MessageSquare, Globe, TrendingDown } from 'lucide-react';
 import Footer from '../Footer';
 import Header from '../Header';
 import Blogbg from '../../assets/blog-bg.png';
-// Color constants
-const DM_DARK_BG = '#0A0A12';
-const DM_TEXT_LIGHT = '#F5F5F7';
-const DM_LAVA_START = '#e23c00ff';
-const DM_GOLDEN_END = '#d09c01ff';
-const DM_CARD_BG = 'rgba(28, 28, 42, 0.8)';
-const DM_ACCENT_GLOW = 'rgba(255, 193, 7, 0.25)';
-const DM_LAVA_GLOW = 'rgba(255, 69, 0, 0.25)';
-const DM_CODE_BG = 'rgba(40, 40, 60, 0.7)';
-
-// LavaText Component
-const LavaText: React.FC<{ children: React.ReactNode, className?: string }> = ({ children, className = '' }) => (
-    <span
-        style={{ backgroundImage: `linear-gradient(135deg, ${DM_LAVA_START}, ${DM_GOLDEN_END})` }}
-        className={`text-transparent bg-clip-text font-extrabold ${className}`}
-    >
-        {children}
-    </span>
-);
-
-// LavaButton Component
-const LavaButton: React.FC<{ children: React.ReactNode, className?: string, href: string, isOutline?: boolean }> = ({ children, className = '', href, isOutline = false }) => (
-    <motion.a
-        href={href}
-        style={{
-            background: isOutline ? 'transparent' : `linear-gradient(135deg, ${DM_LAVA_START} 0%, ${DM_GOLDEN_END} 100%)`,
-            color: isOutline ? DM_GOLDEN_END : DM_DARK_BG,
-            boxShadow: isOutline ? `0 0 10px ${DM_ACCENT_GLOW}` : `0 4px 20px ${DM_LAVA_GLOW}`,
-            border: `2px solid ${isOutline ? DM_ACCENT_GLOW : 'transparent'}`,
-        }}
-        className={`inline-flex items-center justify-center px-8 py-3 font-semibold text-lg rounded-xl transition-all duration-300 ${className}`}
-        whileHover={{
-            scale: 1.05,
-            boxShadow: `0 6px 25px ${DM_LAVA_GLOW}, 0 0 30px ${DM_ACCENT_GLOW}`,
-        }}
-        whileTap={{ scale: 0.95 }}
-    >
-        {children}
-    </motion.a>
-);
-
-// SidebarSection Component
-const SidebarSection: React.FC<{ title: string, children: React.ReactNode, className?: string }> = ({ title, children, className = '' }) => (
-    <motion.div
-        style={{
-            background: `rgba(28, 28, 42, 0.6)`,
-            boxShadow: `0 4px 30px rgba(0,0,0,0.5), 0 0 10px ${DM_ACCENT_GLOW} inset`,
-            border: `1px solid ${DM_ACCENT_GLOW}`,
-            backdropFilter: 'blur(12px)',
-        }}
-        className={`p-6 lg:p-8 rounded-2xl mb-8 ${className}`}
-        initial={{ opacity: 0, scale: 0.98 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
-    >
-        <h3 style={{ color: DM_GOLDEN_END, borderBottom: `2px solid ${DM_LAVA_GLOW}` }} className="text-xl lg:text-2xl font-semibold pb-3 mb-6 tracking-wide">
-            {title}
-        </h3>
-        {children}
-    </motion.div>
-);
-
-// ContentCard Component
-const ContentCard: React.FC<{ children: React.ReactNode, className?: string, isHighlight?: boolean }> = ({ children, className = '', isHighlight = false }) => (
-    <motion.div
-        style={{
-            background: `rgba(28, 28, 42, 0.6)`,
-            boxShadow: isHighlight ? `0 0 30px ${DM_LAVA_GLOW}` : `0 4px 15px rgba(0,0,0,0.5)`,
-            border: isHighlight ? `2px solid ${DM_LAVA_START}` : `1px solid ${DM_LAVA_GLOW}`,
-            backdropFilter: 'blur(12px)',
-        }}
-        className={`p-8 rounded-xl transition-all duration-300 ${className}`}
-        whileHover={{ scale: 1.02, boxShadow: `0 6px 25px rgba(0,0,0,0.6), 0 0 30px ${DM_LAVA_GLOW}` }}
-    >
-        {children}
-    </motion.div>
-);
-
-// AnimatedSection Component
-const AnimatedSection: React.FC<{ children: React.ReactNode, delay?: number, id: string, className?: string }> = ({ children, delay = 0, id, className = '' }) => (
-    <motion.div
-        id={id}
-        className={className}
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.8, delay, ease: [0.4, 0, 0.2, 1] }}
-    >
-        {children}
-    </motion.div>
-);
-
-// Data for Sidebar
-const recentPosts = [
-    { title: 'The Power of Storytelling: How to Make Your Brand\'s Voice...', date: 'Oct 13, 2025', icon: '📖' },
-    { title: 'Mastering Content Calendars: A Guide to Consistent Strat...', date: 'Oct 12, 2025', icon: '📅' },
-    { title: 'Social Media Trends for 2025: What to Watch and How to...', date: 'Oct 21, 2025', icon: '📱' },
-    { title: 'Creating a Visual Identity: Tips for Aesthetic & Brand Consi...', date: 'Oct 19, 2025', icon: '🎨' },
-];
+// Imports replaced by script
+import { DM_DARK_BG, DM_TEXT_LIGHT, DM_LAVA_START, DM_GOLDEN_END, DM_CARD_BG, DM_ACCENT_GLOW, DM_LAVA_GLOW, DM_CODE_BG } from '../constants';
+import { LavaText, LavaButton, SidebarSection, ContentCard, AnimatedSection } from '../components';
+import { recentPosts, careerLevels } from '../data';
 
 // Data for Career Levels
 const careerLevels = [
@@ -520,7 +424,7 @@ const DigitalMarketingBlogPage: React.FC = () => {
                                             whileInView={{ opacity: 1, y: 0 }}
                                             transition={{ duration: 0.5, delay: index * 0.1 }}
                                         >
-                                            <summary className="text-lg font-semibold text-white hover:text-[${DM_GOLDEN_END}] transition duration-200">
+                                            <summary className="text-lg font-semibold text-white hover:text-yellow-500 transition duration-200">
                                                 {faq.q}
                                             </summary>
                                             <p className="mt-4 text-base leading-relaxed opacity-90  ">{faq.a}</p>
@@ -570,7 +474,7 @@ const DigitalMarketingBlogPage: React.FC = () => {
                                     type="text"
                                     placeholder="Search..."
                                     style={{ background: DM_CODE_BG, border: `1px solid ${DM_ACCENT_GLOW}`, color: DM_TEXT_LIGHT }}
-                                    className="w-full p-4 pl-6 rounded-full focus:outline-none focus:ring-2 focus:ring-[${DM_GOLDEN_END}] transition duration-300 placeholder-opacity-70  "
+                                    className="w-full p-4 pl-6 rounded-full focus:outline-none focus:ring-2 focus:ring-yellow-500 transition duration-300 placeholder-opacity-70  "
                                 />
                                 <span style={{ color: DM_LAVA_START }} className="absolute right-4 top-1/2 transform -translate-y-1/2 cursor-pointer">
                                     <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 20 20" fill="currentColor">
@@ -609,7 +513,7 @@ const DigitalMarketingBlogPage: React.FC = () => {
                                         <span className="flex-shrink-0 w-12 h-12 flex items-center justify-center text-xl bg-white/10 rounded-lg mr-4">{post.icon}</span>
                                         <div>
                                             <p className="text-sm opacity-60  ">{post.date}</p>
-                                            <a href="#" className="text-base font-semibold hover:text-[${DM_LAVA_START}] transition duration-200">
+                                            <a href="#" className="text-base font-semibold hover:text-red-500 transition duration-200">
                                                 {post.title}
                                             </a>
                                         </div>

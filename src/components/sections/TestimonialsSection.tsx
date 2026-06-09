@@ -1,14 +1,11 @@
 import React from "react";
 import { motion } from "framer-motion";
-import deens from '../../assets/about.png';
-import form from '../../assets/form-img-724x1024.jpg';
 import asmath from '../../assets/asmath.jpeg';
 import mercy from '../../assets/mercy.jpeg';
 import dinesh from '../../assets/dinesh.jpeg';
 import aron from '../../assets/aron.jpeg';
 import aravind from '../../assets/aravind.jpeg';
 import aiwen from '../../assets/aiwen.jpeg';
-import ashwin from '../../assets/ashwin.jpeg';
 import sakthi from '../../assets/sakthi.jpeg';
 import asmiya from '../../assets/asmiya.jpeg';
 import afzal from '../../assets/afzal.jpeg';
